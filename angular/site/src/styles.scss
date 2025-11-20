@@ -1,0 +1,34 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap');
+
+html,
+body {
+    height             : 100%;
+    font-family        : "Onest", sans-serif;
+    font-optical-sizing: auto;
+}
+
+body {
+    margin     : 0;
+    font-family: "Onest", sans-serif;
+    background : #F9FAFA;
+}
+
+.container {
+    /* width: 1300px; */
+    max-width: 1300px;
+    margin   : 0 auto;
+}
+
+
+a,
+button {
+    cursor: pointer;
+}
+
+
+.cursor {
+    cursor: pointer;
+}
+
+

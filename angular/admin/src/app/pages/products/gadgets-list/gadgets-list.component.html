@@ -1,0 +1,64 @@
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Gadget List</h4>
+
+        <div class="d-flex gap-2">
+            <input type="text" class="form-control" placeholder="Search gadget..." [(ngModel)]="search"
+                (keyup.enter)="onSearch()" style="width: 250px;" />
+
+            <button class="btn btn-primary" (click)="onSearch()">Search</button>
+
+            <button *ngIf="addButton" class="btn btn-success" (click)="redirectAddGadget()">
+                <i class="bi bi-plus-circle"></i> Add Gadget
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="text-center my-4">
+        <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+    <div *ngIf="!loading && gadgets.length > 0" class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>S.No</th>
+                    <th>Gadget Name</th>
+                    <th>Slug</th>
+                    <th>Created At</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let g of gadgets; let i = index">
+                    <td>{{ skip + i + 1 }}</td>
+                    <td>{{ removeSellPrefix(g.gadgetName) }}</td>
+                    <td>{{ g.slug }}</td>
+                    <td>{{ g.createdAt | date:'medium' }}</td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-outline-primary me-2" title="Edit" (click)="editGadget(g)">
+
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" title="Delete" (click)="deleteGadget(g)">
+
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="!loading && gadgets.length === 0" class="text-center text-muted mt-4">
+        No gadgets found.
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <button class="btn btn-outline-secondary" [disabled]="skip === 0" (click)="prevPage()">Previous</button>
+        <span>Showing {{ skip + 1 }} - {{ skip + gadgets.length }} of {{ total }}</span>
+        <button class="btn btn-outline-secondary" [disabled]="skip + limit >= total" (click)="nextPage()">Next</button>
+    </div>
+
+</div>

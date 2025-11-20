@@ -1,0 +1,66 @@
+<div class="administrator-add panel">
+  <app-page-title [title]="editMode?'Edit Administrator':'Add Administrator'"></app-page-title>
+  <form [formGroup]="adminForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <div class="col-lg-6 col-md-12">
+        <app-input label="Username" id="username" placeholder="Enter Username" formControlName="username"
+          className="form-input" [required]="true" [patterns]="usernamePatterns" [minLength]="3"
+          [minLengthMessage]="'Username must be at least 3 characters'" [maxLength]="20"
+          [maxLengthMessage]="'Username cannot exceed 20 characters'"></app-input>
+
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <app-input label="First Name" id="firstName" placeholder="Enter First Name" formControlName="firstName"
+          className="form-input" [required]="true" [minLength]="2"
+          [minLengthMessage]="'First name must be at least 2 characters'" [maxLength]="50"
+          [maxLengthMessage]="'First name cannot exceed 50 characters'" [patterns]="namePatterns"></app-input>
+      </div>
+      <div class="col-lg-6 col-md-12"> <app-input label="Last Name" id="lastName" placeholder="Enter Last Name"
+          formControlName="lastName" className="form-input" [required]="true" [minLength]="2"
+          [minLengthMessage]="'Last name must be at least 2 characters'" [maxLength]="50"
+          [maxLengthMessage]="'Last name cannot exceed 50 characters'" [patterns]="namePatterns"></app-input></div>
+      <div class="col-lg-6 col-md-12">
+        <app-input label="Email" id="email" type="email" placeholder="Enter Email" formControlName="email"
+          className="form-input" [required]="true" [patterns]="emailPatterns"></app-input>
+      </div>
+      <!-- <div class="col-lg-6 col-md-12">
+        <app-input label="Password" id="password" type="password" placeholder="Enter Password"
+          formControlName="password" className="form-input" [required]="editMode?false:true" [minLength]="8"
+          [minLengthMessage]="'Password must be at least 8 characters'" [maxLength]="50"
+          [maxLengthMessage]="'Password cannot exceed 50 characters'" [patterns]="passwordPatterns"></app-input>
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <app-input label="Confirm Password" id="confirmPassword" type="password" placeholder="Confirm Password"
+          formControlName="confirmPassword" className="form-input" [required]="editMode?false:true" [minLength]="8"
+          [minLengthMessage]="'Confirm password must be at least 8 characters'" [maxLength]="50"
+          [maxLengthMessage]="'Confirm password cannot exceed 50 characters'"></app-input>
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <div class="error-global" *ngIf="adminForm.errors?.['mismatch'] && adminForm.get('confirmPassword')?.touched">
+          Passwords do not match
+        </div>
+      </div> -->
+      <div>
+        <label for="phoneNumber">Phone Number <span style="color: red;">*</span></label>
+        <!-- <ngx-intl-tel-input [cssClass]="'form-control'" [preferredCountries]="['us', 'gb', 'in']"
+          [enableAutoCountrySelect]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+          [searchCountryField]="[SearchCountryField.Name, SearchCountryField.DialCode, SearchCountryField.Iso2]"
+          [selectFirstCountry]="false" [selectedCountryISO]="phoneCountryISO" [phoneValidation]="true"
+          [separateDialCode]="true" formControlName="phoneNumber"></ngx-intl-tel-input> -->
+        <ngx-intl-tel-input [cssClass]="'form-control disable-country-select'" [preferredCountries]="['in']"
+          [enableAutoCountrySelect]="false" [enablePlaceholder]="true" [selectFirstCountry]="true"
+          [selectedCountryISO]="CountryISO.India" [phoneValidation]="true" [separateDialCode]="true"
+          formControlName="phoneNumber">
+        </ngx-intl-tel-input>
+        <div *ngIf="adminForm.get('phoneNumber')?.touched && adminForm.get('phoneNumber')?.invalid"
+          class="text-red-500 text-sm">
+          Enter a Valid Phone Number.
+        </div>
+      </div>
+    </div>
+    <div class="df jce add_cancel_btn">
+      <button type="submit" [disabled]="adminForm.invalid">{{buttonName}}</button>
+      <button type="button" (click)="backPreviousPage()">Cancel</button>
+    </div>
+  </form>
+</div>

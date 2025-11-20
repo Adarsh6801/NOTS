@@ -1,0 +1,175 @@
+<header class="head_black">
+  <div class="container">
+    <div class="head-left">
+      <a (click)="navigate('/')"><img [src]="logoUrl" /></a>
+
+      <div class="location-choose">
+        <span (click)="toggleLocationDropdown()" (blur)="hideLocationDropdown()"
+          [ngClass]="textColor ? 'loc-span white' : 'loc-span black'" class="cursor">
+          <img src="../../../assets/images/loc.webp" />
+          {{ locationText }}
+          <img src="../../../assets/images/down-arrow-white.webp" class="w-down-arrow"
+            [class.rotated]="locationDropdown" />
+        </span>
+
+        <div class="loc-dropdown" *ngIf="locationDropdown">
+          <div class="drop-head">
+            <h3>Choose Location</h3>
+            <img src="../../../assets/images/close.webp" alt="close" class="close" (click)="hideLocationDropdown()"
+              style="cursor: pointer;" />
+          </div>
+
+          <h6>Other Cities</h6>
+          <div class="loc-box">
+            <ng-container *ngIf="citylist && citylist.length > 0; else loadingCities">
+              <h5 *ngFor="let city of citylist || []; trackBy: trackByCity" (click)="selectCity(city)"
+                [class.selected]="selectedCity?._id === city?._id">
+                <img [src]="s3url + city?.cityImage || ''" />{{ city?.name }}
+              </h5>
+            </ng-container>
+            <ng-template #loadingCities>
+              <h5 class="empty-list-info">Loading cities...</h5>
+            </ng-template>
+          </div>
+
+          <div class="cur-loc-search">
+            <div class="loc-search">
+              <input type="text" placeholder="Search your pincode" [value]="searchPincode"
+                (input)="onPincodeSearch($event)" />
+              <button aria-label="search">
+                <img src="../../../assets/images/clr-search.webp" alt="search" />
+              </button>
+            </div>
+
+            <div class="cur-loc">
+              <h6>Current Location</h6>
+              <h5 *ngIf="selectedCity; else notSelected">
+                <img src="../../../assets/images/loc.webp" style="width:25px; height:25px;" alt="location" />
+                <span *ngIf="selectedPincode">{{ selectedPincode?.name }},{{ selectedCity?.name }} </span>
+
+              </h5>
+              <ng-template #notSelected>
+                <h5><img src="../../../assets/images/loc.webp" alt="location" /> Not selected</h5>
+              </ng-template>
+            </div>
+          </div>
+
+          <h6>Pincodes</h6>
+          <div *ngIf="selectedCity" class="pin_code row" [ngClass]="{ 'no-scroll': filteredPincodes.length === 0 }">
+            <ng-container *ngIf=" pincodeList && pincodeList.length > 0; else loadingPincodes">
+              <h5 *ngFor="let pin of filteredPincodes || []; trackBy: trackByPincode" (click)="selectPincode(pin)"
+                class="col-lg-4" style="cursor: pointer;" [class.selected]="selectedPincode?._id === pin?._id">
+                <img src="../../../assets/images/loc.webp" alt="location" />
+                {{ pin?.code }} - {{ pin?.name }}
+              </h5>
+            </ng-container>
+            <ng-template #loadingPincodes>
+              <h5 class="empty-list-info">Loading pincodes...</h5>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <button class="responsive-button" (click)="openSidebar()">
+        <img src="../../../assets/images/menu.webp" />
+      </button>
+    </div>
+
+    <div class="head-right">
+      <!-- Sell Device Dropdown -->
+      <div class="sell-device">
+        <span (click)="toggleDeviceDropdown()" (blur)="hideDeviceDropdown()" [ngClass]="textColor ? ' white' : 'black'">
+          Sell Device
+          <img src="../../../assets/images/down-arrow-white.webp" class="w-down-arrow"
+            [class.rotated]="deviceDropdown" />
+        </span>
+
+        <div class="sell-dropdown" *ngIf="deviceDropdown">
+          <div class="s-drop-left">
+            <h4>
+              Choose your device to sell
+              <img src="../../../assets/images/right-arrow.webp" />
+            </h4>
+            <ul>
+              <li><a (click)="navigate('/brands/brandslist/phone')">Mobile</a></li>
+              <li><a (click)="navigate('/brands/brandslist/tablet')">Tablet</a></li>
+              <li><a (click)="navigate('/brands/brandslist/laptop')">Laptop</a></li>
+              <li><a (click)="navigate('/brands/brandslist/smartwatch')">Smartwatch</a></li>
+              <li><a (click)="navigate('/brands/brandslist/tv')">Tv/Monitor</a></li>
+            </ul>
+            <ul>
+              <li><a (click)="navigate('/brands/brandslist/earbuds')">Earbuds</a></li>
+              <li><a (click)="navigate('/brands/brandslist/gaming_console')">Gaming Console</a></li>
+              <li><a (click)="navigate('/brands/brandslist/camera')">Camera</a></li>
+            </ul>
+          </div>
+          <div class="s-drop-right">
+            <img src="../../../assets/images/drop-img.webp" />
+            <h5>Sell your mobile</h5>
+            <p>Get the best price in minutes!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- More Dropdown -->
+      <div class="sell-device more_dd">
+        <span (click)="toggleMoreDropdown()" (blur)="hideMoreDropdown()" [ngClass]="textColor ? ' white' : 'black'">
+          More
+          <img src="../../../assets/images/down-arrow-white.webp" class="w-down-arrow" [class.rotated]="moreDropdown" />
+        </span>
+
+        <div class="sell-dropdown" *ngIf="moreDropdown">
+          <div class="s-drop-left">
+            <ul>
+              <li><a (click)="navigate('/become-a-partner')">Become a Partner</a></li>
+              <li><a (click)="navigate('/become-a-rider')">Become a Rider</a></li>
+              <li><a (click)="navigate('/about-us')">About us</a></li>
+              <li><a (click)="navigate('/faq')">FAQ</a></li>
+              <li><a (click)="navigate('/terms_condition')">Terms & Condition</a></li>
+              <li><a (click)="navigate('/privacy_policy')">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart and User -->
+      <a class="cart_icon" [ngClass]="textColor ? ' white' : 'black'" (click)="navigate('/cart')">
+        <img src="../../../assets/images/cart.webp" />Cart
+      </a>
+
+      <ng-container *ngIf=" user; else login">
+        <div class="user-wrapper" (click)="toggleDropdown()" (blur)="hideDropdown()" tabindex="0">
+          <a class="login">
+            <img src="../../../assets/images/login.webp" />{{ username || '' }}
+          </a>
+
+          <div class="user-dropdown-menu" *ngIf="isDropdownOpen">
+            <div (click)="navigate('/profile/myOrders')">
+              <img src="../../../assets/images/order.webp" /> My Orders
+            </div>
+            <div (click)="navigate('/profile/myAccount')">
+              <img src="../../../assets/images/user.webp" /> My Account
+            </div>
+            <div (click)="navigate('/profile/manageAdress')">
+              <img src="../../../assets/images/loc-add.webp" /> Manage Address
+            </div>
+            <div (click)="showLogout = true">
+              <img src="../../../assets/images/logout.webp" /> Logout
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #login>
+        <a (click)="navigate('/login')" class="login">
+          <img src="../../../assets/images/login.webp" />Login / Signup
+        </a>
+      </ng-template>
+    </div>
+  </div>
+</header>
+
+<app-sidebar-offcanvas #sidebar (sideclose)="closeSidebar()"></app-sidebar-offcanvas>
+
+<app-logout-popup *ngIf="showLogout" (onClose)="showLogout = false" (onLogout)="logout()">
+</app-logout-popup>

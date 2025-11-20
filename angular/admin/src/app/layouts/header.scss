@@ -1,0 +1,25 @@
+.header_comp {
+    
+    .cashipe_logo {
+        img {
+            width: 150px !important;
+        }
+    }
+    .dropdown{
+        ul{
+            min-width: 275px;
+            border-radius: 10px;
+            li{
+                h4{
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 2px;
+                    span{
+                        margin: unset;
+                    }
+                }
+            }
+        }
+    }
+}

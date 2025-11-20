@@ -1,0 +1,65 @@
+<section class="cart-page">
+  <div class="container">
+
+    <!-- Show this when cart is empty -->
+    <div *ngIf="cartItems.length === 0" class="no-cart-msg">
+      <p>No cart items found.</p>
+    </div>
+
+    <!-- Loop through cart items -->
+    <div *ngFor="let item of cartItems" class="product-cart-list">
+      <div class="product-cart-list-left">
+        <span>
+          <img [src]="s3url + item.model.modelImage" alt="device image" />
+        </span>
+        <div class="p-c-l-cnt">
+          <h6>{{ item.model.modelName }}</h6>
+          <p>{{ item.variant.name }}</p>
+          <h4>₹{{ item.variant.maxValue }}/-</h4>
+        </div>
+      </div>
+      <div class="product-cart-list-right">
+        <!-- <button class="card-remove" (click)="deleteCart(item._id)" aria-label="cart remove">
+          <img src="../../assets/images/trash.webp" alt="Remove"/> Remove
+        </button> -->
+        <button class="card-continue" (click)="continueToSell(item)" aria-label="Continue to sell">
+          Continue to sell <img src="../../assets/images/right-arrow-img.webp" alt="Continue" />
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="how-cashipe">
+  <div class="container">
+    <h2>How CashiPe Works</h2>
+    <p>Follow our quick and easy process to sell your used electronics and get paid fast!</p>
+    <div class="how-cashipe-list row">
+      <div class="col-lg-4 col-md-6 col-sm-12">
+
+        <div class="how-box">
+          <h6>Get an Instant Offer</h6>
+          <p>Choose your device and describe its condition—CashiPe will make the perfect price for you.</p>
+          <img src="../../assets/images/how-1.webp" />
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="how-box">
+          <h6>Schedule Pickup</h6>
+          <p>Schedule a free pickup from your home or workplace at your preferred time.</p>
+          <img src="../../assets/images/how-2.webp" />
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="how-box">
+          <h6>Get Paid Fast</h6>
+          <p>Get paid instantly when our executive picks up your device—no waiting, just fast and easy payment!
+          </p>
+          <img src="../../assets/images/how-3.webp" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

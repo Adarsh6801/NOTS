@@ -1,0 +1,135 @@
+<footer>
+    <div class="container">
+        <div class="footer-left">
+            <img src="../../../assets/images/logo_slogan.webp">
+            <h2>Turn your old gadgets into instant cash with the Cashipe App!</h2>
+            <!-- <h6><img src="../../../assets/images/flash.webp" alt=""> <b>CASH</b> INSTANTLY FOR YOUR PHONE</h6> -->
+            <p>Quickly list your device in just a few taps and get the best value. Selling is fast, secure, and
+                easy—right from your phone.</p>
+            <!-- <p>Don’t let your used gadgets gather dust—sell them on Cashipe and get the best value instantly! List your
+                device now and enjoy a fast, secure, and hassle-free selling experience.</p> -->
+            <a href="">Start Selling Now!</a>
+        </div>
+        <div class="footer-right">
+            <div class="footer-right-top">
+                <div class="footer-lite">
+                    <h2>Services</h2>
+                    <ul>
+                        <li><a routerLink="/brands/brandslist/phone">Sell Mobile</a></li>
+                        <li><a routerLink="/brands/brandslist/tablet">Sell Tablet</a></li>
+                        <li><a routerLink="/brands/brandslist/laptop">Sell Laptop</a></li>
+                        <li><a routerLink="/brands/brandslist/smartwatch">Sell Smart Watch</a></li>
+                        <li><a routerLink="/brands/brandslist/camera">Sell Camera</a></li>
+                        <li><a routerLink="/brands/brandslist/gaming_console">Sell Gaming Console</a></li>
+                    </ul>
+                </div>
+                <!-- <div class="footer-lite">
+                    <h2>Contact us</h2>
+                    <ul>
+                        <li><a href="tel:+91 987 654 3210">+91 956 686 3311</a></li>
+                        <li><a href="mailto:hello@cashipe.com">support&#64;cashipe.com</a></li>
+                        <li>72/19 Muthavalli <br> Chetty Street, Salem,<br> Tamil Nadu 636001</li>
+                    </ul>
+                </div> -->
+                <div class="footer-lite">
+                    <h2>More</h2>
+                    <ul>
+                        <li><a (click)="navigate('/become-a-partner')">Become a Partner</a></li>
+                        <li><a (click)="navigate('/become-a-rider')">Become a Rider</a></li>
+                        <li><a (click)="navigate('/about-us')">About us</a></li>
+                        <li><a (click)="navigate('/faq')">FAQ</a></li>
+                        <li><a (click)="navigate('/terms_condition')">Terms & Condition</a></li>
+                        <li><a (click)="navigate('/privacy_policy')">Privacy Policy</a></li>
+                        <!-- Toggle Contact Us -->
+                        <li>
+                            <a (click)="toggleContactUs()" style="cursor: pointer;">
+                                Contact Us
+                                <img src="../../../assets/images/down-arrow-white.webp" [class.rotated]="showContactUs"
+                                    style="width: 10px; margin-left: 5px;" />
+                            </a>
+                            <ul
+                                [ngClass]="{'contact-sublist': true, 'visible': showContactUs, 'hidden': !showContactUs}">
+                                <li><a href="tel:+91 956 686 3311">+91 956 686 3311</a></li>
+                                <li><a href="mailto:support@cashipe.com">support&#64;cashipe.com</a></li>
+                                <li>
+                                    72/19 Muthavalli <br />
+                                    Chetty Street, Salem,<br />
+                                    Tamil Nadu 636001
+                                </li>
+                            </ul>
+
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-right-bottom">
+                <div class="social-icons">
+                    <h2>Socials</h2>
+                    <ul>
+                        <li>
+                            <a href="https://www.facebook.com/share/17745y2qUQ/" target="_blank"
+                                rel="noopener noreferrer" aria-label="Follow us on Facebook">
+                                <img src="../../../assets/images/social-icon.webp" alt="Facebook icon" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/cashipeapp?utm_source=qr&igsh=MXU0ZWYxaHdneXoyOA=="
+                                target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+                                <img src="../../../assets/images/social-icon-2.webp" alt="Instagram icon" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtube.com/shorts/fnHIhh5toEo" target="_blank" rel="noopener noreferrer"
+                                aria-label="Visit our YouTube channel">
+                                <img src="../../../assets/images/social-icon-3.webp" alt="YouTube icon" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://x.com/" target="_blank" rel="noopener noreferrer"
+                                aria-label="Follow us on X (formerly Twitter)">
+                                <img src="../../../assets/images/X.webp" alt="X (Twitter) icon" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://api.whatsapp.com/send?phone=919566863311&text=Hi%20there!%20I'm%20interested%20in%20selling%20my%20old%20device%20through%20CashiPe.%20Can%20you%20help%20me%20get%20started?"
+                                target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+                                <img src="../../../assets/images/Whatapp.webp" alt="WhatsApp icon" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="cpy">
+                    <p>© 2025 — Copyright/CashiPe</p>
+                </div>
+            </div>
+            <div style="padding: 20px 0;">
+                <h6 style="color: white;">Disclaimer:</h6>
+                <p style="color: white; font-size: 12px;">All company, product, and service names used in the Cashipe
+                    app are for identification purposes
+                    only. All product names, logos, and brands are the property of their respective owners. Their
+                    use does not imply any endorsement or affiliation with Cashipe.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="powered_by">Powered by <a href="https://www.teamtweaks.com/" target="_blank">Team Tweaks</a></p>
+</footer>
+
+<div class="mobile-fixed-menu" style="display: none;">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><img
+            src="../../../assets/images/m-f-icon.webp" />
+        <p>Home</p>
+    </a>
+    <a routerLink="/gadgets" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><img src="../../../assets/images/m-f-icon-2.webp" />
+        <p>Sell Gadgets</p>
+    </a>
+    <a routerLink="/profile/myOrders" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><img src="../../../assets/images/m-f-icon-3.webp" />
+        <p>My Order</p>
+    </a>
+    <a routerLink="/profile/myAccount" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><img src="../../../assets/images/m-f-icon-4.webp" />
+        <p>Profie</p>
+    </a>
+</div>

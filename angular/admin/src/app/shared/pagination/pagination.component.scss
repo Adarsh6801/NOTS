@@ -1,0 +1,29 @@
+.pagination {
+    list-style: none;
+    display: flex;
+    gap: 5px;
+    padding: 0;
+    margin: 20px 0px;
+
+    li {
+        padding: 5px 10px;
+        border: 1px solid #ccc;
+        cursor: pointer;
+        user-select: none;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+
+        &.active {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        &.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    }
+}
+

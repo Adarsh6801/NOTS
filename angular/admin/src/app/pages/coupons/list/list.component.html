@@ -1,0 +1,88 @@
+<div class="d-flex gap-1 fww">
+
+  <button *ngIf="addButton" type="button" (click)="addButtonNavigate()"
+    class="btn btn-outline-success">{{addButtonName}}</button>
+</div>
+<div>
+  <Strong>Total Coupons: {{totalCount}}</Strong>
+</div>
+
+<div class="card-grid">
+
+  <ng-container *ngIf="totalCount > 0">
+
+
+
+    <div class="order-card" *ngFor="let coupon of rows; let i = index">
+
+
+
+      <!-- <strong style="margin-left: 40%;">{{i+1}}</strong> -->
+
+      <div class="details">
+
+        <p><strong>Name:</strong> <span class="price"> {{coupon.name}} </span></p>
+        <p><strong>Code:</strong> {{coupon.code}} </p>
+        <p><strong>Amount:</strong> {{coupon.amount}}</p>
+
+
+      </div>
+
+      <div class="actions">
+        <!-- {{coupon.status}} -->
+        <button *ngIf="shoeEditbtn" (click)="editCoupon(coupon)" class="btn orange">Edit</button>
+        <button *ngIf="showdeletebtn" (click)="deleteRow(coupon)" class="btn red">Delete</button>
+
+      </div>
+
+      <!-- <div class="footer">
+            <button class="btn primary">Assign Now</button>
+        </div> -->
+
+
+
+
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="totalCount == 0">
+    <strong>No coupon found</strong>
+  </ng-container>
+
+</div>
+
+<app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+  (pageChange)="onPageChange($event)">
+</app-pagination>
+
+
+
+
+<!-- <app-common-table
+  [(search)]="search"
+  [pageSize]="pageSize"
+  [currentPage]="currentPage"
+  [rows]="rows"
+  [columns]="cols"
+  [actions]="actions"
+  [hasCheckbox]="true"
+  [isAction]="true"
+  [sortable]="true"
+  [sortColumn]="sortColumn"
+  [sortDirection]="sortDirection"
+  skin="whitespace-nowrap table-hover"
+  [totalCount]="totalCount"
+  [addButton]="addButton"
+  [addButtonName]="addButtonName"
+  [addButtonUrl]="addButtonUrl"
+  (pageChange)="onPageChange($event)"
+  (searchChange)="onSearchChange($event)"
+  (rowSelect)="onRowSelect($event)"
+  (pageSizeChange)="onPageSizeChange($event)"
+  (sortChange)="onSortChange($event)"
+  [hasCsvExport]="true"
+  [hasTxtExport]="true"
+  [hasPrintExport]="true"
+  [filters]="filters"
+  (filterChange)="onFilterChange($event)"
+></app-common-table> -->

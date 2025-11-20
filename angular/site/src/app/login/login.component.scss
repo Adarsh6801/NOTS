@@ -1,0 +1,409 @@
+/*-------------------- Login -------------*/
+.login {
+  padding: 100px 0 150px 0;
+  background: #f9fafa;
+  position: relative;
+}
+
+.login .container {
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+}
+
+.login-left {
+  width: 50%;
+}
+
+.login-right {
+  width: 47%;
+  padding: 25px;
+  margin-left: auto;
+}
+
+.login-left img {
+  width: 100%;
+}
+
+.login-right form {
+  background: #fff;
+  border-radius: 25px;
+  padding: 45px;
+}
+
+.login-right form h2 {
+  font-size: 30px;
+  color: #0c0c0c;
+  font-weight: 600;
+}
+
+.login-right form p {
+  color: #717885;
+  margin: 0;
+}
+
+.form-group {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.form-group label {
+  width: 100%;
+  font-size: 16px;
+  color: #718096;
+  padding-bottom: 10px;
+  margin-top: 5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 20px;
+  border: 1px solid #ced2d2;
+  box-shadow: 0px 2px 0px 0px #e7ebee33 inset;
+  border-radius: 7px;
+  margin-bottom: 2px;
+  font-size: 16px;
+  color: #000;
+}
+
+form span,
+form span a {
+  font-size: 14px;
+  text-decoration: none;
+  color: #717885;
+}
+
+form button {
+  margin-top: 20px;
+  width: 100%;
+  background: #00b344;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 10px 6px;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+form button img {
+  margin-left: 10px;
+}
+
+.login-right p.create-acc {
+  font-weight: 500;
+  color: #000;
+}
+
+.login:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  background: url(../../assets/images/sign-bg.webp) no-repeat;
+  background-size: contain;
+  background-position: bottom;
+  bottom: 0;
+  opacity: 0.4;
+}
+
+@media screen and (max-width: 767px) {
+  .login-left {
+    width: 100%;
+  }
+
+  .login-right {
+    width: 100%;
+    padding: 0;
+    margin-top: 2em;
+  }
+
+  .login-right form {
+    border-radius: 6px;
+    padding: 15px;
+  }
+  .login {
+    padding: 10px 0 150px 0;
+  }
+}
+
+/*-------------------- End Login -------------*/
+
+/*-------------------- Login OTP -------------*/
+.login {
+  padding: 30px 0;
+  background: #f9fafa;
+  position: relative;
+}
+
+.login .container {
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+}
+
+.login-left {
+  width: 50%;
+}
+
+.login-right {
+  width: 47%;
+  padding: 25px;
+  margin-left: auto;
+}
+
+.login-left img {
+  width: 100%;
+}
+
+.login-right form {
+  background: #fff;
+  border-radius: 25px;
+  padding: 45px;
+}
+
+.login-right form h2 {
+  font-size: 30px;
+  color: #0c0c0c;
+  font-weight: 600;
+}
+
+.login-right form p {
+  color: #717885;
+  margin: 0;
+}
+
+.form-group {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.form-group label {
+  width: 100%;
+  font-size: 16px;
+  color: #718096;
+  padding-bottom: 10px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 20px;
+  border: 1px solid #ced2d2;
+  box-shadow: 0px 2px 0px 0px #e7ebee33 inset;
+  border-radius: 7px;
+  margin-bottom: 2px;
+  font-size: 16px;
+  color: #000;
+}
+
+form span,
+form span a {
+  font-size: 14px;
+  text-decoration: none;
+  color: #717885;
+}
+
+form button {
+  margin-top: 20px;
+  width: 100%;
+  background: #00b344;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 10px 6px;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+form button img {
+  margin-left: 10px;
+}
+
+.login-right p.create-acc {
+  font-weight: 500;
+  color: #000;
+}
+
+.login:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  background: url(../../assets/images/sign-bg.webp) no-repeat;
+  background-size: contain;
+  background-position: bottom;
+  bottom: 0;
+  opacity: 0.4;
+}
+
+.otp-back {
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+
+.otp-back p {
+  font-size: 14px;
+}
+
+.otp-page h2 {
+  font-weight: 500 !important;
+  font-size: 24px !important;
+  margin: 0;
+}
+
+.otp-page h2 + p {
+  font-size: 33px;
+  color: #000 !important;
+  font-weight: 600;
+}
+
+.otp-input input {
+  width: 15% !important;
+  border: none !important;
+  border-bottom: 2px solid #c9c9c9 !important;
+  border-radius: 0 !important;
+}
+
+.otp-input {
+  display: flex;
+  gap: 17px;
+}
+
+.otp-page p.create-acc {
+  color: #000 !important;
+  font-weight: 400 !important;
+}
+
+.otp-page p.create-acc a {
+  font-weight: 600 !important;
+}
+
+@media screen and (max-width: 767px) {
+  .login-left {
+    width: 100%;
+  }
+
+  .login-right {
+    width: 100%;
+    padding: 0;
+    margin-top: 2em;
+  }
+
+  .login-right form {
+    border-radius: 6px;
+    padding: 15px;
+  }
+
+  .otp-page h2 {
+    font-size: 19px !important;
+  }
+
+  .otp-page h2 + p {
+    font-size: 27px;
+  }
+  .login {
+    padding: 10px 0 150px 0;
+  }
+}
+
+/*-------------------- End Login OTP-------------*/
+
+/*------------------------ Signup ------------------*/
+.login.signup .form-group {
+  margin-top: 0;
+}
+
+.login.signup h2 + p {
+  margin-bottom: 20px;
+}
+
+/*------------------------ End Signup ------------------*/
+
+::ng-deep .login_ph {
+  .input_btn {
+    ngx-intl-tel-input {
+      input {
+        width: 100%;
+        &:focus {
+          box-shadow: none !important;
+        }
+
+        &::-webkit-input-placeholder {
+          color: #ccc !important;
+          font-size: 16px !important;
+        }
+      }
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 0 0.25rem rgba(13, 109, 253, 0);
+    }
+  }
+}
+
+.login_ph {
+  .input_btn {
+    ngx-intl-tel-input {
+      width: 100%;
+      display: block;
+
+      .iti.iti--allow-dropdown {
+        width: 100%;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .iti {
+    position: relative;
+    width: 100%;
+
+    .iti__selected-flag {
+      position: absolute;
+      // top: 7px;
+      z-index: 1;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      // left: 10px;
+    }
+
+    .iti__country-list {
+      max-height: 300px;
+      overflow: hidden;
+      overflow-y: scroll;
+    }
+  }
+  .separate-dial-code input {
+    padding-left: 80px !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  ::ng-deep {
+    .iti.separate-dial-code input,
+    .iti.separate-dial-code.iti--allow-dropdown.iti-sdc-2 input,
+    .iti.separate-dial-code.iti--allow-dropdown.iti-sdc-3 input,
+    .iti.separate-dial-code.iti--allow-dropdown.iti-sdc-4 input {
+      padding-left: 83px !important;
+    }
+  }
+}
+
+
+.invalid-feedbacks span{
+  color: red !important;
+}
+
+
+.resend{
+  color: #717885;
+}

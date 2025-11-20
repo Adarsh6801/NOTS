@@ -1,0 +1,16 @@
+<ul class="flex rtl:space-x-reverse">
+  <li *ngFor="let breadcrumb of breadcrumbs; let first = first; let last = last">
+    <ng-container *ngIf="!first">
+      <span class="text-gray-500">&nbsp;/&nbsp;</span>
+    </ng-container>
+
+    <ng-container *ngIf="!last">
+      <a [routerLink]="breadcrumb.url" class="text-primary hover:underline">
+        {{ breadcrumb.label }}
+      </a>
+    </ng-container>
+    <ng-container *ngIf="last">
+      <span>{{ breadcrumb.label}}</span>
+    </ng-container>
+  </li>
+</ul>

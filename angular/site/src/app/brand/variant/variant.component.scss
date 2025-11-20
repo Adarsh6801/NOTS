@@ -1,0 +1,85 @@
+/* ---------- Select device variant --------------- */
+
+.device-variant {
+  text-align: center;
+  padding: 50px 0px 200px 0px;
+}
+.device-variant h2 {
+  font-size: 20px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 2em;
+}
+.device-variant img {
+  margin-bottom: 30px;
+}
+.device-variant p {
+  font-size: 20px;
+  color: #000;
+  font-weight: 500;
+}
+.storage-varient {
+  margin-bottom: 2em;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 49px;
+  margin-top: 2em;
+}
+.storage-varient button {
+  border: 1px solid #717885;
+  border-radius: 7px;
+  background: transparent;
+  position: relative;
+  font-size: 20px;
+  font-weight: 500;
+  padding: 12px 20px;
+  width: max-content;
+}
+.storage-varient button.active {
+  border-color: #00b344 !important;
+    padding: 8px 35px;
+    padding-right: 20px;
+   img.selected-mark {
+  
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+}
+.continue button {
+  background: #00b344;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 50px;
+}
+.device-variant:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  background: url(../../../assets/images/plus-plus.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.device-variant,
+.device-variant .container {
+  position: relative;
+}
+
+/* ---------- End Select device variant --------------- */
+
+@media screen and (max-width: 767px) {
+  .storage-varient {
+    gap: 20px;
+    button {
+      padding: 5px 10px;
+      // width: 110px;
+    }
+  }
+}

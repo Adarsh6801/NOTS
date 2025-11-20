@@ -1,0 +1,67 @@
+<div class="administrator_list">
+  <app-page-title title="Administrator List"></app-page-title>
+</div>
+
+<div class="d-flex gap-1 fww">
+
+  <button *ngIf="addButton" type="button" (click)="addButtonNavigate()"
+    class="btn btn-outline-success">{{addButtonName}}</button>
+</div>
+
+<div>
+  <Strong>Total Admin: {{totalCount}}</Strong>
+</div>
+<div *ngIf="isStagging" class="sms-toggle">
+  <label class="switch">
+    <input type="checkbox" [checked]="smsConfig == '1'" (change)="toggleSmsConfig($event)" />
+    <span class="slider round"></span>
+  </label>
+  <span class="label-text">
+    {{ smsConfig == '1' ? 'Production' : 'Development' }}
+  </span>
+</div>
+<div class="card-grid">
+
+
+  <ng-container *ngIf="totalCount > 0">
+
+
+
+    <div class="order-card" *ngFor="let admin of rows">
+
+      <div class="details">
+        <p><strong>First Name:</strong> {{admin.firstName}}</p>
+        <p><strong>Last Name:</strong> <span class="price"> {{admin.lastName}} </span></p>
+        <p><strong>email:</strong> {{admin.email}} </p>
+        <p><strong>Phone Number:</strong> {{admin.phone}}</p>
+
+      </div>
+
+      <div class="actions">
+
+        <button *ngIf="shoeEditbtn" (click)="editadmin(admin._id)" class="btn orange">Edit </button>
+        <button *ngIf="showdeletebtn" (click)="deleteadmin(admin._id)" class="btn red">Delete</button>
+
+      </div>
+
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="totalCount == 0">
+
+    <strong>No admin found</strong>
+
+  </ng-container>
+
+</div>
+
+<app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+  (pageChange)="onPageChange($event)">
+</app-pagination>
+<!-- <app-common-table [(search)]="search" [pageSize]="pageSize" [currentPage]="currentPage" [rows]="rows" [columns]="cols"
+  [actions]="actions" [hasCheckbox]="true" [isAction]="true" [sortable]="true" [sortColumn]="sortColumn"
+  [sortDirection]="sortDirection" skin="whitespace-nowrap table-hover" [totalCount]="totalCount" [addButton]="addButton"
+  [addButtonName]="addButtonName" [addButtonUrl]="addButtonUrl" (pageChange)="onPageChange($event)"
+  (searchChange)="onSearchChange($event)" (rowSelect)="onRowSelect($event)" (pageSizeChange)="onPageSizeChange($event)"
+  (sortChange)="onSortChange($event)" [hasCsvExport]="true" [hasTxtExport]="true" [hasPrintExport]="true"
+  [filters]="filters" (filterChange)="onFilterChange($event)"></app-common-table> -->

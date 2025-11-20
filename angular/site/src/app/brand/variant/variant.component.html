@@ -1,0 +1,25 @@
+<!-- ---------- Select device variant ---------------  -->
+
+<section class="device-variant">
+  <div class="container">
+    <h2>Select Your Device Variant to Sell</h2>
+    <img *ngIf="modelImage" [src]="modelImage" alt="Device Image" />
+    <p>{{ modelName }}</p>
+
+    <div class="storage-varient">
+      <button *ngFor="let variant of variants || []" [class.active]="selectedVariantSlug === variant?.variantSlug"
+        (click)="selectVariant(variant)">
+
+        <img *ngIf="selectedVariantSlug === variant?.variantSlug" src="../../assets/images/select_mark.webp"
+          alt="Selected" class="selected-mark" />
+
+        {{ variant?.name.trim() }}
+      </button>
+    </div>
+
+
+    <div class="continue">
+      <button (click)="estimation()">Continue</button>
+    </div>
+  </div>
+</section>

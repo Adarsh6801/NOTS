@@ -1,0 +1,162 @@
+<!-- <app-page-title [title]="editMode?'Edit Sub Admin':'Add Sub Admin'"></app-page-title> -->
+
+
+
+
+<div class="administrator-add panel">
+    <app-page-title [title]="editMode?'Edit Sub Administrator':'Add Sub Administrator'"></app-page-title>
+    <form [formGroup]="adminForm" (ngSubmit)="onSubmit()">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <app-input label="Username" id="username" placeholder="Enter Username" formControlName="username"
+                    className="form-input" [required]="true" [patterns]="usernamePatterns" [minLength]="3"
+                    [minLengthMessage]="'Username must be at least 3 characters'" [maxLength]="20"
+                    [maxLengthMessage]="'Username cannot exceed 20 characters'"></app-input>
+
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <app-input label="First Name" id="firstName" placeholder="Enter First Name" formControlName="firstName"
+                    className="form-input" [required]="true" [minLength]="2"
+                    [minLengthMessage]="'First name must be at least 2 characters'" [maxLength]="50"
+                    [maxLengthMessage]="'First name cannot exceed 50 characters'" [patterns]="namePatterns"></app-input>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12"> <app-input label="Last Name" id="lastName"
+                    placeholder="Enter Last Name" formControlName="lastName" className="form-input" [required]="true"
+                    [minLength]="2" [minLengthMessage]="'Last name must be at least 2 characters'" [maxLength]="50"
+                    [maxLengthMessage]="'Last name cannot exceed 50 characters'" [patterns]="namePatterns"></app-input>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <app-input label="Email" id="email" type="email" placeholder="Enter Email" formControlName="email"
+                    className="form-input" [required]="true" [patterns]="emailPatterns"></app-input>
+            </div>
+            <!-- <div class="col-lg-6 col-md-12">
+        <app-input label="Password" id="password" type="password" placeholder="Enter Password"
+          formControlName="password" className="form-input" [required]="editMode?false:true" [minLength]="8"
+          [minLengthMessage]="'Password must be at least 8 characters'" [maxLength]="50"
+          [maxLengthMessage]="'Password cannot exceed 50 characters'" [patterns]="passwordPatterns"></app-input>
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <app-input label="Confirm Password" id="confirmPassword" type="password" placeholder="Confirm Password"
+          formControlName="confirmPassword" className="form-input" [required]="editMode?false:true" [minLength]="8"
+          [minLengthMessage]="'Confirm password must be at least 8 characters'" [maxLength]="50"
+          [maxLengthMessage]="'Confirm password cannot exceed 50 characters'"></app-input>
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <div class="error-global" *ngIf="adminForm.errors?.['mismatch'] && adminForm.get('confirmPassword')?.touched">
+          Passwords do not match
+        </div>
+      </div> -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <label for="phoneNumber">Phone Number <span style="color: red;">*</span></label>
+                <!-- <ngx-intl-tel-input [cssClass]="'form-control'" [preferredCountries]="['us', 'gb', 'in']"
+          [enableAutoCountrySelect]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+          [searchCountryField]="[SearchCountryField.Name, SearchCountryField.DialCode, SearchCountryField.Iso2]"
+          [selectFirstCountry]="false" [selectedCountryISO]="phoneCountryISO" [phoneValidation]="true"
+          [separateDialCode]="true" formControlName="phoneNumber"></ngx-intl-tel-input> -->
+                <ngx-intl-tel-input [cssClass]="'form-control disable-country-select'" [preferredCountries]="['in']"
+                    [enableAutoCountrySelect]="false" [enablePlaceholder]="true" [selectFirstCountry]="true"
+                    [selectedCountryISO]="CountryISO.India" [phoneValidation]="true" [separateDialCode]="true"
+                    formControlName="phoneNumber">
+                </ngx-intl-tel-input>
+                <div *ngIf="adminForm.get('phoneNumber')?.touched && adminForm.get('phoneNumber')?.invalid"
+                    class="text-red-500 text-sm">
+                    Phone number is required.
+                </div>
+            </div>
+        </div>
+        <div class="df jce my-2">
+            <button type="submit" [disabled]="adminForm.invalid">Add</button>
+            <button type="button" (click)="backPreviousPage()">Cancel</button>
+        </div>
+    </form>
+
+    <div class="row management-access">
+        <div class="col-lg-6 col-md-6  col-6 table-header">
+            <div>
+                <h5>Management</h5>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6  col-6 table-header">
+            <div>
+                <h5>Access</h5>
+            </div>
+        </div>
+        <div *ngFor="let module of privilages; let i = index" class="col-lg-12 table-data">
+            <div class="row">
+
+                <div class="col-lg-6 col-md-6  col-6 py-2">{{ module.name }}</div>
+                <div class="col-lg-6 col-md-6  col-6 py-2">
+                    <input type="checkbox" [(ngModel)]="module.status" (ngModelChange)="toggleModule(i)" />
+                </div>
+                <div class="col-lg-12 child-container">
+
+                    <div *ngIf="module.status" class="">
+                        <div *ngFor="let child of module.children" class="row child-row">
+                            <div class="col-lg-6 col-md-6 col-6">
+                                <div class=" child-name">{{ child.name }}</div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-6">
+                                <div class="permissions">
+                                    <label><input type="checkbox" [(ngModel)]="child.status.view" />
+                                        <span>View</span></label>
+                                    <label><input type="checkbox" [(ngModel)]="child.status.add" />
+                                        <span>Add</span></label>
+
+                                    <label><input type="checkbox" [(ngModel)]="child.status.edit" />
+                                        <span>Edit</span></label>
+                                    <label><input type="checkbox" [(ngModel)]="child.status.delete" />
+                                        <span>Delete</span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- <div class="table-wrapper">
+
+        <div class="table">
+            <div class="table-header">
+                <div class="col-name">Management</div>
+                <div class="col-name">Access</div>
+
+            </div>
+
+            <div *ngFor="let module of privilages; let i = index">
+
+                <div class="table-row parent-row ">
+                    <div class="col-name ">{{ module.name }}</div>
+                    <div class="col-access ">
+
+                        <input type="checkbox" [(ngModel)]="module.status" (ngModelChange)="toggleModule(i)" />
+                    </div>
+                </div>
+
+
+                <div *ngIf="module.status" class="child-container">
+                    <div *ngFor="let child of module.children" class="child-row">
+                        <div class="child-name">{{ child.name }}</div>
+                        <div class="permissions">
+                            <label><input type="checkbox" [(ngModel)]="child.status.view" /> View</label>
+                            <label><input type="checkbox" [(ngModel)]="child.status.add" />
+                                Add</label>
+
+                            <label><input type="checkbox" [(ngModel)]="child.status.edit" /> Edit</label>
+                            <label><input type="checkbox" [(ngModel)]="child.status.delete" /> Delete</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+
+    </div> -->
+
+</div>

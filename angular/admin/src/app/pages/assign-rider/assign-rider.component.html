@@ -1,0 +1,970 @@
+<div class="assign_rider ">
+    <!-- <div class="mb-6 flex flex-wrap items-center justify-center gap-4 lg:justify-end">
+        <button type="button" class="btn btn-info gap-2">
+            <icon-send />
+            Send Invoice
+        </button>
+
+        <button type="button" class="btn btn-primary gap-2" (click)="print()">
+            <icon-printer />
+
+            Print
+        </button>
+
+        <button type="button" class="btn btn-success gap-2">
+            <icon-download />
+            Download
+        </button>
+
+        <a routerLink="/apps/invoice/add" class="btn btn-secondary gap-2">
+            <icon-plus />
+            Create
+        </a>
+
+        <a routerLink="/apps/invoice/edit" class="btn btn-warning gap-2">
+            <icon-edit />
+            Edit
+        </a>
+    </div> -->
+    <!-- <button *ngIf="orderDetails.status == 8" class="download_invoice" (click)="downloadInvoice(orderDetails.orderId)">
+        <span class="line-md--downloading-loop"></span>Invoice</button> -->
+
+    <button *ngIf="orderDetails.status == 7" class="download_invoice" (click)="downloadInvoice(orderDetails.orderId)">
+        <span class="line-md--downloading-loop"></span>Invoice</button>
+    <div class="panel">
+        <div class="flex flex-wrap justify-between gap-4 mb-3">
+            <div *ngIf="orderDetails.status == 1" class="text-1.5xl font-bold uppercase">Assign Rider</div>
+            <div *ngIf="orderDetails.status == 2" class="text-1.5xl font-bold uppercase"> Rider Assigned</div>
+            <div *ngIf="orderDetails.status == 7" class="text-1.5xl font-bold uppercase"> Pickup Completed</div>
+            <div *ngIf="orderDetails.status == 8" class="text-1.5xl font-bold uppercase"> Pickup Failed</div>
+            <div *ngIf="orderDetails.status == 9" class="text-1.5xl font-bold uppercase"> Order Returned</div>
+            <div *ngIf="orderDetails.status == 6" class="text-1.5xl font-bold uppercase">Order Cancelled</div>
+            <!-- <div class="text-1.5xl font-bold uppercase">Assign Rider</div> -->
+            <div class="shrink-0">
+                <img src="/assets/images/logo.svg" alt="" class="w-14 ltr:ml-auto rtl:mr-auto" />
+            </div>
+        </div>
+        <!-- <div class="px-4 ltr:text-right rtl:text-left">
+            <div class="mt-6 space-y-1 text-white-dark">
+                <div>13 Tetrick Road, Cypress Gardens, Florida, 33884, US</div>
+                <div>{{"vristo@gmail.com"}}</div>
+                <div>+1 (070) 123-4567</div>
+            </div>
+        </div> -->
+
+        <!-- <hr class="my-4 border-[#e0e6ed] dark:border-[#1b2e4b]" /> -->
+        <div class="assign_rider_dd mb-3">
+            <ng-container *ngIf="orderDetails.status == 1 || orderDetails.status == 2">
+                <div class="select_rider" *ngIf="riders.length >0">
+                    <ng-container *ngIf="orderDetails.status == 1 || orderDetails.status == 2">
+                        <ng-select [items]="riders" name="rider" bindLabel="riderName" bindValue="_id"
+                            [(ngModel)]="selectedRider" (change)="selectRider($event)">
+                        </ng-select>
+                        <button type="button" (click)="assignRider()" class="assign_rider_btn">Assign Rider</button>
+                    </ng-container>
+                    <ng-container *ngIf="orderDetails.status == 7">
+                        <span>
+                            <p>Order completed by {{orderDetails.riderName}} </p>
+                        </span>
+                    </ng-container>
+                </div>
+                <div class="xl:1/3 sm:w-1/2 lg:w-2/5" *ngIf="riders.length == 0">
+                    <div>
+                        <span>No Riders found for this picode
+                            {{this.orderDetails?.pickUpAddress?.pincode}}</span>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="orderDetails.status == 7">
+
+                <button type="button" (click)="returnOrder()" class="assign_rider_btn">Return</button>
+                <textarea class="form-textarea mt-4" placeholder="Enter Description" [(ngModel)]="retunDesc"
+                    name="description"></textarea>
+            </ng-container>
+            <ng-container *ngIf="orderDetails.status == 8">
+
+                <button type="button" (click)="assignRider()" class="assign_rider_btn">Retrive</button>
+            </ng-container>
+        </div>
+
+
+        <div class="issues_for_date">
+            <div class="issue_for">
+                <h5 class="mb-3 "> Customer Details</h5>
+                <!-- {{orderDetails.status}} -->
+                <h6><span>Name</span><span>:</span><span>{{orderDetails?.pickUpAddress?.firstName}}
+                        {{orderDetails?.pickUpAddress?.lastName}}</span></h6>
+                <h6><span>Phone Number</span><span>:</span><span>{{orderDetails?.pickUpAddress?.mobNumber?.code}}
+                        {{orderDetails?.pickUpAddress?.mobNumber?.number}}</span></h6>
+                <h6 class="address">
+                    <span>Address</span><span>:</span><span>{{orderDetails?.pickUpAddress?.addressArea}}</span>
+                </h6>
+                <h6 class="address">
+                    <span>City</span><span>:</span><span>{{orderDetails?.pickUpAddress?.city}}</span>
+                </h6>
+                <h6 class="address">
+                    <span>Pincode</span><span>:</span><span>{{orderDetails?.pickUpAddress?.pincode}}</span>
+                </h6>
+                <!-- <div>{{orderDetails.pickUpAddress.mobNumber.code}}</div> -->
+            </div>
+            <div class="issue_date">
+                <!-- <div class="mb-2 flex w-full items-center justify-between">
+                        <div class="text-white-dark">Invoice :</div>
+                        <div>#8701</div>
+                    </div> -->
+                <h5 class="mb-3 "> Order Details</h5>
+
+                <div class="mb-2 flex gap-2 w-full">
+                    <div class="text-white-dark">Ordered Date </div>
+                    <span> : </span> {{orderDetails.createdAt | date }}
+                </div>
+                <div class="mb-2 flex gap-2 w-full">
+                    <div class="text-white-dark">Order ID </div>
+                    <div> <span> : </span> {{orderDetails.orderId }} </div>
+                </div>
+                <div *ngIf="gadgetSlug=='tablet'||gadgetSlug=='phone'" class="mb-2 flex gap-2 w-full">
+                    <div class="text-white-dark">IMEI Number 1</div>
+                    <div> <span> : </span> {{orderDetails?.IMEI_Number?.first || '-' }} </div>
+                </div>
+                <div *ngIf="gadgetSlug=='tablet'||gadgetSlug=='phone'" class="mb-2 flex gap-2 w-full">
+                    <div class="text-white-dark">IMEI Number 2</div>
+                    <div> <span> : </span> {{orderDetails?.IMEI_Number?.second || '-' }} </div>
+                </div>
+
+
+                <div *ngIf="gadgetSlug=='laptop'||gadgetSlug=='desktop'||gadgetSlug=='gaming_console'||gadgetSlug=='smartwatch'||gadgetSlug=='earbuds'||gadgetSlug=='tv'||gadgetSlug=='camera'"
+                    class="mb-2 flex gap-2 w-full">
+                    <div class="text-white-dark">Serial Number</div>
+                    <div> <span> : </span> {{orderDetails?.IMEI_Number?.first || '-' }} </div>
+                </div>
+
+
+                <!-- <div class="flex w-full items-center justify-between">
+                        <div class="text-white-dark">Shipment ID :</div>
+                        <div>#SHP-8594</div>
+                    </div> -->
+            </div>
+        </div>
+        <div *ngIf="orderDetails.status == 8">
+            <div class="failure-details">
+                <h3>Failed Reasons</h3>
+                <table>
+                    <tr>
+                        <td class="label" for="failedComments">Failed Comments</td>
+
+                        <td class="value"> {{(orderDetails.failedComments && orderDetails.failedComments != '')
+                            ?
+                            orderDetails.failedComments : '-' }}
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label" for="customerExpectationAmount">Customer Expectation Amount</td>
+
+                        <td class="value">
+                            {{(orderDetails.customerExpectationAmount
+                            && orderDetails.customerExpectationAmount != '') ?
+                            orderDetails.customerExpectationAmount : '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label" for="failedReason">Failed Reason:</td>
+
+                        <td class="value">{{(orderDetails.failedReason && orderDetails.failedReason != '') ?
+                            orderDetails.failedReason : '-' }} </td>
+                    </tr>
+                </table>
+            </div>
+
+
+        </div>
+        <div *ngIf="orderDetails.status == 9">
+            <div class="failure-details">
+                <h3>Returned Details</h3>
+                <table>
+                    <tr>
+                        <td class="label" for="failedComments">Returned Reason</td>
+                        <td class="value">{{(orderDetails.returnReason && orderDetails.returnReason != '') ?
+                            orderDetails.returnReason : '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label" for="customerExpectationAmount">Return By</td>
+                        <td class="value">{{orderDetails.returnBy}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label" for="failedReason">Returned By Name:</td>
+                        <td class="value">{{orderDetails.returnedByName}}</td>
+                    </tr>
+                </table>
+            </div>
+
+
+        </div>
+        <div *ngIf="orderDetails.status == 6">
+            <div class="failure-details">
+                <h3>Cancelled Details</h3>
+                <table>
+                    <tr>
+                        <td class="label" for="failedComments">Cancelled by</td>
+                        <td class="value">{{(orderDetails.canceledMessage && orderDetails.canceledMessage != '') ?
+                            orderDetails.canceledMessage : '-' }}</td>
+
+
+                    </tr>
+                    <tr>
+                        <td class="label" for="failedComments">Cancelled Reason</td>
+                        <td class="value">{{(orderDetails.cancelledReason && orderDetails.cancelledReason != '') ?
+                            orderDetails.cancelledReason : '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label" for="failedComments">Cancelled Comments</td>
+                        <td class="value">{{(orderDetails.cancelledComments && orderDetails.cancelledComments != '') ?
+                            orderDetails.cancelledComments : '-' }}</td>
+                    </tr>
+                    <!-- <tr>
+                        <td class="label" for="customerExpectationAmount">Return By</td>
+                        <td class="value">{{orderDetails.returnBy}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label" for="failedReason">Returned By Name:</td>
+                        <td class="value">{{orderDetails.returnedByName}}</td>
+                    </tr> -->
+                </table>
+            </div>
+
+
+        </div>
+        <div *ngIf="orderDetails.status == 7">
+            <div class="text-white-dark order_details">Order Details :</div>
+            <div class="id_proof_front_back row">
+                <div class="col-md-2">
+                    <h6 class="text-white-dark mb-2">Id Proof Front :</h6>
+                    <img (click)="openModal(imageEnlarge, s3Url + orderDetails.customerDetails.idProofFront)"
+                        src="{{s3Url + orderDetails.customerDetails.idProofFront}}" alt="">
+                </div>
+                <div class="col-md-2">
+
+                    <h6 class="text-white-dark mb-2">Id Proof Back :</h6>
+                    <img (click)="openModal(imageEnlarge, s3Url + orderDetails.customerDetails.idProofBack)"
+                        src="{{s3Url + orderDetails.customerDetails.idProofBack}}" alt="">
+                </div>
+                <div class="col-md-2">
+
+                    <h6 class="text-white-dark mb-2">Id Proof Front Optional :</h6>
+                    <img (click)="openModal(imageEnlarge, s3Url + orderDetails.customerDetails.idProofBack)"
+                        src="{{s3Url + orderDetails.customerDetails.idProofFrontOptional}}" alt="">
+                </div>
+                <div class="col-md-2">
+
+                    <h6 class="text-white-dark mb-2">Id Proof Back Optional:</h6>
+                    <img (click)="openModal(imageEnlarge, s3Url + orderDetails.customerDetails.idProofBack)"
+                        src="{{s3Url + orderDetails.customerDetails.idProofBackOptional}}" alt="">
+                </div>
+                <div class="col-md-2">
+
+                    <h6 class="text-white-dark mb-2">Bill :</h6>
+                    <img (click)="openModal(imageEnlarge, s3Url + orderDetails.customerDetails.idProofBack)"
+                        src="{{s3Url + orderDetails.customerDetails.bill}}" alt="">
+                </div>
+            </div>
+            <div>
+                <div class="order_details">Device Info :</div>
+                <div class="device_info row">
+                    <div class="col-lg-2">
+                        <h6 class="text-white-dark">Top :</h6>
+                        <img (click)="openModal(imageEnlarge, s3Url + orderDetails.deviceDetails.top)"
+                            src="{{s3Url + orderDetails.deviceDetails.top}}" alt="">
+                    </div>
+                    <div class="col-lg-2">
+                        <h6 class="text-white-dark">Bottom :</h6>
+                        <img (click)="openModal(imageEnlarge, s3Url + orderDetails.deviceDetails.bottom)"
+                            src="{{s3Url + orderDetails.deviceDetails.bottom}}" alt="">
+                    </div>
+                    <div class="col-lg-2">
+                        <h6 class="text-white-dark">Left :</h6>
+                        <img (click)="openModal(imageEnlarge, s3Url + orderDetails.deviceDetails.left)"
+                            src="{{s3Url + orderDetails.deviceDetails.left}}" alt="">
+                    </div>
+                    <div class="col-lg-2">
+                        <h6 class="text-white-dark">Right :</h6>
+                        <img (click)="openModal(imageEnlarge, s3Url + orderDetails.deviceDetails.right)"
+                            src="{{s3Url + orderDetails.deviceDetails.right}}" alt="">
+                    </div>
+                    <div class="col-lg-2">
+                        <h6 class="text-white-dark">Back :</h6>
+                        <img (click)="openModal(imageEnlarge, s3Url + orderDetails.deviceDetails.back)"
+                            src="{{s3Url + orderDetails.deviceDetails.back}}" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button *ngIf="(orderDetails.status == 1 || orderDetails.status == 2) && !isShowCompleteOrder  " type="button"
+            (click)="showRequote()" class="assign_rider_btn">
+            <span *ngIf="!showRequiote"> Re Quote
+            </span>
+            <span *ngIf="showRequiote">Summary
+            </span>
+        </button>
+
+        <button *ngIf="orderDetails.status == 1 || orderDetails.status == 2 " type="button"
+            (click)="showCompleteOrder()" class="assign_rider_btn">
+
+            <span *ngIf="!isShowCompleteOrder">Complete Order
+            </span>
+            <span *ngIf="isShowCompleteOrder">Back
+            </span>
+        </button>
+
+
+        <ng-container *ngIf="isShowCompleteOrder && (orderDetails.status == 1 || orderDetails.status == 2) ">
+            <div class="issues_for_date">
+                <div class="issue_for">
+                    <h5 *ngIf="gadgetSlug=='tablet'||gadgetSlug=='phone'" class="m-2 "> IMEI Number 1</h5>
+                    <h5 *ngIf="gadgetSlug=='laptop'||gadgetSlug=='desktop'||gadgetSlug=='gaming_console'||gadgetSlug=='smartwatch'||gadgetSlug=='earbuds'||gadgetSlug=='tv'||gadgetSlug=='camera'"
+                        class="m-2 "> Serial Number</h5>
+
+                    <input type="text" name="imeiNumber" id="imeiNumber" [(ngModel)]="imeiNumber" required>
+
+
+                    <h5 *ngIf="gadgetSlug=='tablet'||gadgetSlug=='phone'" class="m-2 "> IMEI Number 2</h5>
+
+                    <input *ngIf="gadgetSlug=='tablet'||gadgetSlug=='phone'" type="text" name="imeiNumber2"
+                        id="imeiNumber2" [(ngModel)]="imeiNumber2" required>
+
+                </div>
+                <!-- <div class="issue_for">
+                    <h5 class="m-2 "> IMEI Number 2</h5>
+
+                    <input type="text" name="imeiNumber2" id="imeiNumber2" [(ngModel)]="imeiNumber2" required>
+
+
+
+                </div> -->
+            </div>
+
+            <div class="section">
+                <h3>Customer Details</h3>
+
+                <div class="upload-grid">
+
+                    <div class="upload-box" (click)="triggerFileInput('idFront')">
+                        <ng-container *ngIf="previewUrls['idFront']; else placeholder">
+                            <img [src]="previewUrls['idFront']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #idFront (change)="onImageSelected($event, 'idFront')" />
+
+                        <strong>Id Front</strong>
+                    </div>
+
+
+                    <div class="upload-box" (click)="triggerFileInput('idBack')">
+                        <ng-container *ngIf="previewUrls['idBack']; else placeholder">
+                            <img [src]="previewUrls['idBack']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #idBack (change)="onImageSelected($event, 'idBack')" />
+                        <strong>Id Back</strong>
+                    </div>
+
+
+                    <div class="upload-box" (click)="triggerFileInput('idFrontOptional')">
+                        <ng-container *ngIf="previewUrls['idFrontOptional']; else placeholder">
+                            <img [src]="previewUrls['idFrontOptional']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #idFrontOptional
+                            (change)="onImageSelected($event, 'idFrontOptional')" />
+
+                        <strong>Id Front Optional</strong>
+                    </div>
+
+                    <div class="upload-box" (click)="triggerFileInput('idBackOptional')">
+                        <ng-container *ngIf="previewUrls['idBackOptional']; else placeholder">
+                            <img [src]="previewUrls['idBackOptional']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #idBackOptional
+                            (change)="onImageSelected($event, 'idBackOptional')" />
+                        <strong>Id Back Optional</strong>
+                    </div>
+
+
+                    <div class="upload-box" (click)="triggerFileInput('bill')">
+                        <ng-container *ngIf="previewUrls['bill']; else placeholder">
+                            <img [src]="previewUrls['bill']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #bill (change)="onImageSelected($event, 'bill')" />
+                        <strong>Bill Optional</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Device Details</h3>
+                <div class="upload-grid">
+
+
+                    <div class="upload-box" (click)="triggerFileInput('top')">
+                        <ng-container *ngIf="previewUrls['top']; else placeholder">
+                            <img [src]="previewUrls['top']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #top (change)="onImageSelected($event, 'top')" />
+                        <strong>Top</strong>
+                    </div>
+
+
+
+
+                    <div class="upload-box" (click)="triggerFileInput('bottom')">
+                        <ng-container *ngIf="previewUrls['bottom']; else placeholder">
+                            <img [src]="previewUrls['bottom']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #bottom (change)="onImageSelected($event, 'bottom')" />
+                        <strong>Bottom</strong>
+
+                    </div>
+
+                    <div class="upload-box" (click)="triggerFileInput('front')">
+                        <ng-container *ngIf="previewUrls['front']; else placeholder">
+                            <img [src]="previewUrls['front']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #front (change)="onImageSelected($event, 'front')" />
+                        <strong>Front</strong>
+
+                    </div>
+
+                    <div class="upload-box" (click)="triggerFileInput('back')">
+                        <ng-container *ngIf="previewUrls['back']; else placeholder">
+                            <img [src]="previewUrls['back']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #back (change)="onImageSelected($event, 'back')" />
+                        <strong>Back</strong>
+
+                    </div>
+
+                    <div class="upload-box" (click)="triggerFileInput('right')">
+                        <ng-container *ngIf="previewUrls['right']; else placeholder">
+                            <img [src]="previewUrls['right']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #right (change)="onImageSelected($event, 'right')" />
+                        <strong>Right</strong>
+
+                    </div>
+
+                    <div class="upload-box" (click)="triggerFileInput('left')">
+                        <ng-container *ngIf="previewUrls['left']; else placeholder">
+                            <img [src]="previewUrls['left']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #left (change)="onImageSelected($event, 'left')" />
+                        <strong>Left</strong>
+
+                    </div>
+                    <!-- 
+                    <div class="upload-box" (click)="triggerFileInput('device3')">
+                        <ng-container *ngIf="previewUrls['device3']; else placeholder">
+                            <img [src]="previewUrls['device3']" alt="Preview" class="preview-image" />
+                        </ng-container>
+                        <ng-template #placeholder>
+                            <div>➕</div>
+                            <span>Add</span>
+                        </ng-template>
+                        <input type="file" hidden #bill (change)="onImageSelected($event, 'device3')" />
+                    </div> -->
+
+
+                </div>
+            </div>
+
+
+
+
+            <div class="bg-white p-6 rounded-xl shadow-sm w-full max-w-sm mx-auto border order-payout">
+                <h3 class="text-lg font-semibold mb-4">Order Payout</h3>
+
+                <div class="space-y-3 text-sm text-gray-700">
+                    <!-- Selling Price -->
+                    <div class="flex justify-between items-center">
+                        <label for="sellingPrice">Selling Price</label>
+                        <span>{{orderDetails.evaluatedValue}}</span>
+
+                    </div>
+
+                    <!-- Adjustment -->
+                    <div class="flex justify-between items-center">
+                        <label for="adjustment">Adjustment</label>
+                        <span>{{adjustment}}</span>
+                        <!-- <input id="adjustment" type="number" (input)="calculatePaidAmount()"
+                            class="text-right border border-gray-300 rounded-md px-2 py-1 w-32"
+                            [(ngModel)]="adjustment" /> -->
+                    </div>
+
+                    <!-- Total -->
+                    <!-- <div class="flex justify-between font-semibold items-center">
+                        <span>Total</span>
+                        <span>{{adjustment}}</span>
+
+                    </div> -->
+                </div>
+
+                <!-- Paid Amount -->
+                <div class="mt-6">
+                    <label class="block text-sm text-gray-600 font-medium mb-1">Paid Amount</label>
+                    <input id="sellingPrice" type="number" (input)="calculatePaidAmount()"
+                        class="text-right border border-gray-300 rounded-md px-2 py-1 w-32"
+                        [(ngModel)]="sellingPrice" />
+                </div>
+            </div>
+
+
+
+
+            <!-- <canvas #canvas width="400" height="300"></canvas> -->
+
+
+            <button type="button" (click)="completeOrder()" class="assign_rider_btn">
+
+                <span>Complete Order
+                </span>
+
+            </button>
+
+        </ng-container>
+
+
+        <ng-container *ngIf="!isShowCompleteOrder">
+
+
+
+            <ng-container *ngIf="!showRequiote">
+
+                <div class="summary-container mt-3" *ngIf="orderDetails.summary && orderDetails.summary.length > 0">
+                    <h5 class="sec_head ">Summary</h5>
+                    <hr class="my-2">
+                    <div *ngFor="let category of orderDetails.summary" class="category-block">
+
+                        <ng-container *ngIf="category.summary.length > 0">
+
+
+                            <h4 class="category-title">{{ category.questionCategoryTitle }}</h4>
+
+                            <div class="summary-row header">
+                                <div class="column question">Question</div>
+                                <div class="column answer">Answer</div>
+                            </div>
+
+
+                            <div *ngFor="let questions of category.summary" class="summary-row">
+                                <div class="column question">{{ questions.question }}</div>
+                                <div class="column answer">{{ questions.answer }}</div>
+                            </div>
+
+                        </ng-container>
+
+
+                    </div>
+                </div>
+            </ng-container>
+
+            <ng-container *ngIf="showRequiote" class="">
+
+
+
+                <section class="evalution 1">
+                    <div class="eva-left eva-left-top-resp">
+                        <!-- <div class="eva-mobile-box">
+                                <span><img [src]="modelImage" alt="" /></span>
+                                <div>
+                                    <h3 style="width: -webkit-fill-available;">{{ selectedVariant?.modelName }}</h3>
+                                    <p>{{ selectedVariant?.name }}</p>
+                                </div>
+                            </div> -->
+
+                        <div class="conditions-list">
+                            <div *ngFor="let category of answeredList; let i = index" class="conditions"
+                                [class.active]="i === currentCategoryIndex"
+                                [class.completed]="i < currentCategoryIndex">
+                                <span>{{ i + 1 }}</span>
+                                <div>
+                                    <h4>{{ category.questionCategoryTitle }}</h4>
+                                    <p>{{ category.questionCategoryDescription }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="eva-center">
+                        <div *ngIf="currentCategory" class="eva-center-box">
+                            <ng-container
+                                *ngIf="currentCategory.questionCategoryTitle.toLowerCase() === 'warranty'; else normalQuestions">
+                                <div *ngIf="shouldShowWarrantyWarning(); else showWarrantyQuestions"
+                                    class="warranty-warning">
+                                    <h3>Warranty not valid for damaged devices.</h3>
+                                </div>
+
+                                <ng-template #showWarrantyQuestions>
+                                    <div *ngFor="let question of currentCategory.document; let qIndex = index">
+                                        <div *ngIf="!shouldHideQuestion(currentCategory._id, question)"
+                                            [ngClass]="{'disabled-question': !isQuestionActive(qIndex)}"
+                                            class="ans-box">
+                                            <h3>{{ question.title }}</h3>
+                                            <h4>{{ question.subTitle }}</h4>
+
+                                            <div *ngIf="question.displayType === 'List'">
+                                                <!-- AGE STYLE CUSTOM BLOCK -->
+                                                <div
+                                                    *ngIf="question.options[0]?.key !== 'yes' && question.options[0]?.key !== 'no'">
+                                                    <div class="age-box" *ngFor="let opt of question.options">
+                                                        <div class="age-radio-bt">
+                                                            <input type="radio" [name]="question._id"
+                                                                [checked]="answers[currentCategory._id]?.[question._id]?.[0] === opt.key"
+                                                                (change)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)" />
+                                                            <span class="checkmark"></span>
+                                                        </div>
+                                                        <div class="age-box-cnt">
+                                                            <h6>{{ opt.name }}</h6>
+                                                            <p *ngIf="opt.name.toLowerCase().includes('month')">
+                                                                Valid bill mandatory</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- DEFAULT YES/NO STYLE -->
+                                                <div class="yes-no"
+                                                    *ngIf="question.options[0]?.key === 'yes' || question.options[0]?.key === 'no'">
+                                                    <label *ngFor="let opt of question.options">
+                                                        <input type="radio" [name]="question._id"
+                                                            [checked]="answers[currentCategory._id]?.[question._id]?.[0] === opt.key"
+                                                            (change)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)" />
+                                                        <span>
+                                                            <img [src]="opt.key === 'yes' ? './assets/images/tick.webp' : './assets/images/close-tick.webp'"
+                                                                alt="{{ opt.key }}" />
+                                                            {{ opt.name }}
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <div class="mark-issues-list" *ngIf="question.displayType === 'Grid'">
+                                                <div class="mark-issue-box" *ngFor="let opt of question.options"
+                                                    (click)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)"
+                                                    [ngClass]="{ 'selected-box': isOptionSelected(currentCategory, question, opt.key) }">
+                                                    <span><img *ngIf="opt.image"
+                                                            [src]="s3Url + 'cashipe-2k25/' + opt.image" /></span>
+                                                    <p>{{ opt.name }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </ng-container>
+
+                            <ng-template #normalQuestions>
+                                <div *ngFor="let question of currentCategory.document; let qIndex = index">
+                                    <div *ngIf="!shouldHideQuestion(currentCategory._id, question)"
+                                        [ngClass]="{'disabled-question': !isQuestionActive(qIndex)}" class="ans-box">
+                                        <h3>{{ question.title }}</h3>
+                                        <h4>{{ question.subTitle }}</h4>
+
+                                        <div *ngIf="question.displayType === 'List'">
+                                            <div
+                                                *ngIf="question.options[0]?.key !== 'yes' && question.options[0]?.key !== 'no'">
+                                                <div class="age-box" *ngFor="let opt of question.options">
+                                                    <div class="age-radio-bt">
+                                                        <input type="radio" [name]="question._id"
+                                                            [checked]="answers[currentCategory._id]?.[question._id]?.[0] === opt.key"
+                                                            (change)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)" />
+                                                        <span class="checkmark"></span>
+                                                    </div>
+                                                    <div class="age-box-cnt">
+                                                        <h6>{{ opt.name }}</h6>
+                                                        <p *ngIf="opt.name.toLowerCase().includes('month')">Valid
+                                                            bill mandatory</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="yes-no"
+                                                *ngIf="question.options[0]?.key === 'yes' || question.options[0]?.key === 'no'">
+                                                <label *ngFor="let opt of question.options">
+                                                    <input type="radio" [name]="question._id"
+                                                        [checked]="answers[currentCategory._id]?.[question._id]?.[0] === opt.key"
+                                                        (change)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)" />
+                                                    <span>
+                                                        <img [src]="opt.key === 'yes' ? './assets/images/tick.webp' : './assets/images/close-tick.webp'"
+                                                            alt="{{ opt.key }}" />
+                                                        {{ opt.name }}
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="mark-issues-list" *ngIf="question.displayType === 'Grid'">
+                                            <div class="mark-issue-box" *ngFor="let opt of question.options"
+                                                (click)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)"
+                                                [ngClass]="{ 'selected-box': isOptionSelected(currentCategory, question, opt.key) }">
+
+                                                <span><img *ngIf="opt.image"
+                                                        [src]="s3Url + 'cashipe-2k25/' + opt.image" /></span>
+                                                <p>{{ opt.name }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </div>
+
+                        <div class="back-next">
+                            <button class="back-but" *ngIf="currentCategoryIndex !== 0" (click)="goBack()">
+                                <img src="./assets/images/left-back.webp" />Go Back
+                            </button>
+                            <button class="next-but" [ngClass]="{ 'active-next': isCurrentCategoryComplete() }"
+                                [disabled]="!isCurrentCategoryComplete()" (click)="submitCategoryAnswers()">
+                                {{ currentCategoryIndex + 1 === answeredList.length ? 'FINISH' : 'NEXT' }}
+                                <img src="./assets/images/right-arrow-img.webp" />
+                            </button>
+                        </div>
+                    </div>
+                    <div class="eva-left eva-left-bottom-resp">
+                        <div class="eva-mobile-box">
+                            <span><img [src]="modelImage" alt="" /></span>
+                            <div>
+                                <h3 style="width: -webkit-fill-available;">{{ selectedVariant?.modelName }}</h3>
+                                <p>{{ selectedVariant?.name }}</p>
+                            </div>
+                        </div>
+
+                        <div class="conditions-list">
+                            <div *ngFor="let category of answeredList; let i = index" class="conditions"
+                                [class.active]="i === currentCategoryIndex"
+                                [class.completed]="i < currentCategoryIndex">
+                                <span>{{ i + 1 }}</span>
+                                <div>
+                                    <h4>{{ category.questionCategoryTitle }}</h4>
+                                    <p>{{ category.questionCategoryDescription }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="eva-right" *ngIf="evaluationSummary && evaluationSummary.length !==0 ">
+                            <h2>Evaluation Summary</h2>
+                            <div *ngIf="evaluationSummary.length > 0; else noSummary">
+                                <div *ngFor="let section of evaluationSummary" class="eve-cnt">
+                                    <ng-container *ngIf="section.summary?.length > 0">
+                                        <h3>{{ section.questionCategoryTitle }}</h3>
+                                        <p *ngFor="let item of section.summary">{{ item }}</p>
+                                    </ng-container>
+                                </div>
+                            </div>
+                            <ng-template #noSummary>
+                                <p>No evaluation summary available.</p>
+                            </ng-template>
+                        </div> -->
+                </section>
+
+
+
+
+                <!-- <form class="py-4 request_tab">
+                   
+                   
+                    <tabset>
+                        <tab *ngFor="let questionCat of allAnswers ;let i = index"
+                            [heading]="questionCat.questionCategoryTitle" [active]="i === activeTabIndex">
+
+                            <div *ngFor="let subquest of questionCat.document" class="my-3 border-bottom pb-3">
+                                <div class="mb-2">
+
+                                    <h5 class="fw-bold fs-6">{{ subquest.title }}</h5>
+                                    <p *ngIf="subquest.subTitle" class="text-muted my-2">{{ subquest.subTitle }}
+                                    </p>
+                                </div>
+
+                                <div *ngIf="subquest.selectionType === 'Multiple'" class="row">
+                                    <div *ngFor="let option of subquest.options" class="col-6 col-md-3">
+                                        <div class="custom-check-wrapper" [ngClass]="{'has_image':option.hasImage}">
+                                            <input type="checkbox" class="d-none"
+                                                [id]="'checkbox-' + subquest.title + '-' + option.name"
+                                                [value]="option.name" (change)="option.selected = !option.selected" />
+
+                                            <label class="custom-check-label"
+                                                [for]="'checkbox-' + subquest.title + '-' + option.name"
+                                                [ngClass]="{ 'selected': option.selected }">
+                                                <div>{{ option.name }}</div>
+                                                <img *ngIf="option.hasImage"
+                                                    [src]="s3Url + 'cashipe-2k25/' + option.image" alt="Option image"
+                                                    class="img-fluid mt-2" style="max-height: 80px;" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="subquest.selectionType === 'Single'" class="row">
+                                    <div *ngFor="let option of subquest.options" class="col-6 col-md-3">
+                                        <div class="custom-radio-wrapper" [ngClass]="{'has_image':option.hasImage}">
+                                            <input type="radio" class="d-none" name="custom-radio-{{ subquest.title }}"
+                                                [id]="'radio-' + subquest.title + '-' + option.name"
+                                                [value]="option.name" [(ngModel)]="subquest.selected" />
+
+                                            <label class="custom-radio-label"
+                                                [for]="'radio-' + subquest.title + '-' + option.name"
+                                                [ngClass]="{ 'selected': subquest.selected === option.name }">
+                                                <div>{{ option.name }}</div>
+                                                <img *ngIf="option.hasImage"
+                                                    [src]="s3Url + 'cashipe-2k25/' + option.image" alt="Option image"
+                                                    class="img-fluid mt-2" style="max-height: 80px;" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </tab>
+                    </tabset>
+                    <div class="d-flex justify-content-between mt-4">
+                        <button class="btn btn-secondary" (click)="prevTab()" [disabled]="activeTabIndex === 0">
+                            Back
+                        </button>
+
+                        <ng-container *ngIf="activeTabIndex < allAnswers.length - 1; else finishBtn">
+                            <button class="btn btn-primary" (click)="nextTab()">
+                                Next
+                            </button>
+                        </ng-container>
+
+                        <ng-template #finishBtn>
+                            <button class="btn btn-success" (click)="finishForm()">
+                                Finish
+                            </button>
+                        </ng-template>
+                    </div>
+                </form> -->
+
+
+
+
+            </ng-container>
+
+            <div class="table-wrapper mt-6">
+
+                <div class="table-responsive ">
+                    <table class="table-striped">
+                        <thead>
+                            <tr>
+                                <ng-container *ngFor="let item of columns">
+                                    <th [ngClass]="item.class">{{ item.label }}</th>
+                                </ng-container>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>1</td>
+                                <td>{{ orderDetails.gadgetName }}</td>
+                                <td>{{ orderDetails.seriesModelName }}</td>
+                                <td>{{ orderDetails.variantname }}</td>
+
+
+
+                                <td>{{ orderDetails.isCouponApplied && orderDetails.couponName ? orderDetails.couponName
+                                    : '-'
+
+                                    }}</td>
+                                <td>{{ orderDetails.isCouponApplied && orderDetails.couponCode ?
+                                    orderDetails.couponCode :
+                                    '-' }}</td>
+                                <td>{{ orderDetails.isCouponApplied && orderDetails.couponAmount ?
+                                    orderDetails.couponAmount
+                                    :
+                                    '-'
+                                    }}</td>
+                                <td class="ltr:text-right rtl:text-left">&#8377; {{ orderDetails.paidAmount ?
+                                    orderDetails.paidAmount :
+                                    orderDetails.evaluatedValue }}</td>
+
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2">
+                <div></div>
+                <div class="space-y-2 ltr:text-right rtl:text-left">
+                    <!-- <div class="flex items-center">
+                    <div class="flex-1">Subtotal</div>
+                    <div class="w-[37%]">$3255</div>
+                </div>
+                <div class="flex items-center">
+                    <div class="flex-1">Tax</div>
+                    <div class="w-[37%]">$700</div>
+                </div>
+                <div class="flex items-center">
+                    <div class="flex-1">Shipping Rate</div>
+                    <div class="w-[37%]">$0</div>
+                </div>
+                <div class="flex items-center">
+                    <div class="flex-1">Discount</div>
+                    <div class="w-[37%]">$10</div>
+                </div> -->
+                    <div class="sell_price">
+                        <h6>Sell Price</h6>
+                        <p>&#8377; {{ orderDetails.paidAmount ? orderDetails.paidAmount :
+                            orderDetails.evaluatedValue }} </p>
+                    </div>
+                </div>
+            </div>
+
+
+        </ng-container>
+    </div>
+</div>
+
+<ng-template #imageEnlarge>
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+    <div class="modal-body text-center">
+        <img *ngIf="selectedEnlargedImage" [src]="selectedEnlargedImage" class="img-fluid rounded shadow"
+            alt="Enlarged Image">
+    </div>
+</ng-template>

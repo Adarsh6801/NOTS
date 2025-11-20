@@ -1,0 +1,107 @@
+<!-- --------------------- Sell Now --------------------- -->
+<section class="sell-now-page">
+    <div class="container">
+        <div class="sell-now-top">
+            <h1>Sell now for amazing Price</h1>
+            <div class="sell-now-left">
+                <span><img [src]="variantImage" /></span>
+                <div class="phone-det">
+                    <!-- <h5>Apple iPhone 16 Pro Max, 256 GB</h5> -->
+                    <h5>{{ variantName }}, {{ variantStorage }}</h5>
+                    <p>Instantly Sell and Get</p>
+                    <h3>₹{{ displayEvaluatedValue }}</h3>
+                    <!-- <h3>₹73,000</h3> -->
+                    <button (click)="confirmToSell()">
+                        {{ user ? 'Confirm to sell' : 'Login to view the estimated price' }}
+                        <img src="../../assets/images/right-arrow-img.webp" />
+                    </button>
+                </div>
+            </div>
+            <div class="sell-now-right">
+                <h2>Price Breakout</h2>
+                <div class="set-price-box">
+                    <div>Get Value <span>₹{{ displayEvaluatedValue }}</span></div>
+                    <div class="promo-code">
+                        Promo Code
+                        <span style="width: 40%;">
+                            <input type="text" placeholder="Have a Promo Code?" [(ngModel)]="coupon"
+                                [readonly]="promoApplied" />
+                            <button (click)="promoApplied ? removePromo() : applyPromo()"
+                                [ngClass]="{ 'remove-button': promoApplied }">
+                                {{ promoApplied ? 'Remove' : 'Apply' }}
+                            </button>
+                        </span>
+                    </div>
+                    <div class="final-prices">Get Value <span>₹{{ displayFinalPrice }}</span></div>
+                    <a (click)="openSummaryModal()">Review Report Summary</a>
+
+                </div>
+            </div>
+        </div>
+        <div class="sell-now-bottom">
+            <h3>Trust built on our promise</h3>
+
+            <!-- <div class="trust-built" *ngIf="isBrowser">
+                <carousel [isAnimated]="true" [itemsPerSlide]="4" [interval]="2500" [noWrap]="false"
+                    [singleSlideOffset]="false" [noPause]="true">
+                    <slide>
+                        <img src="../../../assets/images/slide_1.svg" alt="">
+                    </slide>
+                    <slide>
+
+                        <img src="../../../assets/images/slide_2.svg" alt="">
+                    </slide>
+                    <slide>
+                        <img src="../../../assets/images/slide_3.svg" alt="">
+
+                    </slide>
+                    <slide>
+                        <img src="../../../assets/images/slide_4.svg" alt="">
+
+                    </slide>
+                    <slide>
+                        <img src="../../../assets/images/slide_5.svg" alt="">
+
+                    </slide>
+                    <slide>
+                        <img src="../../../assets/images/slide_6.svg" alt="">
+
+                    </slide>
+                    <slide>
+                        <img src="../../../assets/images/slide_7.svg" alt="">
+
+                    </slide>
+
+
+
+
+                </carousel>
+            </div> -->
+
+            <div class="infinite-carousel trust-built">
+                <div class="carousel-track">
+                    <img src="../../../assets/images/slide_1.svg" alt="Brand 1" />
+                    <img src="../../../assets/images/slide_2.svg" alt="Brand 2" />
+                    <img src="../../../assets/images/slide_3.svg" alt="Brand 3" />
+                    <img src="../../../assets/images/slide_4.svg" alt="Brand 4" />
+                    <img src="../../../assets/images/slide_5.svg" alt="Brand 5" />
+                    <img src="../../../assets/images/slide_6.svg" alt="Brand 6" />
+                    <img src="../../../assets/images/slide_7.svg" alt="Brand 7" />
+                    <!-- Duplicate for seamless loop -->
+                    <img src="../../../assets/images/slide_1.svg" alt="Brand 1" />
+                    <img src="../../../assets/images/slide_2.svg" alt="Brand 2" />
+                    <img src="../../../assets/images/slide_3.svg" alt="Brand 3" />
+                    <img src="../../../assets/images/slide_4.svg" alt="Brand 4" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- Evaluation Summary Modal -->
+<app-summary-popup [show]="showSummaryModal" [evaluationSummary]="evaluationSummary" (onClose)="closeSummaryModal()">
+</app-summary-popup>

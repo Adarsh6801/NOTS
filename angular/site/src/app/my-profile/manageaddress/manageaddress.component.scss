@@ -1,0 +1,178 @@
+.p-group.p-full-width {
+  width: 100%;
+}
+
+.my-account-details {
+  .manage-address {
+    .add-new-address {
+      padding: 15px;
+      width: 360px;
+      border-radius: 4px;
+      border: 2px dashed #00b344;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+  }
+}
+
+.manage-address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.address-box {
+  background: #f8f9fd;
+  padding: 20px;
+  width: 360px;
+  border-radius: 4px;
+}
+
+.address-box label {
+  background: #00b344;
+  color: #fff;
+  font-size: 14px;
+  padding: 4px 30px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.address-box p {
+  font-size: 16px;
+  color: #000000;
+  line-height: 160%;
+  margin: 0;
+}
+
+.add-new-address p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.add-new-address p img {
+  margin-right: 10px;
+}
+
+.profile-form {
+  margin: 20px 0px 0px;
+  .p-group {
+    label {
+      width: 100%;
+      color: #717885;
+      font-size: 16px;
+      margin: 0px 0px 10px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 7px;
+      border: 1px solid #ced2d2;
+      box-shadow: 0px 2px 0px 0px #e7ebee33 inset;
+      padding: 7px;
+      outline: none;
+      resize: none;
+    }
+    textarea {
+    }
+  }
+}
+
+.profile-form-button button {
+  background: #00b344;
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  padding: 10px 36px;
+  text-transform: uppercase;
+  border-radius: 7px;
+}
+
+.profile-form-button img {
+  filter: brightness(1) invert(1);
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.address-box {
+  position: relative; /* This makes it the reference for absolute positioning */
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 10px;
+  background-color: #f9f9f9;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1;
+}
+
+.delete-btn img {
+  width: 20px; /* Adjust size of the icon */
+  height: 20px;
+}
+
+.delete-btn:hover img {
+  opacity: 0.7; /* Optional: gives a hover effect */
+}
+@media screen and (max-width: 1092px) and (min-width: 768px) {
+  .my-account-details {
+    .manage-address {
+      .address-box {
+        width: 100%;
+      }
+      .add-new-address {
+        width: 100%;
+      }
+    }
+  }
+}
+@media screen and (max-width: 767px) {
+  .my-account-details {
+    .manage-address {
+      justify-content: space-between;
+      gap: unset;
+      .address-box {
+        width: 300px;
+      }
+      .add-new-address {
+        width: 300px;
+      }
+    }
+  }
+}
+@media screen and (max-width: 694px) {
+  .my-account-details {
+    .manage-address {
+      gap: 20px;
+      .address-box {
+        width: 100%;
+        margin: unset;
+      }
+      .add-new-address {
+        width: 100%;
+      }
+    }
+  }
+}
+@media screen and (max-width: 400px) {
+  .my-account-details {
+    .manage-address {
+      .add-new-address {
+        width: 300px;
+      }
+    }
+  }
+}

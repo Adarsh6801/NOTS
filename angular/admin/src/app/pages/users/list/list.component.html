@@ -1,0 +1,90 @@
+<!-- <app-page-title title="Users List"></app-page-title> -->
+
+
+
+<div class="button_input">
+
+  <button *ngIf="addButton" type="button" (click)="addButtonNavigate()"
+    class="btn btn-outline-success">{{addButtonName}}</button>
+  <input type="text" placeholder="Search" [(ngModel)]="search" (ngModelChange)="onSearchChange($event)">
+</div>
+
+
+<div>
+  <Strong>Total Users: {{totalCount}}</Strong>
+</div>
+<button (click)="toggleStatus()" [ngClass]="{ 'active': isActive, 'inactive': !isActive }">
+  {{ isActive ? 'Active' : 'Inactive' }}
+</button>
+<div class="card-grid">
+
+  <ng-container *ngIf="totalCount > 0">
+
+    <div class="order-card" *ngFor="let user of rows; let i = index">
+
+      <!-- <strong style="margin-left: 40%;">{{i+1}}</strong> -->
+      <div class="details">
+        <p><strong>Name:</strong> {{user.firstName ? user.firstName : '-'}} {{ user.lastName ? user.lastName : '-'
+          }}</p>
+
+        <p><strong>email:</strong> {{user.email ? user.email : '-'}} </p>
+        <p><strong>Phone Number:</strong> {{user.phoneNumber}}</p>
+
+        <!-- <p><strong>Schedule Time:</strong> 10:00 AM to 1:00 PM</p> -->
+      </div>
+
+      <div class="actions">
+        <!-- {{user.status}} -->
+        <button *ngIf="shoeEditbtn" (click)="editUser(user)" class="btn orange">Edit</button>
+        <button *ngIf="showdeletebtn" (click)="deleteRow(user)" class="btn red">Delete</button>
+
+      </div>
+
+      <!-- <div class="footer">
+              <button class="btn primary">Assign Now</button>
+          </div> -->
+
+
+
+
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="totalCount == 0">
+    <strong>No users found</strong>
+  </ng-container>
+
+
+
+</div>
+<app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+  (pageChange)="onPageChange($event)">
+</app-pagination>
+<!-- <app-common-table
+  [(search)]="search"
+  [pageSize]="pageSize"
+  [currentPage]="currentPage"
+  [rows]="rows"
+  [columns]="cols"
+  [actions]="actions"
+  [hasCheckbox]="true"
+  [isAction]="true"
+  [sortable]="true"
+  [sortColumn]="sortColumn"
+  [sortDirection]="sortDirection"
+  skin="whitespace-nowrap table-hover"
+  [totalCount]="totalCount"
+  [addButton]="addButton"
+  [addButtonName]="addButtonName"
+  [addButtonUrl]="addButtonUrl"
+  (pageChange)="onPageChange($event)"
+  (searchChange)="onSearchChange($event)"
+  (rowSelect)="onRowSelect($event)"
+  (pageSizeChange)="onPageSizeChange($event)"
+  (sortChange)="onSortChange($event)"
+  [hasCsvExport]="true"
+  [hasTxtExport]="true"
+  [hasPrintExport]="true"
+  [filters]="filters"
+  (filterChange)="onFilterChange($event)"
+></app-common-table> -->

@@ -1,0 +1,104 @@
+<div class="pending_order_page">
+    <div class="administrator_list">
+        <app-page-title title="Pending Order List"></app-page-title>
+        <Strong>Total Pending Orders: {{totalCount}}</Strong>
+    </div>
+
+    <div class="row row-gap-3 g-2">
+        <ng-container *ngIf="totalCount > 0">
+
+            <div class="col-lg-4 col-md-6 col-sm-12" *ngFor="let incompleteOrder of rows; let i = index">
+                <div class="order-card bg_sw card">
+                    <div class="section">
+                        <div class="section-title">👤 Personal Details</div>
+
+                        <div class="label_value">
+                            <span class="label">Name</span>
+                            <span class="value">
+                                {{ incompleteOrder.firstName ? incompleteOrder.firstName : '' }}
+                                {{ incompleteOrder.lastName ? incompleteOrder.lastName : '' }}
+                            </span>
+                        </div>
+
+                        <div class="label_value">
+                            <span class="label">Email</span>
+                            <span class="value">{{ incompleteOrder.email }}</span>
+                        </div>
+
+                        <div class="label_value mark">
+                            <span class="label">Phone Number</span>
+                            <span class="value highlight-text">{{ incompleteOrder.phone }}</span>
+                        </div>
+
+                        <div class="label_value">
+                            <span class="label">Alternative Phone</span>
+                            <span class="value highlight-text">{{ incompleteOrder.altPhone }}</span>
+                        </div>
+
+                        <div class="label_value">
+                            <span class="label">Pincode</span>
+                            <span class="value highlight-text">{{ incompleteOrder.pincode }}</span>
+                        </div>
+
+                        <div class="label_value">
+                            <span class="label">Pincode Name</span>
+                            <span class="value">{{ incompleteOrder.pinCodeName }}</span>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">📱 Device Details</div>
+
+                        <div class="label_value mark">
+                            <span class="label">Brand Name</span>
+                            <span class="value">{{ incompleteOrder.brandName }}</span>
+                        </div>
+
+                        <div class="label_value">
+                            <span class="label">Gadget Name</span>
+                            <span class="value">{{ incompleteOrder.gadgetName }}</span>
+                        </div>
+
+                        <div class="label_value">
+                            <span class="label">Model Name</span>
+                            <span class="value">{{ incompleteOrder.seriesModelName }}</span>
+                        </div>
+
+                        <div class="label_value">
+                            <span class="label">Variant Name</span>
+                            <span class="value">{{ incompleteOrder.variantName }}</span>
+                        </div>
+
+                        <div class="label_value mark">
+                            <span class="label">Maximum Value</span>
+                            <span class="value">{{ incompleteOrder.maxValue }}</span>
+                        </div>
+
+                        <div class="label_value">
+                            <span class="label">Last Viewed Date</span>
+                            <span class="value highlight-text">
+                                {{ incompleteOrder.updatedAt | date:'dd/MM/yyyy' }}
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div *ngIf="addButton" class="footer">
+                        <button (click)="placeOrder(incompleteOrder._id)" class="btn primary">Place order</button>
+                    </div>
+
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="totalCount == 0">
+            <strong>no pending order found</strong>
+        </ng-container>
+
+    </div>
+    <app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+    </app-pagination>
+
+
+</div>

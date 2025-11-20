@@ -1,0 +1,196 @@
+<!-- Progress Bar -->
+<div class="progress-wrapper">
+  <span class="progress-label">
+    Evaluation Completion:
+  </span>
+  <div class="progress-bar">
+    <div class="progress-bar-fill" [style.width.%]="progressPercentage"></div>
+  </div>
+</div>
+
+
+
+<section class="evalution">
+  <div class="container">
+    <div class="eva-left eva-left-top-resp">
+      <div class="eva-mobile-box">
+        <span><img [src]="modelImage" alt="" /></span>
+        <div>
+          <h3 style="width: -webkit-fill-available;">{{ selectedVariant?.modelName }}</h3>
+          <p>{{ selectedVariant?.name }}</p>
+        </div>
+      </div>
+
+      <div class="conditions-list">
+        <div *ngFor="let category of answeredList; let i = index" class="conditions"
+          [class.active]="i === currentCategoryIndex" [class.completed]="i < currentCategoryIndex">
+          <span>{{ i + 1 }}</span>
+          <div>
+            <h4>{{ category.questionCategoryTitle }}</h4>
+            <p>{{ category.questionCategoryDescription || "Answer the questions for this category" }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eva-center">
+      <div *ngIf="currentCategory" class="eva-center-box">
+
+        <ng-container *ngIf="currentCategory.questionCategoryTitle.toLowerCase() === 'warranty' ; else normalQuestions">
+          <div *ngIf="shouldShowWarrantyWarning(); else showWarrantyQuestions" class="warranty-warning">
+            <h3>Warranty not valid for damaged devices.</h3>
+          </div>
+
+          <ng-template #showWarrantyQuestions>
+            <div *ngFor="let question of currentCategory.document; let qIndex = index">
+              <div *ngIf="!shouldHideQuestion(currentCategory._id, question)"
+                [ngClass]="{'disabled-question': !isQuestionActive(qIndex)}" class="ans-box">
+                <h3>{{ question.title }}</h3>
+                <h4>{{ question.subTitle }}</h4>
+
+                <div *ngIf="question.displayType === 'List'">
+                  <!-- AGE STYLE CUSTOM BLOCK -->
+                  <div *ngIf="question.options[0]?.key !== 'yes' && question.options[0]?.key !== 'no'">
+                    <div class="age-box" *ngFor="let opt of question.options">
+                      <div class="age-radio-bt">
+                        <input type="radio" [name]="question._id"
+                          [checked]="answers[currentCategory._id]?.[question._id]?.[0] === opt.key"
+                          (change)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)" />
+                        <span class="checkmark"></span>
+                      </div>
+                      <div class="age-box-cnt">
+                        <h6>{{ opt.name }}</h6>
+                        <p *ngIf="opt.name.toLowerCase().includes('month')">Valid bill mandatory</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- DEFAULT YES/NO STYLE -->
+                  <div class="yes-no" *ngIf="question.options[0]?.key === 'yes' || question.options[0]?.key === 'no'">
+                    <label *ngFor="let opt of question.options">
+                      <input type="radio" [name]="question._id"
+                        [checked]="answers[currentCategory._id]?.[question._id]?.[0] === opt.key"
+                        (change)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)" />
+                      <span>
+                        <img
+                          [src]="opt.key === 'yes' ? '../../../assets/images/tick.webp' : '../../../assets/images/close-tick.webp'"
+                          alt="{{ opt.key }}" />
+                        {{ opt.name }}
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="mark-issues-list" *ngIf="question.displayType === 'Grid'">
+                  <div class="mark-issue-box" *ngFor="let opt of question.options"
+                    (click)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)"
+                    [ngClass]="{ 'selected-box': isOptionSelected(currentCategory, question, opt.key) }">
+                    <span><img *ngIf="opt.image" [src]="s3url + opt.image" /></span>
+                    <p>{{ opt.name }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </ng-container>
+
+        <ng-template #normalQuestions>
+          <div *ngFor="let question of currentCategory.document; let qIndex = index">
+            <div *ngIf="!shouldHideQuestion(currentCategory._id, question)"
+              [ngClass]="{'disabled-question': !isQuestionActive(qIndex)}" class="ans-box">
+              <h3>{{ question.title }}</h3>
+              <h4>{{ question.subTitle }}</h4>
+
+              <div *ngIf="question.displayType === 'List'">
+                <div *ngIf="question.options[0]?.key !== 'yes' && question.options[0]?.key !== 'no'">
+                  <div class="age-box" *ngFor="let opt of question.options">
+                    <div class="age-radio-bt">
+                      <input type="radio" [name]="question._id"
+                        [checked]="answers[currentCategory._id]?.[question._id]?.[0] === opt.key"
+                        (change)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)" />
+                      <span class="checkmark"></span>
+                    </div>
+                    <div class="age-box-cnt">
+                      <h6>{{ opt.name }}</h6>
+                      <p *ngIf="opt.name.toLowerCase().includes('month')">Valid bill mandatory</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="yes-no" *ngIf="question.options[0]?.key === 'yes' || question.options[0]?.key === 'no'">
+                  <label *ngFor="let opt of question.options">
+                    <input type="radio" [name]="question._id"
+                      [checked]="answers[currentCategory._id]?.[question._id]?.[0] === opt.key"
+                      (change)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)" />
+                    <span>
+                      <img
+                        [src]="opt.key === 'yes' ? '../../../assets/images/tick.webp' : '../../../assets/images/close-tick.webp'"
+                        alt="{{ opt.key }}" />
+                      {{ opt.name }}
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="mark-issues-list" *ngIf="question.displayType === 'Grid'">
+                <div class="mark-issue-box" *ngFor="let opt of question.options"
+                  (click)="selectOption(currentCategory._id, question._id, opt.key, question.selectionType)"
+                  [ngClass]="{ 'selected-box': isOptionSelected(currentCategory, question, opt.key) }">
+                  <span><img *ngIf="opt.image" [src]="s3url + opt.image" /></span>
+                  <p>{{ opt.name }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="back-next">
+        <button class="back-but" *ngIf="currentCategoryIndex !== 0 " (click)="goBack()">
+          <img src="../../../assets/images/left-back.webp" />Go Back
+        </button>
+        <button class="next-but" [ngClass]="{ 'active-next': isCurrentCategoryComplete() }"
+          [disabled]="!isCurrentCategoryComplete()" (click)="submitCategoryAnswers()">
+          {{ currentCategoryIndex + 1 === answeredList.length ? 'FINISH' : 'NEXT' }}
+          <img src="../../../assets/images/right-arrow-img.webp" />
+        </button>
+      </div>
+    </div>
+    <div class="eva-left eva-left-bottom-resp">
+      <div class="eva-mobile-box">
+        <span><img [src]="modelImage" alt="" /></span>
+        <div>
+          <h3 style="width: -webkit-fill-available;">{{ selectedVariant?.modelName }}</h3>
+          <p>{{ selectedVariant?.name }}</p>
+        </div>
+      </div>
+
+      <div class="conditions-list">
+        <div *ngFor="let category of answeredList; let i = index" class="conditions"
+          [class.active]="i === currentCategoryIndex" [class.completed]="i < currentCategoryIndex">
+          <span>{{ i + 1 }}</span>
+          <div>
+            <h4>{{ category.questionCategoryTitle }}</h4>
+
+            <p>{{ category.questionCategoryDescription || 'Answer the questions for this category' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eva-right" *ngIf="evaluationSummary && evaluationSummary.length !==0 ">
+      <h2>Evaluation Summary</h2>
+      <div *ngIf="evaluationSummary.length > 0; else noSummary">
+        <div *ngFor="let section of evaluationSummary" class="eve-cnt">
+          <ng-container *ngIf="section.summary?.length > 0">
+            <h3>{{ section.questionCategoryTitle }}</h3>
+            <p *ngFor="let item of section.summary">{{ item }}</p>
+          </ng-container>
+        </div>
+      </div>
+      <ng-template #noSummary>
+        <p>No evaluation summary available.</p>
+      </ng-template>
+    </div>
+  </div>
+</section>

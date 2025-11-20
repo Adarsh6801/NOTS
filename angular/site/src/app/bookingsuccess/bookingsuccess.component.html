@@ -1,0 +1,13 @@
+<section class="Sell-get-request" *ngIf="bookingData">
+  <div class="container">
+    <div class="Sell-get-request-page">
+      <h5>{{ deviceName }}, {{ deviceStorage }}</h5>
+      <img [src]="deviceImage" class="s-g-r-img" />
+      <h4>Request Success!</h4>
+      <p>Pickup Confirmed! Our Rider will<br /> contact you shortly</p>
+      <h3>Scheduled at</h3>
+      <p class="times">{{ scheduledDate }} | {{ scheduledSlot }}</p>
+      <button (click)="redirect()">Sell Another <img src="../../../assets/images/right-arrow-img.webp" /></button>
+    </div>
+  </div>
+</section>

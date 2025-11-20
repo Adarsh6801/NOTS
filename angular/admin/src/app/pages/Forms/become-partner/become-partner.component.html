@@ -1,0 +1,69 @@
+<div>
+    <Strong>Total Forms: {{totalCount}}</Strong>
+</div>
+
+<div class="card-grid">
+
+    <ng-container *ngIf="totalCount > 0">
+
+
+
+        <div class="order-card" *ngFor="let partner of partnerData">
+
+
+
+
+            <div class="header">
+                <div class="product-info">
+                    <!-- <img src="{{}}" alt="iPhone XS" /> -->
+                    <div>
+                        <h4>Partner Form</h4>
+                        <!-- <p>Apple iPhone XS</p>
+                    <small>64 GB</small> -->
+                    </div>
+                </div>
+                <span class="badge"> {{partner.statusName}} </span>
+            </div>
+
+            <div class="details">
+                <p><strong>Company Name:</strong> {{partner.companyName|| ' -'}}</p>
+                <p><strong>Name:</strong> <span class="price"> {{partner.name || ' -'}} </span></p>
+                <p><strong>email:</strong> {{partner.email || ' -'}} </p>
+                <p><strong>Phone Number:</strong> {{partner.phone || ' -'}}</p>
+                <p><strong>State:</strong>
+                    {{partner.state || ' -'}}
+                </p>
+
+                <p><strong>District:</strong> {{partner.district || ' -'}}</p>
+                <p><strong>Comments:</strong> {{partner.comments || ' -'}}</p>
+                <p><strong>Submitted Date:</strong> {{partner.createdAt | date : 'dd/MM/YYYY' }}</p>
+                <!-- <p><strong>Schedule Time:</strong> 10:00 AM to 1:00 PM</p> -->
+            </div>
+
+            <div *ngIf="addButton" class="actions">
+                <!-- {{partner.status}} -->
+                <button *ngIf="partner.status == 0 || partner.status != 1" (click)="updateStatus(partner,1)"
+                    class="btn green">Accept</button>
+                <button *ngIf="partner.status == 0 || partner.status != 2" (click)="updateStatus(partner,2)"
+                    class="btn orange">Reject</button>
+                <button *ngIf="partner.status == 0 || partner.status != 3" (click)="updateStatus(partner,3)"
+                    class="btn red">Wait List</button>
+            </div>
+
+            <!-- <div class="footer">
+            <button class="btn primary">Assign Now</button>
+        </div> -->
+
+
+
+
+        </div>
+    </ng-container>
+
+    <ng-container *ngIf="totalCount == 0">
+        <strong>No partner form found</strong>
+    </ng-container>
+    <app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+    </app-pagination>
+</div>

@@ -1,0 +1,68 @@
+<section class="search-brand">
+    <div class="container">
+        <h1>Search your Gadget Name</h1>
+        <p>Find your device gadget easily and start selling in seconds.</p>
+        <div class="search-but">
+            <input type="text" [value]="searchTerm()"
+                (input)="searchTerm.set($any($event.target).value); onSearchChange()"
+                placeholder="Search for your brand (e.g., Apple, Samsung, Google)..." />
+            <button><img src="../assets/images/search.webp" alt="Search" /></button>
+        </div>
+    </div>
+</section>
+
+<section class="select-brand">
+    <div class="container">
+        <h2>Select Gadgets to Sell</h2>
+        <div class="select-brand-list">
+            <!-- New @for syntax -->
+            @for (gadgets of filteredGadgets(); track gadgets.slug) {
+            <div class="gadget-card" [class.disabled]="gadgets.slug === 'camera'"
+                [class.camera]="gadgets.slug === 'camera'"
+                (click)="gadgets.slug !== 'camera' && navigateToBrands(gadgets.slug)" style="cursor: pointer;">
+                <div class="select_images">
+                    @if (gadgets.slug === 'camera') {
+                    <div class="coming-soon-banner">Coming Soon</div>
+                    }
+                    <img [src]="s3url + gadgets.gadgetImage" [alt]="gadgets.gadgetName" />
+                </div>
+                <h3>{{ gadgets.gadgetName }}</h3>
+            </div>
+            }
+            @empty {
+            <p style="text-align: center;">No gadgets found matching your search.</p>
+            }
+
+        </div>
+    </div>
+</section>
+
+<section class="how-cashipe">
+    <div class="container">
+        <h2>How CashiPe Works</h2>
+        <p>Follow our quick and easy process to sell your used electronics and get paid fast!</p>
+        <div class="how-cashipe-list">
+            <div class="how-box">
+                <h6>Get an Instant Offer</h6>
+                <p>
+                    Choose your device and describe its condition—CashiPe will make the perfect price for you.
+                </p>
+                <img src="../assets/images/how-1.webp" />
+            </div>
+            <div class="how-box">
+                <h6>Schedule Pickup</h6>
+                <p>
+                    Schedule a free pickup from your home or workplace at your preferred time.
+                </p>
+                <img src="../assets/images/how-2.webp" />
+            </div>
+            <div class="how-box">
+                <h6>Get Paid Fast</h6>
+                <p>
+                    Get paid instantly when our executive picks up your device—no waiting, just fast and easy payment!
+                </p>
+                <img src="../assets/images/how-3.webp" />
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,342 @@
+<section class="banner">
+    <div class="container">
+        <ul class="banner-top">
+            <li><img src="../../assets/images/icon-1.webp" />Fast and Easy Payment</li>
+            <li><img src="../../assets/images/icon-2.webp" />Accurate Pricing</li>
+            <li><img src="../../assets/images/icon-3.webp" />Reasonable Offers</li>
+        </ul>
+        <h1>Grab best deals on old gadgets! <span>Instant</span>
+            <div>
+                <ul>
+                    <li>Price</li>
+                    <li>Payment</li>
+                    <li>Pickup</li>
+                </ul>
+            </div>
+        </h1>
+        <p>Turn your old electronics into cash with Cashipe!</p>
+        <div class="banner-but position-relative">
+            <input type="text" [(ngModel)]="searchKeyword" (input)="modelSearch()"
+                placeholder="Looking to sell? Search for your device name here..." />
+            <button aria-label="Search for a device">
+                <img src="../../assets/images/search.webp" />
+            </button>
+
+            <!-- Dropdown Search Results -->
+            <div class="search-dropdown" *ngIf="showSearchDropdown">
+
+                @if (modelSearchResults.length > 0) {
+                @for (model of modelSearchResults; track model._id) {
+                <div class="search-item" (click)="navigateToModel(model)">
+                    <img [src]="s3url + model.modelImage" alt="{{ model.modelName }}" />
+                    <p>{{ model.modelName }}</p>
+                </div>
+                }
+                } @else {
+                <div class="search-item no-result">
+                    <p>No gadgets found for "{{ searchKeyword }}"</p>
+                </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<section class="choose-your">
+    <div class="container">
+        <h2>Choose your Gadgets</h2>
+        <div class="choose-list-parent">
+
+            <div class="choose-list">
+                <div class="choose-box" *ngFor="let gadget of gadgetsList" (click)="navigateToBrands(gadget.slug)">
+                    <span>
+                        <img style="width: 100%;" [src]="s3url + gadget.gadgetImage" alt="{{ gadget.gadgetName }}" />
+                    </span>
+                    <h3>{{ gadget.gadgetName }}</h3>
+                </div>
+            </div>
+        </div>
+        <a (click)="gadgetsRoute()">Explore Devices to Sell
+            <img src="../../assets/images/arrow.webp" /></a>
+    </div>
+
+</section>
+<section class="how-cashipe">
+    <div class="container">
+        <h2>How CashiPe Works</h2>
+        <p>Follow our quick and easy process to sell your used electronics and get paid fast!</p>
+        <div class="how-cashipe-list">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="how-box">
+                        <h6>Get an Instant Offer</h6>
+                        <p>Choose your device and describe its condition—CashiPe will make the perfect price for you.
+                        </p>
+                        <img src="../../assets/images/how-1.webp" />
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="how-box">
+                        <h6>Schedule Pickup</h6>
+                        <p>Schedule a free pickup from your home or workplace at your preferred time.</p>
+                        <img src="../../assets/images/how-2.webp" />
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="how-box">
+                        <h6>Get Paid Fast</h6>
+                        <p>Get paid instantly when our executive picks up your device—no waiting, just fast and easy
+                            payment!
+                        </p>
+                        <img src="../../assets/images/how-3.webp" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<section class="sell-top">
+    <div class="container">
+        <h2>Sell Top Brand Devices at the Best Prices</h2>
+        <div class="full-img">
+            <img src="../../assets/images/top-brand-bg.webp" class="brand_bg" />
+            <!-- <img src="../brand/brand.component.html" /> -->
+            <div class="top-brand-icons">
+                <img src="../../assets/images/sel-icon-1.webp" (click)="brandsRoute('apple')" />
+
+
+                <img src="../../assets/images/sel-icon-2.webp" (click)="brandsRoute('google_pixel')" />
+                <img src="../../assets/images/sel-icon-3.webp" (click)="brandsRoute('xiaomi')" />
+                <img src="../../assets/images/sel-icon-4.webp" (click)="brandsRoute('motorola')" />
+                <img src="../../assets/images/sel-icon-5.webp" (click)="brandsRoute('nothing')" />
+                <img src="../../assets/images/sel-icon-6.webp" (click)="brandRoute()" />
+                <img src="../../assets/images/sel-icon-7.webp" (click)="brandsRoute('oneplus')" />
+                <img src="../../assets/images/IQOO_Logo.webp" (click)="brandsRoute('iqoo')" />
+                <img src="../../assets/images/sel-icon-9.webp" (click)="brandsRoute('oppo')" />
+                <img src="../../assets/images/sel-icon-10.webp" (click)="brandsRoute('vivo')" />
+                <img src="../../assets/images/sel-icon-11.webp" (click)="brandsRoute('poco')" />
+            </div>
+        </div>
+        <div class="sell-top-bottom">
+            <p>Find your device brand easily and start selling in seconds.</p>
+            <a (click)="brandRoute()">See all brands <img src="../../assets/images/arrow.webp" /></a>
+        </div>
+    </div>
+</section>
+<section class="sell-your-gat">
+    <div class="container">
+        <h3>Sell your gadget in just 4 easy steps!</h3>
+        <p>A quick and hassle-free way to get the best price for your device.</p>
+        <div class="sell-your-gat-list">
+            <div class="s-y-l">
+                <img src="../../assets/images/sel-your-icon-1.webp" />
+                <p>Select Your Device</p>
+            </div>
+            <div class="s-y-l">
+                <img src="../../assets/images/sel-your-icon-2.webp" />
+                <p>Get an Instant Price</p>
+            </div>
+            <div class="s-y-l">
+                <img src="../../assets/images/sel-your-icon-3.webp" />
+                <p>Schedule a Free Pickup</p>
+            </div>
+            <div class="s-y-l">
+                <img src="../../assets/images/sel-your-icon-4.webp" />
+                <p>Get Paid Instantly</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="customer-test">
+    <div class="container">
+        <h6>Customers Testimonials</h6>
+        <h5>See what our<br /> customers are saying</h5>
+
+        <div class="testimonial" *ngIf="isBrowser">
+            <carousel [isAnimated]="true" [itemsPerSlide]="itemsPerSlide" [interval]="slideInterval" [noWrap]="false"
+                [singleSlideOffset]="true" [noPause]="true">
+                <slide>
+                    <div class="testimonial-box">
+                        <h4>Smooth & Hassle-Free Experience</h4>
+                        <p>"I got a great price for my old phone sale using this app. Definitely worth checking
+                            out!"Great app for selling phones...</p>
+                        <div class="test-user">
+                            <span><img src="../../assets/images/testi-iocn-1.webp" /></span>
+                            <div class="test-user-icon">
+                                <h3>Magisha N</h3>
+                                <p>Selling iPhone 12</p>
+                            </div>
+                        </div>
+                    </div>
+                </slide>
+                <slide>
+                    <div class="testimonial-box">
+                        <h4>Trustable Platform</h4>
+                        <p>Excellent app to sell my device.Smooth and Hassle free experience. the interface is user
+                            friendly and works superb.Highly recommended to sell gadgets.</p>
+                        <div class="test-user">
+                            <span><img src="../../assets/images/testi-iocn-2.webp" /></span>
+                            <div class="test-user-icon">
+                                <h3>Abdul Rahim</h3>
+                                <p>Selling Macbook Pro</p>
+                            </div>
+                        </div>
+                    </div>
+                </slide>
+                <slide>
+                    <div class="testimonial-box">
+                        <h4>Great Price for Old Devices</h4>
+                        <p>"This app helped me sell my phone quickly and for a fair price. Highly recommend!"</p>
+                        <div class="test-user">
+                            <span><img src="../../assets/images/testi-iocn-3.webp" /></span>
+                            <div class="test-user-icon">
+                                <h3>Praba kandhavel</h3>
+                                <p>Selling Pixel 6A</p>
+                            </div>
+                        </div>
+                    </div>
+                </slide>
+                <slide>
+                    <div class="testimonial-box">
+                        <h4>Highly Recommended</h4>
+                        <p>selling my mobile easy at doorstep. hassle free and fast process. highly recommend for users
+                            .high value for mobile has been taken by cashipe. trustable for selling this platform.</p>
+                        <div class="test-user">
+                            <span><img src="../../assets/images/testi-iocn-3.webp" /></span>
+                            <div class="test-user-icon">
+                                <h3>Mubeena Huq</h3>
+                                <p>Selling Pixel 6A</p>
+                            </div>
+                        </div>
+                    </div>
+                </slide>
+            </carousel>
+        </div>
+
+    </div>
+</section>
+
+<!-- <section class="sell-anytime">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="left-sell-any  ">
+                    <img src="../../assets/images/sell-left-img.webp" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="right-sell-any">
+                    <h2>Sell Anytime, Anywhere with the CashiPe App!</h2>
+                    <p>Get the best offers for your used gadgets on the go. Download the Cashipe app for a seamless
+                        selling
+                        experience!</p>
+                    <span class="qr_code">
+                        <img src="../../assets/images/qr-1.webp" />
+                        <img src="../../assets/images/qr-2.webp" />
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+
+<section class="sell-anytime" aria-label="Sell your device with CashiPe app">
+    <div class="container">
+        <div class="row">
+
+            <!-- Left: Illustration -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="left-sell-any">
+                    <picture>
+                        <source srcset="../../assets/images/sell-left-img.webp" type="image/webp" />
+                        <img src="../../assets/images/sell-left-img.webp"
+                            alt="Sell used gadgets easily using CashiPe app" loading="lazy" />
+                    </picture>
+                </div>
+            </div>
+
+            <!-- Right: Description + QR Codes -->
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="right-sell-any">
+                    <h2>Sell Anytime, Anywhere with the CashiPe App!</h2>
+                    <p>Get the best offers for your used gadgets on the go. Download the CashiPe app for a seamless
+                        selling experience.</p>
+
+                    <span class="qr_code">
+                        <!-- Android QR -->
+                        <a href="https://play.google.com/store/apps/details?id=com.teamtweaks.cashipe_user"
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label="Download CashiPe on Google Play Store">
+                            <img src="../../assets/images/qr-1.webp" alt="QR code for Google Play Store - CashiPe App"
+                                loading="lazy" />
+                        </a>
+
+                        <!-- iOS QR -->
+                        <a href="https://apps.apple.com/in/app/cashipe/id6748244002" target="_blank"
+                            rel="noopener noreferrer" aria-label="Download CashiPe on the Apple App Store">
+                            <img src="../../assets/images/qr-2.webp" alt="QR code for App Store - CashiPe App"
+                                loading="lazy" />
+                        </a>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<!-- accordion starts  -->
+<section class=faq>
+    <div class="container">
+        <h2>Frequently Asked Questions </h2>
+        <cdk-accordion class="example-accordion">
+            <div class="row">
+
+
+                @for (item of faqList; track item; let index = $index) {
+                <div class="col-12 col-md-6 col-sm-12">
+                    <cdk-accordion-item #accordionItem="cdkAccordionItem" class="example-accordion-item">
+                        <button class="example-accordion-item-header" (click)="accordionItem.toggle()" tabindex="0"
+                            [attr.id]="'accordion-header-' + index" [attr.aria-expanded]="accordionItem.expanded"
+                            [attr.aria-controls]="'accordion-body-' + index">
+                            {{ item?.question }}
+                            <span class="example-accordion-item-description">
+                                <img src="../../assets/images/down-arrow.webp">
+                                <!-- {{ accordionItem.expanded ? 'close' : 'open' }} -->
+                            </span>
+                        </button>
+                        @if(accordionItem.expanded) {
+                        <div class="example-accordion-item-body" role="region"
+                            [style.display]="accordionItem.expanded ? '' : 'none'" [attr.id]="'accordion-body-' + index"
+                            [attr.aria-labelledby]="'accordion-header-' + index">
+                            {{item?.answer}}
+                        </div>
+                        }
+                    </cdk-accordion-item>
+                </div>
+                }
+            </div>
+        </cdk-accordion>
+    </div>
+</section>
+
+
+
+
+<!-- accordian ends  -->
+
+
+
+
+
+
+<!-- --------------------- End Sell Now --------------------- -->

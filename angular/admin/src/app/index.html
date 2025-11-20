@@ -1,0 +1,204 @@
+<div class="dashboard">
+    <div class="mb-6 grid grid-cols-1 gap-6 text-white sm:grid-cols-2 xl:grid-cols-4 dashboard_cards">
+
+        <div class="panel all_orders" (click)="!isStatsViewOnly && navigateAllOrders()" style="cursor: pointer;">
+            <div class="flex justify-between">
+                <div class="text-md font-semibold ltr:mr-1 rtl:ml-1">All Orders</div>
+                <div hlMenu class="dropdown">
+                    <!-- <button type="button" hlMenuButton>
+                        <icon-horizontal-dots class="hover:opacity-80 opacity-70" />
+                    </button> -->
+                    <!-- <ul *hlMenuItems @toggleAnimation class="text-black ltr:right-0 rtl:left-0 dark:text-white-dark">
+                        <li>
+                            <a href="javascript:;" routerLink="/app/orders/order-list/all"
+                                *hlMenuItem="let menuItem">View Orders</a>
+                        </li>
+
+                    </ul> -->
+                </div>
+            </div>
+            <div class="mt-5 flex items-center">
+                <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{value.ordersCount}}</div>
+                <!-- <div class="badge bg-white/30">+ 1.35%</div> -->
+            </div>
+            <!-- <div class="mt-5 flex items-center font-semibold">
+                <icon-eye class="ltr:mr-2 rtl:ml-2 shrink-0" />
+                Last Week 37,894
+            </div> -->
+        </div>
+        <div class="panel rider_assigned_orders" style="cursor: pointer;"
+            (click)="!isStatsViewOnly && navigaeOpenOrders()">
+            <div class="flex justify-between">
+                <div class="text-md font-semibold ltr:mr-1 rtl:ml-1">Open Orders</div>
+                <div hlMenu class="dropdown">
+                    <!-- <button type="button" hlMenuButton>
+                        <icon-horizontal-dots class="hover:opacity-80 opacity-70" />
+                    </button> -->
+                    <!-- <ul *hlMenuItems @toggleAnimation class="text-black ltr:right-0 rtl:left-0 dark:text-white-dark"> -->
+                    <!-- <li>
+                            <a href="javascript:;" routerLink="/app/orders/order-list/riderassigned"
+                                *hlMenuItem="let menuItem">View Rider Assigned Orders</a>
+                        </li> -->
+                    <!-- <li>
+                            <a href="javascript:;" *hlMenuItem="let menuItem">Edit Report</a>
+                        </li> -->
+                    <!-- </ul> -->
+                </div>
+            </div>
+            <div class="mt-5 flex items-center">
+                <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{value.PendingOrdersCount}}</div>
+                <!-- <div class="badge bg-white/30">- 0.35%</div> -->
+            </div>
+            <!-- <div class="mt-5 flex items-center font-semibold">
+                <icon-eye class="ltr:mr-2 rtl:ml-2 shrink-0" />
+                Last Week 50.01%
+            </div> -->
+        </div>
+        <div class="panel rider_assigned_orders" style="cursor: pointer;"
+            (click)="!isStatsViewOnly && navigateInProgress()">
+            <div class="flex justify-between">
+                <div class="text-md font-semibold ltr:mr-1 rtl:ml-1">Inprogress Orders</div>
+                <div hlMenu class="dropdown">
+                    <!-- <button type="button" hlMenuButton>
+                        <icon-horizontal-dots class="hover:opacity-80 opacity-70" />
+                    </button> -->
+                    <!-- <ul *hlMenuItems @toggleAnimation class="text-black ltr:right-0 rtl:left-0 dark:text-white-dark"> -->
+                    <!-- <li>
+                            <a href="javascript:;" routerLink="/app/orders/order-list/riderassigned"
+                                *hlMenuItem="let menuItem">View Rider Assigned Orders</a>
+                        </li> -->
+                    <!-- <li>
+                            <a href="javascript:;" *hlMenuItem="let menuItem">Edit Report</a>
+                        </li> -->
+                    <!-- </ul> -->
+                </div>
+            </div>
+            <div class="mt-5 flex items-center">
+                <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{value.RiderAssignedOrdersCount}}</div>
+                <!-- <div class="badge bg-white/30">- 0.35%</div> -->
+            </div>
+            <!-- <div class="mt-5 flex items-center font-semibold">
+                <icon-eye class="ltr:mr-2 rtl:ml-2 shrink-0" />
+                Last Week 50.01%
+            </div> -->
+        </div>
+
+        <div class="panel completed" style="cursor: pointer;" (click)="!isStatsViewOnly && navigateCompeted()">
+            <div class="flex justify-between">
+                <div class="text-md font-semibold ltr:mr-1 rtl:ml-1"> Completed Orders</div>
+                <div hlMenu class="dropdown">
+                    <!-- <button type="button" hlMenuButton>
+                        <icon-horizontal-dots class="hover:opacity-80 opacity-70" />
+                    </button> -->
+                    <!-- <ul *hlMenuItems @toggleAnimation class="text-black ltr:right-0 rtl:left-0 dark:text-white-dark">
+                        <li>
+                            <a href="javascript:;" routerLink="/app/orders/order-list/completed"
+                                *hlMenuItem="let menuItem">View Completed Orders</a>
+                        </li>
+                        
+                    </ul> -->
+                </div>
+            </div>
+            <div class="mt-5 flex items-center">
+                <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{value.CompletedOrdersCount}}</div>
+                <!-- <div class="badge bg-white/30">- 0.35%</div> -->
+            </div>
+            <!-- <div class="mt-5 flex items-center font-semibold">
+                <icon-eye class="ltr:mr-2 rtl:ml-2 shrink-0" />
+                Last Week 50.01%
+            </div> -->
+        </div>
+
+        <div class="panel failed" style="cursor: pointer;" (click)="!isStatsViewOnly && navigateFailed()">
+            <div class="flex justify-between">
+                <div class="text-md font-semibold ltr:mr-1 rtl:ml-1"> Failed Orders</div>
+                <div hlMenu class="dropdown">
+                    <!-- <button type="button" hlMenuButton>
+                        <icon-horizontal-dots class="hover:opacity-80 opacity-70" />
+                    </button> -->
+
+                </div>
+            </div>
+            <div class="mt-5 flex items-center">
+                <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{value.FailedOrdersCount}}</div>
+                <!-- <div class="badge bg-white/30">- 0.35%</div> -->
+            </div>
+            <!-- <div class="mt-5 flex items-center font-semibold">
+                <icon-eye class="ltr:mr-2 rtl:ml-2 shrink-0" />
+                Last Week 50.01%
+            </div> -->
+        </div>
+
+
+
+
+        <div class="panel failed" style="cursor: pointer;" (click)="!isStatsViewOnly && navigateInCompleteOrder()">
+            <div class="flex justify-between">
+                <div class="text-md font-semibold ltr:mr-1 rtl:ml-1"> Pending Orders</div>
+                <div hlMenu class="dropdown">
+                    <!-- <button type="button" hlMenuButton>
+                        <icon-horizontal-dots class="hover:opacity-80 opacity-70" />
+                    </button> -->
+
+                </div>
+            </div>
+            <div class="mt-5 flex items-center">
+                <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{value.inCompletedCount}}</div>
+                <!-- <div class="badge bg-white/30">- 0.35%</div> -->
+            </div>
+            <!-- <div class="mt-5 flex items-center font-semibold">
+                <icon-eye class="ltr:mr-2 rtl:ml-2 shrink-0" />
+                Last Week 50.01%
+            </div> -->
+        </div>
+
+
+        <div class="panel rider_assigned_orders" style="cursor: pointer;"
+            (click)="!isStatsViewOnly && navigateCancelled()">
+            <div class="flex justify-between">
+                <div class="text-md font-semibold ltr:mr-1 rtl:ml-1">User Cancelled Orders</div>
+                <div hlMenu class="dropdown">
+                    <!-- <button type="button" hlMenuButton>
+                        <icon-horizontal-dots class="hover:opacity-80 opacity-70" />
+                    </button> -->
+                    <!-- <ul *hlMenuItems @toggleAnimation class="text-black ltr:right-0 rtl:left-0 dark:text-white-dark"> -->
+                    <!-- <li>
+                            <a href="javascript:;" routerLink="/app/orders/order-list/riderassigned"
+                                *hlMenuItem="let menuItem">View Rider Assigned Orders</a>
+                        </li> -->
+                    <!-- <li>
+                            <a href="javascript:;" *hlMenuItem="let menuItem">Edit Report</a>
+                        </li> -->
+                    <!-- </ul> -->
+                </div>
+            </div>
+            <div class="mt-5 flex items-center">
+                <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{value.CancelledOrdersCount}}</div>
+                <!-- <div class="badge bg-white/30">- 0.35%</div> -->
+            </div>
+            <!-- <div class="mt-5 flex items-center font-semibold">
+                <icon-eye class="ltr:mr-2 rtl:ml-2 shrink-0" />
+                Last Week 50.01%
+            </div> -->
+        </div>
+        <div class="panel failed" style="cursor: pointer;" (click)="!isStatsViewOnly && navugateReturned()">
+            <div class="flex justify-between">
+                <div class="text-md font-semibold ltr:mr-1 rtl:ml-1"> Returned Orders</div>
+                <div hlMenu class="dropdown">
+                    <!-- <button type="button" hlMenuButton>
+                        <icon-horizontal-dots class="hover:opacity-80 opacity-70" />
+                    </button> -->
+
+                </div>
+            </div>
+            <div class="mt-5 flex items-center">
+                <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{value.returnOrdersCount}}</div>
+                <!-- <div class="badge bg-white/30">- 0.35%</div> -->
+            </div>
+            <!-- <div class="mt-5 flex items-center font-semibold">
+                <icon-eye class="ltr:mr-2 rtl:ml-2 shrink-0" />
+                Last Week 50.01%
+            </div> -->
+        </div>
+    </div>
+</div>

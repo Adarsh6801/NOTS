@@ -1,0 +1,56 @@
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f4;
+  text-align: center;
+  padding: 20px;
+
+  .logo img {
+    width: 140px;
+    margin-bottom: 20px;
+  }
+
+  .illustration {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  .error-code {
+    font-size: 6rem;
+    font-weight: 700;
+    color: #4caf50;
+  }
+
+  .message {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .btn-home {
+    background-color: #4caf50;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: #4caf50;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .error-code {
+      font-size: 4rem;
+    }
+
+    .message {
+      font-size: 1.2rem;
+    }
+  }
+}

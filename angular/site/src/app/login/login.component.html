@@ -1,0 +1,184 @@
+<!-- ------------- Login -------- -->
+<section class="login" *ngIf="!showotpform">
+    <div class="container">
+        <div class="login-left">
+            <img src="../../assets/images/login-banner.webp" />
+        </div>
+        <div class="login-right">
+            <form [formGroup]="loginForm" (ngSubmit)="onFormSubmit()">
+                <h2>Login</h2>
+                <p>Get started with CashiPe</p>
+                <div class="form-group login_ph">
+                    <label>Enter Your Mobile Number </label>
+                    <div class="input_btn">
+                        <ngx-intl-tel-input cssClass="form-control" id="phoneNum"
+                            [preferredCountries]="preferredCountries" [enableAutoCountrySelect]="true"
+                            [enablePlaceholder]="true" [searchCountryFlag]="true"
+                            [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                            [selectFirstCountry]="true" [phoneValidation]="true" [separateDialCode]="true"
+                            [maxLength]="15" formControlName="phoneNum">
+                        </ngx-intl-tel-input>
+                    </div>
+                    <div *ngIf="loginsubmitted && !loginForm.get('phoneNum')?.valid || validphonenumber">
+                        <div class="invalid-feedback d-block text-left"
+                            *ngIf="loginForm.get('phoneNum')?.errors?.['required'] || !loginForm.get('phoneNum')?.valid">
+                            Enter valid mobile number
+                        </div>
+                    </div>
+                </div>
+                <span>By continuing, you agree to CashiPe <a (click)="navigate('/terms_condition')">Terms of
+                        Use</a> and <a (click)="navigate('/privacy_policy')">Privacy
+                        Policy.</a></span>
+                <button>Request OTP<img src="../../assets/images/arrow.webp" /></button>
+                <!-- <p class="create-acc">New to CashePe ? <a>Create an CashePe Account</a></p> -->
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ------------- End Login -------- -->
+
+<!-- ------------- Login OTP-------- -->
+<section class="login otp-page" *ngIf="showotpform && !showregistrationform">
+    <div class="container">
+        <div class="login-left">
+            <img src="../../assets/images/otp.webp" />
+        </div>
+        <div class="login-right">
+            <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()">
+                <div class="otp-back" (click)="changeMobile()">
+                    <p><img src="../../assets/images/left-back.webp"> Change Mobile Number</p>
+                </div>
+                <h2>Please enter the OTP sent to</h2>
+                <p>{{code }} {{phoneNo}}</p>
+                <div class="form-group">
+                    <div class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input" id="loginotp1" formControlName="loginotp1"
+                            (input)="logonOtpInput($event, 1)" (keydown)="logonOtpInput($event, 1)" required #otpInput1
+                            autofocus>
+                        <input type="text" maxlength="1" class="otp-input" id="loginotp2" formControlName="loginotp2"
+                            (input)="logonOtpInput($event, 2)" (keydown)="logonOtpInput($event, 2)" required>
+                        <input type="text" maxlength="1" class="otp-input" id="loginotp3" formControlName="loginotp3"
+                            (input)="logonOtpInput($event, 3)" (keydown)="logonOtpInput($event, 3)" required>
+                        <input type="text" maxlength="1" class="otp-input" id="loginotp4" formControlName="loginotp4"
+                            (input)="logonOtpInput($event, 4)" (keydown)="logonOtpInput($event, 4)" required>
+                        <input type="text" maxlength="1" class="otp-input" id="loginotp5" formControlName="loginotp5"
+                            (input)="logonOtpInput($event, 5)" (keydown)="logonOtpInput($event, 5)" required>
+                        <input type="text" maxlength="1" class="otp-input" id="loginotp6" formControlName="loginotp6"
+                            (input)="logonOtpInput($event, 6)" (keydown)="logonOtpInput($event, 6)" required>
+                    </div>
+                </div>
+                <button type="submit">Verify & Continue<img src="../../assets/images/arrow.webp" /></button>
+                <p class="create-acc">Not received your code?  <a (click)="logrestartOTPRequest()"
+                        [ngClass]="{ 'resend': logincountdown !== 0 }">Resend code </a> {{logincountdown !==
+                    0?logincountdown:''}}</p>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- ------------- End Login OTP -------- -->
+
+<!-- ------------- SignUp -------- -->
+<section class="login signup" *ngIf="showregistrationform">
+    <div class="container">
+        <div class="login-left">
+            <img src="../../assets/images/signup.webp" />
+        </div>
+        <div class="login-right">
+            <form [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()">
+                <h2>Sign up</h2>
+                <p>Get started with CashiPe</p>
+
+                <!-- First Name -->
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" formControlName="firstName" id="firstName" placeholder="John" />
+                    <div *ngIf="signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid"
+                        class="invalid-feedbacks d-block">
+                        <span *ngIf="signupForm.get('firstName')?.errors?.['required']">First name is required.</span>
+                        <span *ngIf="signupForm.get('firstName')?.errors?.['minlength']">Minimum 1 character
+                            required.</span>
+                        <span *ngIf="signupForm.get('firstName')?.errors?.['maxlength']">Maximum 30 characters
+                            allowed.</span>
+                        <span *ngIf="signupForm.get('firstName')?.errors?.['pattern']">Only letters and spaces are
+                            allowed.</span>
+                    </div>
+                </div>
+
+                <!-- Last Name -->
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" formControlName="lastName" id="lastName" placeholder="David" />
+                    <div *ngIf="signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid"
+                        class="invalid-feedbacks d-block">
+                        <!-- <span *ngIf="signupForm.get('lastName')?.errors?.['required']">Last name is required.</span>
+                        <span *ngIf="signupForm.get('lastName')?.errors?.['minlength']">Minimum 1 character
+                            required.</span> -->
+                        <span *ngIf="signupForm.get('lastName')?.errors?.['maxlength']">Maximum 30 characters
+                            allowed.</span>
+                        <span *ngIf="signupForm.get('lastName')?.errors?.['pattern']">Only letters and spaces are
+                            allowed.</span>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label>Enter Your Mobile Number</label>
+                    <div class="input_btn">
+                        <ngx-intl-tel-input cssClass="form-control" id="phone" [preferredCountries]="preferredCountries"
+                            [enableAutoCountrySelect]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                            [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                            [selectFirstCountry]="true" [phoneValidation]="true" [separateDialCode]="true"
+                            [maxLength]="15" formControlName="phone">
+                        </ngx-intl-tel-input>
+                    </div>
+                    <div *ngIf="signupForm.get('phone')?.touched && signupForm.get('phone')?.invalid"
+                        class="invalid-feedbacks d-block">
+                        <span *ngIf="signupForm.get('phone')?.errors?.['required']">Phone number is required.</span>
+                        <span *ngIf="signupForm.get('phone')?.errors?.['validatePhoneNumber']">Enter a valid phone
+                            number.</span>
+                    </div>
+                </div>
+
+                <!-- Alternate Phone -->
+                <div class="form-group">
+                    <label>Alternate Mobile Number</label>
+                    <div class="input_btn">
+                        <ngx-intl-tel-input cssClass="form-control" id="altphone"
+                            [preferredCountries]="preferredCountries" [enableAutoCountrySelect]="true"
+                            [enablePlaceholder]="true" [searchCountryFlag]="true"
+                            [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                            [selectFirstCountry]="true" [phoneValidation]="true" [separateDialCode]="true"
+                            [maxLength]="15" formControlName="altphone">
+                        </ngx-intl-tel-input>
+                    </div>
+                    <div *ngIf="signupForm.get('altphone')?.touched && signupForm.get('altphone')?.invalid"
+                        class="invalid-feedbacks d-block">
+                        <span *ngIf="signupForm.get('altphone')?.errors?.['validatePhoneNumber']">Enter a valid
+                            alternate phone number.</span>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label>Enter Your Email Address</label>
+                    <input type="email" formControlName="email" id="email" placeholder="iamjohn@gamil.com" />
+                    <div *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid"
+                        class="invalid-feedbacks d-block">
+                        <span *ngIf="signupForm.get('email')?.errors?.['required']">Email is required.</span>
+                        <span *ngIf="signupForm.get('email')?.errors?.['pattern']">Enter a valid email address.</span>
+                    </div>
+                </div>
+
+                <span>
+                    By continuing, you agree to CashiPe
+                    <a (click)="navigate('/terms_condition')">Terms of Use</a> and
+                    <a (click)="navigate('/privacy_policy')">Privacy Policy</a>.
+                </span>
+
+                <button>Submit<img src="../../assets/images/arrow.webp" /></button>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- ------------- End SignUp -------- -->

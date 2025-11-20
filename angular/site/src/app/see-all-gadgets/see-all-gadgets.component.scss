@@ -1,0 +1,257 @@
+.search-brand {
+    text-align: center;
+    margin-top: 1em;
+}
+
+.search-brand .container {
+    background: url(../../assets/images/brands/brand-search.webp);
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-size: cover;
+    border-radius: 30px;
+}
+
+.search-but button img {
+    width: 25px;
+}
+
+.search-brand h1 {
+    font-size: 46px;
+    font-weight: 600;
+}
+
+.search-brand p {
+    font-size: 16px;
+    color: #0C0C0C;
+}
+
+.search-but input {
+    width: 95%;
+    height: 46px;
+    border-radius: 7px 0px 0px 7px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    padding: 2px 20px;
+}
+
+.search-but button {
+    background: #00B344;
+    border: none;
+    border-radius: 0px 7px 7px 0px;
+    width: 8%;
+}
+
+.search-but {
+    width: 620px;
+    display: flex;
+    margin: 2em auto 0 auto;
+}
+
+.select-brand {
+    margin: 50px 0px;
+}
+
+.select-brand h2 {
+    font-size: 18px;
+    text-align: center;
+    color: #0C0C0C;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 50px;
+}
+
+.select-brand-list {
+    gap: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.select-brand-list a {
+    text-align: center;
+
+    .select_images {
+        border: 0.73px solid #E5E7EB;
+        border-radius: 20px;
+        background: #fff;
+        height: 173px;
+        margin: auto;
+
+        img {
+            height: 100%;
+        }
+
+    }
+    h3{
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: 600;
+    }
+}
+
+
+
+
+
+.how-cashipe {
+    padding: 50px 0px 50px 0px;
+}
+
+.how-cashipe h2 {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.how-cashipe p {
+    text-align: center;
+    color: #0C0C0C;
+    font-size: 18px;
+}
+
+.how-cashipe-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 19px;
+    margin-top: 52px;
+}
+
+.how-box {
+    width: 32%;
+    background: #fff;
+    border-radius: 22px;
+    padding: 20px 20px 0px 20px;
+    transition: 0.2s;
+}
+
+.how-box h6 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #00B344;
+    text-transform: uppercase;
+    margin-bottom: 0;
+    font-weight: 600;
+}
+
+.how-box p {
+    text-align: left;
+    font-size: 15px;
+    line-height: 25px;
+    margin-top: 8px;
+}
+
+.how-box img {
+    width: 90%;
+    margin: 0 auto;
+    display: block;
+    height: 300px;
+    object-fit: contain;
+}
+
+.how-box:hover {
+    transition: 0.2s;
+    background: linear-gradient(360deg, rgba(0, 195, 118, 0) 0%, rgba(243, 251, 229, 0.73) 100%);
+}
+
+
+@media screen and (max-width:767px) {
+    .search-but {
+        width: 100%;
+    }
+
+    .search-but button {
+        width: 54px;
+    }
+
+    .search-brand h1 {
+        font-size: 27px;
+    }
+
+    .select-brand-list a {
+        // width: 100%;
+    }
+
+    .how-box {
+        width: 99%;
+    }
+
+    // .select-brand-list {
+    //     gap: 10px;
+    // }
+
+}
+
+@media screen and (min-width:768px) and (max-width:1023px) {
+    .select-brand-list {
+        gap: 49px;
+    }
+
+    .how-cashipe-list {
+        gap: 14px;
+    }
+
+}
+
+@media screen and (min-width:1024px) and (max-width:1200px) {
+    .select-brand-list {
+        gap: 46px;
+    }
+
+    .select-brand-list {
+        gap: 70px 46px;
+    }
+
+}
+
+
+
+
+// .select-brand-list {
+//   display: flex;
+//   flex-wrap: wrap;
+// }
+
+.gadget-card {
+  position: relative;
+  text-align: center;
+  transition: opacity 0.3s ease;
+
+  img {
+    width: 100%;
+    max-width: 140px;
+    height: auto;
+    transition: filter 0.3s ease;
+  }
+
+  h3 {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #000;
+  }
+
+  &.disabled {
+    pointer-events: none;
+
+    img {
+      filter: grayscale(100%) brightness(0.6);
+    }
+
+    h3 {
+      opacity: 0.6;
+    }
+  }
+
+  .coming-soon-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 8px;
+    z-index: 1;
+    border-radius: 20px 0 4px 0;
+  }
+}

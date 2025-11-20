@@ -1,0 +1,58 @@
+[
+{
+"routePattern": "/",
+"focusKeyword": "Cashipe",
+"metaTitle": "Sell Old Phones, Tablets, Laptops Instantly | Cashipe",
+"metaDescription": "Turn old gadgets into cash with Cashipe, India’s trusted resale platform. Get accurate quotes, schedule free pickup, and get paid instantly—if it’s a phone, laptop, tablet, smartwatch, console, we buy it.",
+"metaKeywords": "sell my old mobile phone, sell old mobile phones india, sell old mobile phones online, sell your old mobile phone",
+"altText": "Cashipe"
+},
+{
+"routePattern": "/brands/brandslist/phone",
+"focusKeyword": "Phone",
+"metaTitle": "Sell Old Phone — All Major Brands | Cashipe",
+"metaDescription": "Cashipe lets you sell used phones from top brands like Apple, Samsung, OnePlus, Google Pixel, Xiaomi, and more. Get instant quotes, free doorstep pickup, and fast payment — only in India.",
+"metaKeywords": "sell old phone, sell phone, sell mobile online, sell phone online, sell old mobile, Cash for phone, sell mobile phone, sell old phone online",
+"altText": "Phone"
+},
+{
+"routePattern": "/brands/brandslist/tablet",
+"focusKeyword": "Tablet",
+"metaTitle": "Sell Used Tablets from Top Brands | Cashipe India",
+"metaDescription": "Sell your old tablet from top brands like Apple, Samsung, OnePlus, Oppo, Realme, Nokia, HONOR, MI, Motorola, Lenovo, and POCO. Get instant quotes, free doorstep pickup, and fast payment—all across India with Cashipe.",
+"metaKeywords": "sell used tablet, sell old tablet India, sell Samsung tablet used, Apple iPad resale India",
+"altText": "Tablet"
+},
+{
+"routePattern": "/brands/brandslist/laptop",
+"focusKeyword": "Laptop",
+"metaTitle": "Sell Used Laptops from Top Brands | Cashipe India",
+"metaDescription": "Sell your old laptop from top brands like Apple, Samsung, Lenovo, HP, Dell, Asus, Acer, MSI and more. Get instant quotes, free doorstep pickup, and fast payment—all across India with Cashipe.",
+"metaKeywords": "sell used laptop India, sell old laptop India, laptop resale India, sell MacBook used, laptop buyback India",
+"altText": "Laptop"
+},
+{
+"routePattern": "/brands/brandslist/smartwatch",
+"focusKeyword": "Smart watch",
+"metaTitle": "Sell Used Smartwatches Instantly | Cashipe India",
+"metaDescription": "Sell your used smartwatches Apple, Samsung, and more instantly with Cashipe",
+"metaKeywords": "sell used smartwatch India, sell old smartwatch India, sell Apple Watch used, smartwatch resale India",
+"altText": "Smart watch"
+},
+{
+"routePattern": "/brands/brandslist/camera",
+"focusKeyword": "Camera",
+"metaTitle": "Sell Your Used Cameras — All Top Brands | Cashipe India",
+"metaDescription": "Sell your used cameras from top brands—including Sony and more—effortlessly on Cashipe. Get an instant quote, schedule free home pickup, and receive fast payment anywhere across India",
+"metaKeywords": "sell used camera India, sell old camera India, Sony camera resale India, instant pickup camera sell, camera buyback India",
+"altText": "Camera"
+},
+{
+"routePattern": "/brands/brandslist/gaming_console",
+"focusKeyword": "Gaming console",
+"metaTitle": "Sell PlayStation, Xbox & More Gaming Consoles – Instant Pickup India",
+"metaDescription": "Sell your used gaming consoles—PlayStation, Xbox, Switch, and more—quickly with Cashipe. Get an instant quote, schedule free doorstep pickup, and receive fast payment across India",
+"metaKeywords": "sell used gaming console India, sell old PlayStation India, sell used Xbox India, gaming console buyback India, instant pickup console sale",
+"altText": "Gaming console"
+}
+]

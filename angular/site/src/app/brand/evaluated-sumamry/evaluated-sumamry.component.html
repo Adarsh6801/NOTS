@@ -1,0 +1,23 @@
+<!-- <section class="device-variant estimate-value" *ngIf="isLoading">
+  <img src="../../assets/images/loading.gif" alt="Loading..." />
+</section> -->
+
+<section class="device-variant estimate-value" *ngIf="!isLoading && selectedVariant">
+  <div class="container">
+    <h2>Estimated Value to Sell</h2>
+    <img [src]="s3url + selectedVariant.modelImage" alt="Model Image" />
+    <p>{{ selectedVariant.modelName }}, {{ selectedVariant.name }}</p>
+    <h3>₹{{ selectedVariant.maxValue }}</h3>
+
+    <div class="continue">
+      <button (click)="proceedToEvaluation()">Check Exact Value <img src="../../assets/images/arrow.webp" /></button>
+    </div>
+
+    <p class="large-cnt">
+      This is an estimated price and not the final value. The maximum possible amount for your device will
+      be determined at the end of this process.
+    </p>
+
+    <a (click)="proceedToEvaluation()">To proceed with final evaluation</a>
+  </div>
+</section>

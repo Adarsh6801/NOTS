@@ -1,0 +1,87 @@
+<!-- ----------------- Become a Partner ---------------------- -->
+<section class="become-a-partner">
+    <div class="container">
+        <div class="become-left">
+            <img src="../../assets/images/Frame 2095586625.webp" />
+            <h6>Grow with Cashipe</h6>
+            <h5>Earn More with Cashipe – Become a Rider Today!</h5>
+            <p>Join the Cashipe Rider network and unlock higher earnings than typical eCommerce delivery jobs. With weekly payouts and exciting performance bonuses, you're rewarded for every effort you make.<br />
+Be a part of a growing tech platform that makes gadget selling smoother for customers—and more rewarding for you.</p>
+            <!-- <div class="how-it-works">
+                <h3>How It Works?</h3>
+                <p><img src="../../assets/images/g-tick.webp" alt=""><b>Sign Up</b> – Register your business with us</p>
+                <p><img src="../../assets/images/g-tick.webp" alt=""><b>Start Getting Orders</b> – Receive gadget
+                    listings from sellers</p>
+                <p><img src="../../assets/images/g-tick.webp" alt=""><b>Evaluate & Confirm</b> – Check device condition
+                    and finalize the deal</p>
+                <p><img src="../../assets/images/g-tick.webp" alt=""><b>Get Paid</b> – Quick and secure payments for
+                    every transaction</p>
+            </div> -->
+        </div>
+        <div class="become-right">
+            <div class="b-form-group">
+                <label>Name</label>
+                <input name="name" type="text" [(ngModel)]="formData.name" (ngModelChange)="validateField('name')"
+                    placeholder="Enter your name" />
+                <div class="error-msg" *ngIf="formErrors['name']">{{ formErrors['name'] }}</div>
+            </div>
+            <div class="b-form-group">
+                <label>Email Address</label>
+                <input name="email" type="email" [(ngModel)]="formData.email" (ngModelChange)="validateField('email')" placeholder="Enter Your Email Address" />
+                <div class="error-msg" *ngIf="formErrors['email']">{{ formErrors['email'] }}</div>
+            </div>
+            <div class="b-form-group">
+                <label>Mobile Number</label>
+                <input name="phone" type="number" [(ngModel)]="formData.phone" (ngModelChange)="validateField('phone')"
+                    placeholder="Enter your mobile number" />
+                <div class="error-msg" *ngIf="formErrors['phone']">{{ formErrors['phone'] }}</div>
+            </div>
+
+            <div class="b-form-group">
+                <label>Alternate Number (optional)</label>
+                <input name="altPhone" type="number" [(ngModel)]="formData.altPhone"
+                    placeholder="Enter alternate number (optional)" />
+            </div>
+
+            <div class="b-form-group">
+                <label>Address</label>
+                <textarea name="address" [(ngModel)]="formData.address" (ngModelChange)="validateField('address')"
+                    placeholder="Enter your address"></textarea>
+                <div class="error-msg" *ngIf="formErrors['address']">{{ formErrors['address'] }}</div>
+            </div>
+
+            <div class="b-form-group">
+                <label>Experience in Mobile Field (Years)</label>
+                <input name="experience" type="number" min="0" [(ngModel)]="formData.experience"
+                    (ngModelChange)="validateField('experience')" placeholder="Enter experience in years" />
+                <div class="error-msg" *ngIf="formErrors['experience']">{{ formErrors['experience'] }}</div>
+            </div>
+
+
+            <div class="b-form-group">
+                <label>District</label>
+                <input name="district" type="text" [(ngModel)]="formData.district"
+                    (ngModelChange)="validateField('district')" placeholder="Enter your district" />
+                <div class="error-msg" *ngIf="formErrors['district']">{{ formErrors['district'] }}</div>
+            </div>
+
+            <div class="b-form-group">
+                <label>State</label>
+                <input name="state" type="text" [(ngModel)]="formData.state" (ngModelChange)="validateField('state')"
+                    placeholder="Enter your state" />
+                <div class="error-msg" *ngIf="formErrors['state']">{{ formErrors['state'] }}</div>
+            </div>
+
+            <div class="how-submit-but">
+                <button (click)="submitForm()">Submit and Continue
+                    <img src="../../assets/images/right-arrow-img.webp" />
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- ----------------- End Become a Partner ---------------------- -->

@@ -1,0 +1,94 @@
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+
+.order-card {
+    width: 320px;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-info {
+    display: flex;
+    gap: 10px;
+}
+
+.product-info img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.badge {
+    background-color: #a855f7;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.details p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.footer {
+    text-align: center;
+}
+
+.btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.green {
+    background-color: #10b981;
+    color: white;
+}
+
+.orange {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.red {
+    background-color: #ef4444;
+    color: white;
+}
+
+.primary {
+    background-color: #3b82f6;
+    color: white;
+    width: 100%;
+}

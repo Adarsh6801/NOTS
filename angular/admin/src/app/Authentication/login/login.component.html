@@ -1,0 +1,117 @@
+<div>
+    <div
+        class="relative flex min-h-screen items-center justify-center bg-[url(/assets/images/auth/map.png)] bg-cover bg-center bg-no-repeat p-6 dark:bg-[#060818] sm:px-16 bg_loop">
+        <div
+            class="relative w-full max-w-[500px] rounded-md bg-[linear-gradient(45deg,#fff9f9_0%,rgba(255,255,255,0)_25%,rgba(255,255,255,0)_75%,_#fff9f9_100%)] p-2 dark:bg-[linear-gradient(52.22deg,#0E1726_0%,rgba(14,23,38,0)_18.66%,rgba(14,23,38,0)_51.04%,rgba(14,23,38,0)_80.07%,#0E1726_100%)]">
+            <div
+                class="relative flex flex-col justify-center rounded-md bg-white/60 p-6 backdrop-blur-lg dark:bg-black/50 lg:min-h-[430px]">
+                <div class="absolute end-6 top-6">
+                    <div class="dropdown">
+                        <div hlMenu></div>
+                    </div>
+                </div>
+                <div class="mx-auto w-full max-w-[440px]">
+                    <div class="mb-10">
+                        <h1 class="text-3xl font-extrabold uppercase !leading-snug text-primary md:text-4xl">Sign in
+                        </h1>
+                        <p class="text-base font-bold leading-normal text-white-dark">Enter your phone number and OTP to
+                            login</p>
+                    </div>
+                    <form [formGroup]="loginForm" (ngSubmit)="requestOtp()" class="space-y-5 dark:text-white"
+                        *ngIf="!showOtpInput">
+                        <div>
+                            <label for="phone">Phone Number</label>
+                            <div class="relative text-white-dark">
+                                <ngx-intl-tel-input formControlName="phone"
+                                    [cssClass]="'form-input ps-10 placeholder:text-white-dark'"
+                                    [preferredCountries]="['in']" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                                    [selectFirstCountry]="true" placeholder="Enter Phone Number" id="phone">
+                                </ngx-intl-tel-input>
+                                <div *ngIf="phone_submitted && (loginForm.get('phone')?.invalid && (loginForm.get('phone')?.dirty || loginForm.get('phone')?.touched))"
+                                    class="text-red-500 text-sm mt-1">
+                                    <div *ngIf="loginForm.get('phone')?.errors?.['required']">Phone number is required
+                                    </div>
+                                    <div *ngIf="loginForm.get('phone')?.errors?.['validatePhoneNumber']">Please enter a
+                                        valid phone number</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" [disabled]="loginForm.invalid"
+                            class="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(67,97,238,0.44)]">
+                            Send OTP
+                        </button>
+                    </form>
+                    <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()" class="space-y-5 mt-5" *ngIf="showOtpInput">
+                        <div class="relative text-white-dark">
+                            <label>Phone Number</label>
+                            <div class="flex items-center">
+                                <p class="text-base text-white-dark">{{ savedPhoneDisplay }}</p>
+                                <button *ngIf="resendTimer === 0" type="button" (click)="editPhoneNumber()"
+                                    class="ml-2 text-primary">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="otp">OTP</label>
+                            <div class="relative text-white-dark">
+                                <input id="otp" [type]="showOtp ? 'text' : 'password'" formControlName="otp"
+                                    placeholder="Enter OTP" class="form-input ps-10 placeholder:text-white-dark"
+                                    maxlength="6" />
+                                <span class="absolute start-4 top-1/2 -translate-y-1/2">
+                                    <!-- <icon-lock-dots [fill]="true" /> -->
+                                </span>
+                                <span class="absolute end-4 -translate-y-1/2 cursor-pointer" style="top: 20px;"
+                                    (click)="toggleOtpVisibility()">
+                                    <svg *ngIf="!showOtp" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <svg *ngIf="showOtp" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 12a5 5 0 0 0-10 0"></path>
+                                        <path d="M12 12h.01"></path>
+                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"></path>
+                                    </svg>
+                                </span>
+                                <div *ngIf="otpForm.get('otp')?.invalid && (otpForm.get('otp')?.dirty || otpForm.get('otp')?.touched)"
+                                    class="text-red-500 text-sm mt-1">
+                                    <div *ngIf="otpForm.get('otp')?.errors?.['required']">OTP is required</div>
+                                    <div *ngIf="otpForm.get('otp')?.errors?.['pattern']">OTP must be exactly 6 digits
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="flex items-center rounded bg-info-light p-3.5 text-info dark:bg-info-dark-light">
+                            <span class="ltr:pr-2 rtl:pl-2"><strong class="ltr:mr-1 rtl:ml-1">Test otp!</strong>{{testOtpText}}</span>
+                        </div> -->
+                        <button type="submit" [disabled]="otpForm.invalid"
+                            class="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(67,97,238,0.44)]">
+                            Submit OTP
+                        </button>
+                        <div class="text-center">
+                            <p *ngIf="resendTimer > 0" class="text-white-dark">
+                                Resend OTP in {{ resendTimer }} seconds
+                            </p>
+                            <button *ngIf="resendTimer === 0" type="button" (click)="requestOtp()"
+                                class="text-primary underline">
+                                Resend OTP
+                            </button>
+                        </div>
+                    </form>
+                    <div class="mb-5 md:mb-[60px]">
+                        <ul class="flex justify-center gap-3.5 text-white"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

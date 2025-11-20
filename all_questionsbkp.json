@@ -1,0 +1,3124 @@
+{
+  "Phone": [
+    {
+      "category": "Screening Question",
+      "question": "Is your phone working properly?",
+      "sub_heading": "Check your phone powers on and confirm it working properly.",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "yes",
+          "key": "yes",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "No",
+          "key": "No",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your touchscreen working properly?",
+      "sub_heading": "Check the touch screen functionality of your phone",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "yes",
+          "key": "yes",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "No",
+          "key": "No",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your phone's display original?",
+      "sub_heading": "Choose \"Yes\" if the screen was never changed or changed by the Authorized Service Center. Choose \"No\" if the screen was changed at a local shop.",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Original",
+          "key": "Original",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Replaced",
+          "key": "Replaced",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your phone  have a valid warranty ?",
+      "sub_heading": "You'll easily get better price for brandwarrenty phones.",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "yes",
+          "key": "yes",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "no",
+          "key": "no",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Screen Condition on your Device",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No Spot",
+          "key": "No Spot",
+          "score": 4,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Minor Spot or patches",
+          "key": "Minor Spot or patches",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Major Spot or patches",
+          "key": "Major Spot or patches",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Touch Glass Condition on your device",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 5,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "1or 2Minor Scratches",
+          "key": "1or 2Minor Scratches",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "TouchGlass Broken",
+          "key": "TouchGlass Broken",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Back Panel Condition on your Device",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 4,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "1 or 2Minor Scratches",
+          "key": "1 or 2Minor Scratches",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches or deep scratches ",
+          "key": "Heavy Scratches or deep scratches ",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Back Panel Broken",
+          "key": "Back Panel Broken",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "side and Center Panel Condition on your device",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 2,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Minor dent or scratches",
+          "key": "Minor dent or scratches",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Major dent or heavy scratches",
+          "key": "Major dent or heavy scratches",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Center panel broken or cracked or bend ",
+          "key": "Center panel broken or cracked or bend ",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Functional",
+      "question": "Functionality issues",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Battery Health 82& less than 82",
+          "key": "Battery Health 82& less than 82",
+          "score": 1,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Front Camera not working",
+          "key": "Front Camera not working",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Back Camera not working",
+          "key": "Back Camera not working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Camera Glass Broken",
+          "key": "Camera Glass Broken",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Network issues ",
+          "key": "Network issues ",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Speaker not working",
+          "key": "Speaker not working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Mic not working",
+          "key": "Mic not working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Touch Id or Face Id not working",
+          "key": "Touch Id or Face Id not working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Volume Button not working",
+          "key": "Volume Button not working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "WiFi or Bluetooth not working",
+          "key": "WiFi or Bluetooth not working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Charging Port not working",
+          "key": "Charging Port not working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Proximity Sensor not working",
+          "key": "Proximity Sensor not working",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Power button not working",
+          "key": "Power button not working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Ear Speaker not working or low",
+          "key": "Ear Speaker not working or low",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Vibrator not working",
+          "key": "Vibrator not working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Accessories ",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Original Charger ",
+          "key": "Original Charger ",
+          "score": 6,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Box with same IMEI",
+          "key": "Box with same IMEI",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Bill with same IMEI",
+          "key": "Bill with same IMEI",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Warranty",
+      "question": "Age of the device",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Less than 3 months",
+          "key": "Less than 3 months",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "3-6 months",
+          "key": "3-6 months",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "6-11 months",
+          "key": "6-11 months",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "More than 11 months",
+          "key": "More than 11 months",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    }
+  ],
+  "Tablet": [
+    {
+      "category": "Screening Question",
+      "question": "Is the tablet in proper working condition?",
+      "sub_heading": "Check if the tablet powers on and confirm that it is in working condition",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is the touchscreen on your tablet working properly?",
+      "sub_heading": "Check the touchscreen functionality of your tablet",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is the tablet’s display original?",
+      "sub_heading": "Select \"Yes\" if the screen was never changed or was replaced by an Authorized Service Center. Select \"No\" if the screen was replaced at a local shop or Unauthorized Service Center",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Original",
+          "key": "Original",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Replaced",
+          "key": "Replaced",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is there a valid warranty for your tablet?",
+      "sub_heading": "You’ll get a better price if your tablet has a manufacturer warranty",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Warranty Expired",
+          "key": "Warranty Expired",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Under Warranty",
+          "key": "Under Warranty",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Screen Condition",
+      "sub_heading": "Kindly help us to understand your mobile screen condition",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No spots",
+          "key": "No spots",
+          "score": 4,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Minor visible spots",
+          "key": "Minor visible spots",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Major Spots",
+          "key": "Major Spots",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Touch Glass Condition",
+      "sub_heading": "Kindly help us to understand your mobile touch glass condition",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Touch Glass Condition",
+          "key": "Touch Glass Condition",
+          "score": 3,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "No scratch or crack",
+          "key": "No scratch or crack",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor Scratches or less than 2 scratches",
+          "key": "Minor Scratches or less than 2 scratches",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Screen Cracked or Glass Broken",
+          "key": "Screen Cracked or Glass Broken",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Back Panel Condition",
+      "sub_heading": "Kindly help us to understand your mobile back panel condition",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Back Panel Condition",
+          "key": "Back Panel Condition",
+          "score": 3,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "No defects on back panel",
+          "key": "No defects on back panel",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor Scratches or less than 2 scratches",
+          "key": "Minor Scratches or less than 2 scratches",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Back Panel broken",
+          "key": "Back Panel broken",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Functional",
+      "question": "Select all issues identified in your Tablet",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Battery issues",
+          "key": "Battery issues",
+          "score": 2,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Front Camera not working",
+          "key": "Front Camera not working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Back Camera not working",
+          "key": "Back Camera not working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Camera Glass Broken",
+          "key": "Camera Glass Broken",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Network problem",
+          "key": "Network problem",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Speaker not working",
+          "key": "Speaker not working",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Mic not working",
+          "key": "Mic not working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Functional",
+      "question": "Touch Id or Face Id not working",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Touch Id or Face Id not working",
+          "key": "Touch Id or Face Id not working",
+          "score": 4,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Volume Button not working",
+          "key": "Volume Button not working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "WiFi or Bluetooth not working",
+          "key": "WiFi or Bluetooth not working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Charging Port not working",
+          "key": "Charging Port not working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Proximity Sensor not working",
+          "key": "Proximity Sensor not working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Power button not working",
+          "key": "Power button not working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Ear Speaker not working or low",
+          "key": "Ear Speaker not working or low",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Vibrator not working",
+          "key": "Vibrator not working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Select all accessories details",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Original Charger of Device",
+          "key": "Original Charger of Device",
+          "score": 6,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Box with same IMEI",
+          "key": "Box with same IMEI",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Bill with same IMEI",
+          "key": "Bill with same IMEI",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Warranty",
+      "question": "Age of the Device",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Purchase date between 1 to 3 months",
+          "key": "Purchase date between 1 to 3 months",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Purchase date between 3 to 6 months",
+          "key": "Purchase date between 3 to 6 months",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Purchase date between 6 to 11 months",
+          "key": "Purchase date between 6 to 11 months",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Above 11 months",
+          "key": "Above 11 months",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    }
+  ],
+  "Laptop": [
+    {
+      "category": "Screening Question",
+      "question": "Is the laptop in proper working condition?",
+      "sub_heading": "Check if the laptop powers on and confirm that it is in working condition",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is the laptop screen in working condition?",
+      "sub_heading": "Confirm that the screen is working properly",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Confirm that the laptop body is not cracked or damaged?",
+      "sub_heading": "Select \"No\" if there are any broken sections on the laptop",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Good Condition",
+          "key": "Good Condition",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Broken",
+          "key": "Broken",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your Laptop under warranty?",
+      "sub_heading": "You’ll get a better price if your device has a manufacturer warranty",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Warranty Expired",
+          "key": "Warranty Expired",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Under Warranty",
+          "key": "Under Warranty",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Screen Condition",
+      "sub_heading": "Kindly help us to understand your mobile screen condition",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No spots",
+          "key": "No spots",
+          "score": 3,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Minor visible spots",
+          "key": "Minor visible spots",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Major Spots",
+          "key": "Major Spots",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Display Broken",
+          "key": "Display Broken",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Body Condition",
+      "sub_heading": "Kindly help us to understand your body condition",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 5,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Minor Scratches",
+          "key": "Minor Scratches",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Back Panel Broken",
+          "key": "Back Panel Broken",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Device Processor",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "AMD Ryzen 3",
+          "key": "AMD Ryzen 3",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "AMD Ryzen 5",
+          "key": "AMD Ryzen 5",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "AMD Ryzen 5 Pro",
+          "key": "AMD Ryzen 5 Pro",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "AMD Ryzen 7",
+          "key": "AMD Ryzen 7",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "AMD Ryzen 7pro",
+          "key": "AMD Ryzen 7pro",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "AMD Ryzen 9",
+          "key": "AMD Ryzen 9",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "AMD Ryzen Threadripper",
+          "key": "AMD Ryzen Threadripper",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Intel Core I3",
+          "key": "Intel Core I3",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Intel Core I5",
+          "key": "Intel Core I5",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Intel Core I7",
+          "key": "Intel Core I7",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Intel Core I9",
+          "key": "Intel Core I9",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Microsoft SQ1",
+          "key": "Microsoft SQ1",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Microsoft SQ2",
+          "key": "Microsoft SQ2",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Generation of the Processor",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "7th gen",
+          "key": "7th gen",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "8th Gen",
+          "key": "8th Gen",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "9th Gen",
+          "key": "9th Gen",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "10th Gen",
+          "key": "10th Gen",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "11th Gen",
+          "key": "11th Gen",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "12th Gen",
+          "key": "12th Gen",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "13th Gen",
+          "key": "13th Gen",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "14th Gen",
+          "key": "14th Gen",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Available RAM",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "4 GB",
+          "key": "4 GB",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "6 GB",
+          "key": "6 GB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "8 GB",
+          "key": "8 GB",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "10 GB",
+          "key": "10 GB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "12 GB",
+          "key": "12 GB",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "16 GB",
+          "key": "16 GB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "24 GB",
+          "key": "24 GB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "32 GB",
+          "key": "32 GB",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "64 GB",
+          "key": "64 GB",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Size of the Hard Disk",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "128 GB SSD",
+          "key": "128 GB SSD",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "250 GB",
+          "key": "250 GB",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "256 GB SSD",
+          "key": "256 GB SSD",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "320 GB",
+          "key": "320 GB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "500 GB",
+          "key": "500 GB",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "512 GB SSD",
+          "key": "512 GB SSD",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "640 GB",
+          "key": "640 GB",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "750 GB",
+          "key": "750 GB",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "1 TB",
+          "key": "1 TB",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "1 TB SSD",
+          "key": "1 TB SSD",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "1.5 TB",
+          "key": "1.5 TB",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "2 TB",
+          "key": "2 TB",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "2 TB SSD",
+          "key": "2 TB SSD",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Year of Purchase or Make",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "List",
+      "options": [
+        {
+          "name": 2024,
+          "key": 2024,
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2023,
+          "key": 2023,
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2022,
+          "key": 2022,
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2021,
+          "key": 2021,
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2020,
+          "key": 2020,
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2019,
+          "key": 2019,
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2018,
+          "key": 2018,
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Screen Size",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Below 13 Inch",
+          "key": "Below 13 Inch",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "13-14 Inch",
+          "key": "13-14 Inch",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "14-15 Inch",
+          "key": "14-15 Inch",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Above 15 Inch",
+          "key": "Above 15 Inch",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Functional",
+      "question": "Select all issues identified in your Laptop",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Battery issue or Battery cycle above 600",
+          "key": "Battery issue or Battery cycle above 600",
+          "score": 3,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Track pad issue",
+          "key": "Track pad issue",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "USB or Lan Port not working",
+          "key": "USB or Lan Port not working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Speaker not working or noise",
+          "key": "Speaker not working or noise",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Mic not working",
+          "key": "Mic not working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "WiFi or Bluetooth not working",
+          "key": "WiFi or Bluetooth not working",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Charging Port not working",
+          "key": "Charging Port not working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Web Camera not working",
+          "key": "Web Camera not working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Select all accessories details",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Original Charger of Device",
+          "key": "Original Charger of Device",
+          "score": 1,
+          "image": true,
+          "hasImage": true
+        },
+        {
+          "name": "Original Box",
+          "key": "Original Box",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Warranty",
+      "question": "Age of the Device",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Less than 11 months",
+          "key": "Less than 11 months",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "More than 11 months",
+          "key": "More than 11 months",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    }
+  ],
+  "Tv": [
+    {
+      "category": "Screening Question",
+      "question": "Is the Device in Working Condition?",
+      "sub_heading": "Kindly check if the Device is switching on and ensure its in working condition",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Confirm that the TV body is not cracked or damaged?",
+      "sub_heading": "Select \"No\" if there are any broken sections on the TV",
+      "answer_type": "single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Good Condition",
+          "key": "Good Condition",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Broken",
+          "key": "Broken",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is the TV Display Good Condition?",
+      "sub_heading": "Select \"No\" if there are any black dots/lines/ colour fade on the TV Display",
+      "answer_type": "single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Good Condition",
+          "key": "Good Condition",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Broken",
+          "key": "Broken",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your Device under warranty?",
+      "sub_heading": "Device with Brand Warranty can get better price",
+      "answer_type": "single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Warranty Expired",
+          "key": "Warranty Expired",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Under Warranty",
+          "key": "Under Warranty",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Physical",
+      "question": "Body Condition",
+      "sub_heading": "",
+      "answer_type": "single",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor Scratches",
+          "key": "Minor Scratches",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Display Type",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Body Broken",
+          "key": "Body Broken",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "LED",
+          "key": "LED",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "QLED",
+          "key": "QLED",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "OLED",
+          "key": "OLED",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Television Type",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Android",
+          "key": "Android",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Smart",
+          "key": "Smart",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Apple",
+          "key": "Apple",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Others",
+          "key": "Others",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Select all accessories details",
+      "sub_heading": "",
+      "answer_type": "single",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Available",
+          "key": "Available",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Available",
+          "key": "Not Available",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Warranty",
+      "question": "Age of the Device",
+      "sub_heading": "",
+      "answer_type": "single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Under Warranty",
+          "key": "Under Warranty",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Warranty Expired",
+          "key": "Warranty Expired",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    }
+  ],
+  "Desktop": [
+    {
+      "category": "Screening Question",
+      "question": "Is your Desktop is in Working Condition?",
+      "sub_heading": "Kindly check if the device is switching on and ensure its in working condition",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is the Desktop screen in working Condition?",
+      "sub_heading": "Kindly check if the screen is working?",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Ensure that the Desktop Body is not Broken?",
+      "sub_heading": "Select \"No\" if there are any broken area in the laptop",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Good Condition",
+          "key": "Good Condition",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Broken",
+          "key": "Broken",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your Desktop under warranty?",
+      "sub_heading": "Kindly check purchase date or Invoice date of the device",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Warranty Expired",
+          "key": "Warranty Expired",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Under Warranty",
+          "key": "Under Warranty",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Screen Condition",
+      "sub_heading": "Kindly help us to understand your mobile screen condition",
+      "answer_type": "Single",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No spots",
+          "key": "No spots",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor visible spots",
+          "key": "Minor visible spots",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Major Spots",
+          "key": "Major Spots",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Display Broken",
+          "key": "Display Broken",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Body Condition",
+      "sub_heading": "Kindly help us to understand your body condition",
+      "answer_type": "Single",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor Scratches",
+          "key": "Minor Scratches",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Back Panel Broken",
+          "key": "Back Panel Broken",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Device Processor",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Intel Core I3",
+          "key": "Intel Core I3",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Intel Core I5",
+          "key": "Intel Core I5",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Intel Core I7",
+          "key": "Intel Core I7",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Intel Core I9",
+          "key": "Intel Core I9",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Apple M1 Chip",
+          "key": "Apple M1 Chip",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Apple M1 Pro Chip",
+          "key": "Apple M1 Pro Chip",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Apple M1 Max Chip",
+          "key": "Apple M1 Max Chip",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Apple M1 Ultra Chip",
+          "key": "Apple M1 Ultra Chip",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Apple M2 Chip",
+          "key": "Apple M2 Chip",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Apple M2 Pro Chip",
+          "key": "Apple M2 Pro Chip",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Apple M2 Max Chip",
+          "key": "Apple M2 Max Chip",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Available RAM",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "4 GB",
+          "key": "4 GB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "6 GB",
+          "key": "6 GB",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "8 GB",
+          "key": "8 GB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "10 GB",
+          "key": "10 GB",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "12 GB",
+          "key": "12 GB",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "16 GB",
+          "key": "16 GB",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "24 GB",
+          "key": "24 GB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "32 GB",
+          "key": "32 GB",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "64 GB",
+          "key": "64 GB",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Size of the Hard Disk",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "128 GB SSD",
+          "key": "128 GB SSD",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "250 GB",
+          "key": "250 GB",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "256 GB SSD",
+          "key": "256 GB SSD",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "320 GB",
+          "key": "320 GB",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "500 GB",
+          "key": "500 GB",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "512 GB SSD",
+          "key": "512 GB SSD",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "640 GB",
+          "key": "640 GB",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "750 GB",
+          "key": "750 GB",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "1 TB",
+          "key": "1 TB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "1 TB SSD",
+          "key": "1 TB SSD",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "1.5 TB",
+          "key": "1.5 TB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "2 TB",
+          "key": "2 TB",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "2 TB SSD",
+          "key": "2 TB SSD",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Configuration",
+      "question": "Year of Purchase or Make",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": 2024,
+          "key": 2024,
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2023,
+          "key": 2023,
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2022,
+          "key": 2022,
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2021,
+          "key": 2021,
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2020,
+          "key": 2020,
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2019,
+          "key": 2019,
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2018,
+          "key": 2018,
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": 2017,
+          "key": 2017,
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Functional",
+      "question": "Select all issues identified in your Device",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "One or more USB not working",
+          "key": "One or more USB not working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Speaker not working",
+          "key": "Speaker not working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Mic not working",
+          "key": "Mic not working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Lan Port not working",
+          "key": "Lan Port not working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "WiFi or Bluetooth not working",
+          "key": "WiFi or Bluetooth not working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Battery issue or Battery cycle above 600",
+          "key": "Battery issue or Battery cycle above 600",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Charging Port not working",
+          "key": "Charging Port not working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Web Camera not working",
+          "key": "Web Camera not working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Power Button not working",
+          "key": "Power Button not working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Select all accessories details",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Original Charger of Device",
+          "key": "Original Charger of Device",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Original Mouse",
+          "key": "Original Mouse",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Original Keyboard",
+          "key": "Original Keyboard",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Original Box",
+          "key": "Original Box",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Original Invoice",
+          "key": "Original Invoice",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Warranty",
+      "question": "Age of the Device",
+      "sub_heading": "Valid bill mandatory",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Less than 11 months",
+          "key": "Less than 11 months",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "More than 11 months",
+          "key": "More than 11 months",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    }
+  ],
+  "Gaming Console": [
+    {
+      "category": "Screening Question",
+      "question": "Is the Device in Working Condition?",
+      "sub_heading": "Kindly check if the Device is switching on and ensure its in working condition",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Ensure that the Device Body is not Broken?",
+      "sub_heading": "Check if there are any broken areas in your Gaming Console.",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Good Condition",
+          "key": "Good Condition",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Broken",
+          "key": "Broken",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your Device under warranty?",
+      "sub_heading": "Device with Brand Warranty can get better price",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Warranty Expired",
+          "key": "Warranty Expired",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Under Warranty",
+          "key": "Under Warranty",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Device",
+      "question": "Body Condition",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor Scratches",
+          "key": "Minor Scratches",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Body Broken",
+          "key": "Body Broken",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Functional",
+      "question": "Select all issues identified in your Device",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "CD drive not Working",
+          "key": "CD drive not Working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Charging issues",
+          "key": "Charging issues",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "HDMI not working",
+          "key": "HDMI not working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "USB not working",
+          "key": "USB not working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Bluetooth or wifi not working",
+          "key": "Bluetooth or wifi not working",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Select all accessories details",
+          "key": "Select all accessories details",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Games CDs Possesed",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "No CDs",
+          "key": "No CDs",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "1 to 5 CDs",
+          "key": "1 to 5 CDs",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "6 to 10 CDs",
+          "key": "6 to 10 CDs",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Original Controllers",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Original Controllers",
+          "key": "Original Controllers",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Original Charger",
+          "key": "Original Charger",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Original Box",
+          "key": "Original Box",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Bill or Invoice",
+          "key": "Bill or Invoice",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Additional Controller",
+          "key": "Additional Controller",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Warranty",
+      "question": "Age of the Device",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Less than 3 months",
+          "key": "Less than 3 months",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Less than 6 months",
+          "key": "Less than 6 months",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Less than 11 months",
+          "key": "Less than 11 months",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "More than 11 months",
+          "key": "More than 11 months",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    }
+  ],
+  "Earbuds": [
+    {
+      "category": "Screening Question",
+      "question": "Is the connectivity functioning properly on your device?",
+      "sub_heading": "Please check the Bluetooth connection of both the left and right earbuds",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is there any issue with the speaker or microphone of your device?",
+      "sub_heading": "Check your device for issues like voice distortion, malfunctioning speakers, faint sounds",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your Earbuds under warranty?",
+      "sub_heading": "You'll get a better price if your earbuds has a manufacturer warranty",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Warranty Expired",
+          "key": "Warranty Expired",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Under Warranty",
+          "key": "Under Warranty",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Body",
+      "question": "Body Condition",
+      "sub_heading": "Kindly help us to understand your body condition",
+      "answer_type": "Single",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor Scratches",
+          "key": "Minor Scratches",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Body",
+      "question": "Ear Body Condition",
+      "sub_heading": "Kindly help us to understand your ear body condition",
+      "answer_type": "Single",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor Scratches",
+          "key": "Minor Scratches",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Select all accessories details",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Original Charger of Device",
+          "key": "Original Charger of Device",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Bill or Invoice",
+          "key": "Bill or Invoice",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Warranty",
+      "question": "Age of the Device",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Less than 3 months",
+          "key": "Less than 3 months",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Less than 6 months",
+          "key": "Less than 6 months",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Less than 11 months",
+          "key": "Less than 11 months",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "More than 11 months",
+          "key": "More than 11 months",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    }
+  ],
+  "Smart Watch": [
+    {
+      "category": "Screening Question",
+      "question": "Is the smart watch in proper working condition?",
+      "sub_heading": "Check if the smart watch powers on and confirm that it is in working condition",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is the smart watch touch screen in working condition?",
+      "sub_heading": "Confirm that the touch screen is working properly",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Working",
+          "key": "Working",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Not Working",
+          "key": "Not Working",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Confirm that the smart watch body is not cracked or damaged?",
+      "sub_heading": "Select \"No\" if there are any broken sections on the smart watch",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Good Condition",
+          "key": "Good Condition",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Broken",
+          "key": "Broken",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screening Question",
+      "question": "Is your smart watch under warranty?",
+      "sub_heading": "You'll get a better price if your smartwatch has a manufacturer warranty",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Warranty Expired",
+          "key": "Warranty Expired",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Under Warranty",
+          "key": "Under Warranty",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Touch Screen Condition",
+      "sub_heading": "Kindly help us to understand your touch screen condition",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Scratches found",
+          "key": "Scratches found",
+          "score": 6,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Broken screen",
+          "key": "Broken screen",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Screen",
+      "question": "Body Condition",
+      "sub_heading": "Kindly help us to understand your body condition",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "No defects",
+          "key": "No defects",
+          "score": 5,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Minor Scratches",
+          "key": "Minor Scratches",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Heavy Scratches",
+          "key": "Heavy Scratches",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Body Broken",
+          "key": "Body Broken",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Functional",
+      "question": "Select all issues identified in your Smart Watch",
+      "sub_heading": "",
+      "answer_type": "",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Battery issue",
+          "key": "Battery issue",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Connectivity issues",
+          "key": "Connectivity issues",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Charging issues",
+          "key": "Charging issues",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Button issues",
+          "key": "Button issues",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Accessories",
+      "question": "Select all accessories details",
+      "sub_heading": "",
+      "answer_type": "Multiple",
+      "display_type": "Grid",
+      "options": [
+        {
+          "name": "Original Charger of Device",
+          "key": "Original Charger of Device",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Original Box",
+          "key": "Original Box",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Bill or Invoice",
+          "key": "Bill or Invoice",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    },
+    {
+      "category": "Warranty",
+      "question": "Age of the Device",
+      "sub_heading": "",
+      "answer_type": "Single",
+      "display_type": "List",
+      "options": [
+        {
+          "name": "Less than 3 months",
+          "key": "Less than 3 months",
+          "score": 4,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Less than 6 months",
+          "key": "Less than 6 months",
+          "score": 3,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "Less than 11 months",
+          "key": "Less than 11 months",
+          "score": 2,
+          "image": "",
+          "hasImage": false
+        },
+        {
+          "name": "More than 11 months",
+          "key": "More than 11 months",
+          "score": 1,
+          "image": "",
+          "hasImage": false
+        }
+      ]
+    }
+  ]
+}

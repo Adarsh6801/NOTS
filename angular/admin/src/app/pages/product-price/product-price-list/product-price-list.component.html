@@ -1,0 +1,140 @@
+<div class="product_price-list_page">
+    <div class="container-fluid">
+
+        <div class="form-container">
+            <form class="row">
+                <div class="col-md-6">
+                    <div class="form-group bg_sw">
+                        <label for="gadget">Gadget</label>
+                        <select id="gadget" [(ngModel)]="selectedGadget" name="gadget" (change)="onGadgetChange()"
+                            class="form-control">
+                            <option value="">Select Gadget</option>
+                            <option *ngFor="let gadget of gadgets" [value]="gadget._id">{{ gadget.gadgetName }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group bg_sw">
+                        <label for="brand">Brand</label>
+                        <select id="brand" [(ngModel)]="selectedBrand" name="brand" (change)="onBrandChange()"
+                            class="form-control">
+                            <option value="">Select Brand</option>
+                            <option *ngFor="let brand of brands" [value]="brand._id">{{ brand.brandName }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group bg_sw">
+                        <label for="series">Series</label>
+                        <select id="series" [(ngModel)]="selectedSeries" name="series" (change)="onSeriesChange()"
+                            class="form-control">
+                            <option value="">Select Series</option>
+                            <option *ngFor="let series of seriesList" [value]="series._id">{{ series.seriesName }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group bg_sw">
+                        <label for="model">Model</label>
+                        <select id="model" [(ngModel)]="selectedModel" name="model" class="form-control"
+                            (change)="onModelChange()">
+                            <option value="">Select Model</option>
+                            <option *ngFor="let model of models" [value]="model._id">{{ model.seriesModelName }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <button *ngIf="addButton" type="button" class="reset-button btn btn-primary"
+                    (click)="resetForm()">Reset</button>
+            </form>
+
+            <div class="card-element row">
+                <div class=" col-lg-4" *ngFor="let seriesModelName of variantList">
+                    <div class="ipad-card">
+                        <!-- Edit button top-right -->
+                        <button *ngIf="addButton" class="edit-button" (click)="openEditModal(seriesModelName)"> <svg
+                                class="text-themeColor-500 w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                            </svg></button>
+
+                        <!-- <div class="row"> -->
+                        <h4>{{ seriesModelName.thresholdCategory ? seriesModelName.thresholdCategory : '' }}</h4>
+                        <h4>{{ seriesModelName.seriesModelName }}</h4>
+                        <h4>{{ seriesModelName.thresholdSubCategory ? seriesModelName.thresholdSubCategory : '' }}</h4>
+                        <!-- </div> -->
+
+                        <div class="storage-row" *ngFor="let variant of seriesModelName.document">
+                            <div class="mb4"><strong>{{ variant.variantName }}</strong></div>
+                            <div class="max_min_amt">
+                                <div class="max"><label>Max Value:</label>{{
+                                    variant.variantmaxValue
+                                    }}</div>
+                                <div class="min"><label>Min Value:</label>{{ variant.variantminValue
+                                    }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Modal -->
+        <div class="modal" *ngIf="isModalOpen">
+            <div class="modal-content">
+
+                <div class="edit-select">
+                    <div>
+                        <h3>Edit {{ editingModel.seriesModelName }}</h3>
+                        <label for="thresholdCategory"><strong>Threshold Category:</strong></label>
+                    </div>
+
+                    <!-- Threshold Category Dropdown -->
+                    <div>
+                        <select id="thresholdCategory" [(ngModel)]="editingModel.thresholdCategory"
+                            name="thresholdCategory">
+                            <option value="LED">LED</option>
+                            <option value="AMOLED">AMOLED</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Other Gadgets">Other Gadgets</option>
+                        </select>
+                    </div>
+                </div>
+                <span class="close" (click)="closeModal()">&times;</span>
+                <!-- Variants -->
+                <div class="row">
+                    <div *ngFor="let variant of editingModel.document; let i = index" class="variant-block col-lg-4">
+                        <h4>{{ variant.variantName }}</h4>
+
+                        <label>Min Value:</label>
+                        <input type="number" [(ngModel)]="variant.variantminValue" name="minValue{{i}}" />
+
+                        <label>Max Value:</label>
+                        <input type="number" [(ngModel)]="variant.variantmaxValue" name="maxValue{{i}}" />
+
+                        <div class="status-btn">
+                            <label>Status:</label>
+
+                            <button type="button" (click)="toggleVariantStatus(variant)"
+                                [ngClass]="variant.isActive ? 'active-btn' : 'inactive-btn'">
+                                {{ variant.isActive ? 'Active' : 'Inactive' }}
+                            </button>
+                        </div>
+
+
+                    </div>
+
+                </div>
+                <button type="button" class="reset-button btn btn-primary" (click)="saveChanges()">Save</button>
+
+            </div>
+        </div>
+
+    </div>
+</div>

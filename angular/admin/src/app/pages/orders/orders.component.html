@@ -1,0 +1,345 @@
+<app-page-title title="Orders List"></app-page-title>
+<div class="tdy_filter">
+    <div>
+        <div class="all_tdy" *ngIf="showToday">
+            <button (click)="addButton && getAllData()" [ngClass]="!today ? 'active' : ''">All</button>
+            <button [ngClass]="today ? 'active' : ''" (click)="addButton && getTodayData()">Today</button>
+        </div>
+        <Strong class="ml-3">Total Orders: {{ totalCount }}</Strong>
+    </div>
+
+    <div class="filter-actions">
+        <button (click)="addButton &&openFilterModal(filterModalTemplate)" type="button"
+            class="filter-btn btn-secondary"><i class="fas fa-filter"></i> Filter</button>
+        <button *ngIf="hasActiveFilters()" (click)="addButton &&clearAllFilters()" type="button"
+            class="clear-btn btn-outline-secondary">
+            <i class="fas fa-times"></i> Clear Filters
+        </button>
+
+        <!-- <button (click)="exportToExcel()" type="button" class="export-btn btn-success" 
+        [disabled]="rows.length === 0">
+        <i class="fas fa-file-excel"></i> Export Current Page
+    </button> -->
+        <button (click)="addButton &&exportAllToExcel()" type="button" class="export-btn btn-success ml-2"
+            [disabled]="totalCount === 0">
+            <i class="fas fa-download"></i> Export All Data
+        </button>
+    </div>
+</div>
+
+<!-- Active Filters Display -->
+<div class="active-filters" *ngIf="hasActiveFilters()">
+    <span class="filter-label">Active Filters:</span>
+
+    <span *ngIf="filters.dateFrom" class="filter-tag">
+        From: {{ filters.dateFrom | date: 'dd/MM/yyyy' }}
+        <button type="button" class="close-btn" (click)="addButton &&removeFilter('dateFrom')">
+            <i class="fas fa-times"></i>
+        </button>
+    </span>
+
+    <span *ngIf="filters.dateTo" class="filter-tag">
+        To: {{ filters.dateTo | date: 'dd/MM/yyyy' }}
+        <button type="button" class="close-btn" (click)="addButton &&addButton &&removeFilter('dateTo')">
+            <i class="fas fa-times"></i>
+        </button>
+    </span>
+
+    <span *ngIf="filters.gadgetId" class="filter-tag">
+        Gadget: {{ getSelectedGadgetName() }}
+        <button type="button" class="close-btn" (click)="addButton &&removeFilter('gadgetId')">
+            <i class="fas fa-times"></i>
+        </button>
+    </span>
+
+    <span *ngIf="filters.brandId" class="filter-tag">
+        Brand: {{ getSelectedBrandName() }}
+        <button type="button" class="close-btn" (click)="addButton &&removeFilter('brandId')">
+            <i class="fas fa-times"></i>
+        </button>
+    </span>
+
+    <span *ngIf="filters.cityId" class="filter-tag">
+        City: {{ getSelectedCityName() }}
+        <button type="button" class="close-btn" (click)="addButton &&removeFilter('cityId')">
+            <i class="fas fa-times"></i>
+        </button>
+    </span>
+</div>
+
+<!-- class="active" -->
+<!-- <app-common-table [(search)]="search" [pageSize]="pageSize" [currentPage]="currentPage" [rows]="rows" [columns]="cols"
+    [actions]="actions" [hasCheckbox]="true" [isAction]="true" [sortable]="true" [sortColumn]="sortColumn"
+    [sortDirection]="sortDirection" skin="whitespace-nowrap table-hover" [totalCount]="totalCount"
+    (pageChange)="onPageChange($event)" (searchChange)="onSearchChange($event)" (rowSelect)="onRowSelect($event)"
+    (pageSizeChange)="onPageSizeChange($event)" (sortChange)="onSortChange($event)" [hasCsvExport]="true"
+    [hasTxtExport]="true" [hasPrintExport]="true" [filters]="filters"
+    (filterChange)="onFilterChange($event)"></app-common-table> -->
+
+<div class="orders-container row">
+
+    <ng-container *ngIf="totalCount > 0">
+
+        <div class="col-lg-6 col-md-6 col-sm-12" *ngFor="let order of rows; let i = index">
+            <div class="order-card">
+                <div style="cursor: pointer" (click)="addButton &&requoteOrder(order)">
+                    <div class="order-header">
+                        <span class="order-status" *ngIf="order.status == 1">Open Order</span>
+                        <span class="order-status" *ngIf="order.status == 2">In Progres Order</span>
+                        <span class="order-status" *ngIf="order.status == 7">Completed Order</span>
+                        <span class="order-status" *ngIf="order.status == 8">Failed Order</span>
+                        <span class="order-status" *ngIf="order.status == 6">Cancelled Order</span>
+                        <!-- <span class="order-status" *ngIf="order.status == 1">Open Orders</span>
+                <span class="order-status" *ngIf="order.status == 1">Open Orders</span> -->
+                    </div>
+                    <div class="order-body">
+                        <!-- {{s3Url + 'cashipe-2k25/'+order.gadgetImage}} -->
+                        <img [src]="s3Url + 'cashipe-2k25/' + order.modelImage" alt="iPhone XS" class="product-image" />
+                        <div class="order-details">
+                            <div class="index-brand-name">
+                                <!-- <strong>{{ i + 1 }}.</strong> -->
+                                <h3>{{ order.brandName }}</h3>
+                            </div>
+                            <p>{{ order.seriesModelName }} - {{ order.variantname }}</p>
+                            <p><strong>Order-Id</strong><span>:</span> {{ order.orderId }}</p>
+                            <p><strong>Price</strong><span>:</span> ₹ {{ order.paidAmount ? order.paidAmount :
+                                order.evaluatedValue }}</p>
+                            <p><strong>Name</strong><span>:</span> {{ order?.pickUpAddress?.firstName }} {{
+                                order?.pickUpAddress?.lastName }}</p>
+                            <p>
+                                <strong>Phone Number</strong><span>:</span> {{ order?.pickUpAddress?.mobNumber?.code }}
+                                {{ order?.pickUpAddress?.mobNumber?.number }}
+                            </p>
+                            <p>
+                                <!-- <strong>Address</strong><span>:</span> <span>{{ order?.pickUpAddress?.addressArea }}</span> -->
+                                <strong>Address</strong><span>:</span> <span>{{ order?.pickUpAddress?.addressArea }},{{
+                                    order?.pickUpAddress?.locality }},
+                                    {{ order?.pickUpAddress?.city }},{{ order?.pickUpAddress?.state }}-{{
+                                    order?.pickUpAddress?.pincode.toString() }}</span>
+
+
+                            </p>
+                            <p><strong>Schedule Date</strong><span>:</span> {{ order.pickUpDate | date: 'dd/MM/YYYY' }}
+                            </p>
+                            <p><strong>Schedule Time</strong><span>:</span> {{ order.pickUpSlot }}</p>
+                            <p *ngIf="order.hasRiderAssigned"><strong>Rider Name</strong><span>:</span> {{
+                                order.riderName
+                                }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="order-actions" *ngIf="order.status !== 7">
+                        <!-- {{order.status}} -->
+                        <ng-container *ngIf="order.status != 8 && order.status != 6 && order.status != 9">
+                            <button class="btn reschedule"
+                                (click)="addButton &&openReshecdule(rescheduletemp, order)">Re-Schedule</button>
+                            <button class="btn requote"
+                                (click)="addButton &&requoteOrder(order)">Re-Quote/Complete</button>
+                            <button class="btn fail" (click)="addButton &&openFail(failOrdertemp, order)">Fail</button>
+                        </ng-container>
+
+                        <!-- <ng-container *ngIf="order.status == 7">
+    
+                      <button class="btn reschedule" (click)="openReshecdule(rescheduletemp,order)">Return</button>
+    
+                      </ng-container> -->
+                        <ng-container *ngIf="order.status == 8">
+                            <button class="btn reschedule" (click)="addButton &&retriveOrder(order)">Retrive</button>
+                        </ng-container>
+                        <ng-container *ngIf="order.status == 6">
+                            <button class="btn reschedule" (click)="addButton &&retriveOrder(order)">Retrive</button>
+                        </ng-container>
+
+                        <div class="assign-btn">
+                            <button *ngIf="order.status == 1"
+                                (click)="addButton &&openAssignNow(assignRiderTemp, order.pickUpAddress.pincode, order)"
+                                class="btn assign">
+                                <strong> Assign Now</strong>
+                            </button>
+                            <!-- <button  class="btn assign">
+                        <strong> Re Shcedule</strong>
+                      </button> -->
+                            <button *ngIf="order.status == 2"
+                                (click)="addButton &&updateAssingNow(assignRiderTemp, order.pickUpAddress.pincode, order)"
+                                class="btn assign">
+                                <strong> Update Rider</strong>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-container *ngIf="totalCount == 0">
+
+        <strong>No orders found</strong>
+
+    </ng-container>
+</div>
+
+<app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)"> </app-pagination>
+<ng-template #assignRiderTemp>
+    <div class="modal-header">
+        <h4 class="modal-title">Assign Rider</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="addButton &&modalRef?.hide()"></button>
+    </div>
+
+    <hr />
+
+    <ng-container>
+        <ng-select [items]="riders" name="rider" bindLabel="riderName" bindValue="_id" [(ngModel)]="selectedRider"
+            [clearable]="false" (change)="selectRider($event)">
+        </ng-select>
+    </ng-container>
+
+    <div class="modal-footer">
+        <button type="button" (click)="addButton &&assignRider()" class="assign_rider_btn">Assign Rider</button>
+        <!-- <button class="btn btn-secondary" (click)="modalRef?.hide()">Close</button> -->
+        <button type="button" class="btn btn-secondary close_btn" (click)="addButton &&modalRef?.hide()">Close</button>
+    </div>
+</ng-template>
+
+<ng-template #rescheduletemp>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Re Schedule Order</h4>
+            <button type="button" class="btn-close" aria-label="Close"
+                (click)="addButton &&reSchedulrRef?.hide()"></button>
+        </div>
+        <ng-container>
+            <label for="">Choose Pickup Slot</label>
+
+            <ng-select [items]="nextSevenDate" bindLabel="name" bindValue="value" name="nextSevenDate"
+                [(ngModel)]="selectedDate" [clearable]="false">
+            </ng-select>
+
+            <ng-select [items]="timeSlots" name="timeSlots" id="timeSlots" [(ngModel)]="selectedTimeSlot"
+                [clearable]="false"> </ng-select>
+        </ng-container>
+
+        <div class="modal-footer">
+            <button type="button" (click)="addButton &&reScheduleOrder()" class="assign_rider_btn">Reschedule
+                Order</button>
+            <button class="btn btn-secondary close_btn" (click)="addButton &&reSchedulrRef?.hide()">Close</button>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #failOrdertemp>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Fail Order</h4>
+
+            <button type="button" class="btn-close" aria-label="Close" (click)="addButton &&failRef?.hide()"></button>
+        </div>
+
+        <ng-container>
+            <label for="">Select Reason <span style="color: red">*</span> </label>
+            <ng-select [items]="reasonItems" name="failOrder" id="failOrder" [(ngModel)]="failedReason"> </ng-select>
+
+            <label for="customerExpectation">Customer Expectation Amount</label>
+            <input type="number" name="customerexpec" id="customerexpec" [(ngModel)]="customerExpectationAmount" />
+
+            <label for="feedback">Feedback</label>
+            <textarea name="feedback" id="feedback" [(ngModel)]="failedComments"></textarea>
+        </ng-container>
+
+        <div class="modal-footer">
+            <button type="button" (click)="addButton &&failOrder()" class="assign_rider_btn">Fail Order</button>
+            <button class="btn close_btn btn-secondary" (click)="addButton &&failRef?.hide()">Close</button>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Filter Modal Template -->
+<ng-template #filterModalTemplate>
+    <div class="modal-header">
+        <h4 class="modal-title">Filter Orders</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="addButton &&closeFilterModal()"></button>
+    </div>
+
+    <div class="modal-body">
+        <form class="filter-form">
+            <!-- Date Filters -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="dateFrom">Date From</label>
+                        <input type="date" id="dateFrom" class="form-control" [(ngModel)]="tempFilters.dateFrom"
+                            name="dateFrom" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="dateTo">Date To</label>
+                        <input type="date" id="dateTo" class="form-control" [(ngModel)]="tempFilters.dateTo"
+                            name="dateTo" />
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label for="gadget">Gadget</label>
+                        <ng-select [items]="gadgetsList" bindLabel="gadgetName" bindValue="_id"
+                            [(ngModel)]="tempFilters.gadgetId" (change)="getBrands($event)" [clearable]="true"
+                            placeholder="Select Gadget" name="gadget">
+                        </ng-select>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="form-group">
+                        <label for="brand">Brand</label>
+                        <ng-select [items]="brandList" bindLabel="brandName" bindValue="_id"
+                            [(ngModel)]="tempFilters.brandId" [clearable]="true" placeholder="Select Brand"
+                            name="brand">
+                        </ng-select>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- City Filter with ng-select -->
+            <!-- In your filter modal template -->
+            <div class="form-group">
+                <label for="city">City</label>
+                <ng-select [items]="cityList" [typeahead]="citySearchInput$" [loading]="loadingCities"
+                    [virtualScroll]="true" [clearable]="true" [(ngModel)]="tempFilters.cityId"
+                    (ngModelChange)="onCitySelect($event)" bindLabel="name" bindValue="code"
+                    placeholder="Search and select city..." typeToSearchText="Type to search cities..."
+                    [minTermLength]="0" (scrollToEnd)="onCityScrollToEnd()" (open)="onCityDropdownOpen()" name="city">
+                    <!-- Custom option template -->
+                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                        <span>{{ item.name }} ({{ item.code }})</span>
+                    </ng-template>
+
+                    <!-- Custom label template for selected value -->
+                    <ng-template ng-label-tmp let-item="item">
+                        <span>{{ item.name }}</span>
+                    </ng-template>
+
+                    <!-- Loading template -->
+                    <ng-template ng-loadingtext-tmp>
+                        <span>Loading more cities...</span>
+                    </ng-template>
+
+                    <!-- Not found template -->
+                    <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                        <div>No cities found for "{{ searchTerm }}"</div>
+                    </ng-template>
+                </ng-select>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="addButton &&resetTempFilters()">Reset</button>
+        <button type="button" class="btn btn-primary" (click)="addButton &&applyFilters()">Apply Filters</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="addButton &&closeFilterModal()">Cancel</button>
+    </div>
+</ng-template>

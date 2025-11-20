@@ -1,0 +1,79 @@
+<!-- ----------------- Become a Partner ---------------------- -->
+<section class="become-a-partner">
+    <div class="container">
+        <div class="become-left">
+            <img src="../../assets/images/Become a Partner.webp" />
+            <h6>Grow with Cashipe</h6>
+            <h5>Become a Partner Today!</h5>
+            <p>Join us in making gadget selling seamless. Earn, grow,<br /> and expand your business with CashiPe!</p>
+            <!-- <div class="how-it-works">
+                <h3>How It Works?</h3>
+                <p><img src="../../assets/images/g-tick.webp" alt=""><b>Sign Up</b> – Register your business with us</p>
+                <p><img src="../../assets/images/g-tick.webp" alt=""><b>Start Getting Orders</b> – Receive gadget
+                    listings from sellers</p>
+                <p><img src="../../assets/images/g-tick.webp" alt=""><b>Evaluate & Confirm</b> – Check device condition
+                    and finalize the deal</p>
+                <p><img src="../../assets/images/g-tick.webp" alt=""><b>Get Paid</b> – Quick and secure payments for
+                    every transaction</p>
+            </div> -->
+        </div>
+        <div class="become-right">
+            <div class="b-form-group">
+                <label>Company Name</label>
+                <input name="companyName" type="text" [(ngModel)]="formData.companyName"  (ngModelChange)="validateField('companyName')"
+                    placeholder="Enter your company name" />
+                    <div class="error-msg" *ngIf="formErrors['companyName']">{{ formErrors['companyName'] }}</div>
+            </div>
+            <div class="b-form-group">
+                <label>Contact Person Name</label>
+                <input name="name" type="text" [(ngModel)]="formData.name" (ngModelChange)="validateField('name')" placeholder="Contact Person Name" />
+                <div class="error-msg" *ngIf="formErrors['name']">{{ formErrors['name'] }}</div>
+            </div>
+            <div class="b-form-group">
+                <label>Email Address</label>
+                <input name="email" type="email" [(ngModel)]="formData.email" (ngModelChange)="validateField('email')" placeholder="Enter Your Email Address" />
+                <div class="error-msg" *ngIf="formErrors['email']">{{ formErrors['email'] }}</div>
+            </div>
+            <div class="b-form-group">
+                <label>Mobile Number</label>
+                <input name="phone" type="number" [(ngModel)]="formData.phone" (ngModelChange)="validateField('phone')" placeholder="Enter Your Mobile Number" />
+                <div class="error-msg" *ngIf="formErrors['phone']">{{ formErrors['phone'] }}</div>
+
+            </div>
+            <!-- <div class="b-form-group">
+                <label>Experience (year’s)</label>
+                <input type="number" placeholder="Enter Your Experience" />
+            </div> -->
+            <div class="b-form-group">
+                <label>State</label>
+                <input name="state" type="text" [(ngModel)]="formData.state" (ngModelChange)="validateField('state')" placeholder="Enter Your State" />
+                <div class="error-msg" *ngIf="formErrors['state']">{{ formErrors['state'] }}</div>
+
+            </div>
+            <div class="b-form-group">
+                <label>District</label>
+                <input name="district" type="text" [(ngModel)]="formData.district" (ngModelChange)="validateField('district')" placeholder="Enter Your District" />
+                <div class="error-msg" *ngIf="formErrors['district']">{{ formErrors['district'] }}</div>
+
+            </div>
+            <!-- <div class="b-form-group">
+                <label>Pincode</label>
+                <input type="text" placeholder="Enter Your Pincode" />
+            </div> -->
+            <div class="b-form-group f-comments">
+                <label>Comments</label>
+                <textarea name="comments" [(ngModel)]="formData.comments" (ngModelChange)="validateField('comments')" placeholder="Enter Your Comments"></textarea>
+
+            </div>
+            <div class="how-submit-but">
+                <button (click)="submitForm()">Submit and Continue
+                    <img src="../../assets/images/right-arrow-img.webp" />
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ----------------- End Become a Partner ---------------------- -->

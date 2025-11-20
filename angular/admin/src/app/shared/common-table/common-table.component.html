@@ -1,0 +1,126 @@
+<div class="panel pb-0">
+  <div>
+    <div class="mb-3 search_btns">
+      <!-- <h5 class="text-lg font-semibold dark:text-white-light">Common Table</h5> -->
+      <div class="rtl:mr-auto flex items-center gap-4">
+        <input [(ngModel)]="search" (ngModelChange)="onSearchChange($event)" type="text" class="form-input w-auto"
+          placeholder="Search..." />
+      </div>
+      <div class="d-flex gap-1 fww">
+
+        <button *ngIf="addButton" type="button" (click)="addButtonNavigate()"
+          class="btn btn-outline-success">{{addButtonName}}</button>
+        <!-- Export Buttons -->
+        <div class="flex flex-wrap items-center gap-1" *ngIf="hasCsvExport || hasTxtExport || hasPrintExport">
+          <button *ngIf="hasCsvExport" type="button" class="btn btn-primary btn-sm p-2" (click)="exportTable('csv')">
+            <icon-file class="h-5 w-5 ltr:mr-2 rtl:ml-2" />
+            CSV
+          </button>
+          <button *ngIf="hasTxtExport" type="button" class="btn btn-primary btn-sm p-2" (click)="exportTable('txt')">
+            <icon-txt-file class="h-5 w-5 ltr:mr-2 rtl:ml-2" />
+            TXT
+          </button>
+          <button *ngIf="hasPrintExport" type="button" class="btn btn-primary btn-sm p-2"
+            (click)="exportTable('print')">
+            <icon-printer class="ltr:mr-2 rtl:ml-2" />
+            PRINT
+          </button>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="mb-5 flex flex-col gap-5 md:flex-row md:items-center" *ngIf="filters.length > 0">
+          <h5 class="text-lg font-semibold dark:text-white-light">Filters</h5>
+          <div class="ltr:ml-auto rtl:mr-auto flex flex-wrap items-center gap-4">
+            <ng-container *ngFor="let filter of filters">
+              <!-- Text Input Filter -->
+              <div *ngIf="filter.type === 'text'" class="flex flex-col">
+                <label class="text-sm font-medium">{{ filter.label }}</label>
+                <input [(ngModel)]="filterValues[filter.field]" (ngModelChange)="onFilterChange(filter.field, $event)"
+                  type="text" class="form-input w-auto" [placeholder]="filter.placeholder || ''" />
+              </div>
+              <!-- Date Input Filter -->
+              <div *ngIf="filter.type === 'date'" class="flex flex-col">
+                <label class="text-sm font-medium">{{ filter.label }}</label>
+                <input [(ngModel)]="filterValues[filter.field]" (ngModelChange)="onFilterChange(filter.field, $event)"
+                  type="date" class="form-input w-auto" [placeholder]="filter.placeholder || ''" />
+              </div>
+              <!-- Single Select Dropdown Filter -->
+              <div *ngIf="filter.type === 'select' && !filter.multi" class="flex flex-col">
+                <label class="text-sm font-medium">{{ filter.label }}</label>
+                <select [(ngModel)]="filterValues[filter.field]" (ngModelChange)="onFilterChange(filter.field, $event)"
+                  class="form-select w-auto">
+                  <option value="">Select {{ filter.label }}</option>
+                  <option *ngFor="let option of filter.options" [value]="option.value">
+                    {{ option.label }}
+                  </option>
+                </select>
+              </div>
+              <!-- Multi-Select Dropdown Filter -->
+              <div *ngIf="filter.type === 'multi-select' || (filter.type === 'select' && filter.multi)"
+                class="flex flex-col">
+                <label class="text-sm font-medium">{{ filter.label }}</label>
+                <ng-multiselect-dropdown *ngIf="filter.options && filter.options.length > 0"
+                  [(ngModel)]="filterValues[filter.field]" (ngModelChange)="onFilterChange(filter.field, $event)"
+                  [placeholder]="filter.placeholder || 'Select ' + filter.label" [data]="filter.options"
+                  [settings]="dropdownSettings" class="w-auto">
+                </ng-multiselect-dropdown>
+                <span *ngIf="!filter.options || filter.options.length === 0" class="text-sm text-gray-500">
+                  No options available
+                </span>
+                <span *ngIf="!filter.options || filter.options.length === 0" class="text-sm text-gray-500">
+                  No options available
+                </span>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Table Header -->
+
+  </div>
+
+  <!-- DataTable -->
+  <div class="datatable">
+    <ng-datatable [rows]="rows" [columns]="columns" [hasCheckbox]="hasCheckbox" [sortable]="sortable"
+      [sortColumn]="sortColumn" [sortDirection]="sortDirection" [skin]="skin" [isServerMode]="true" [page]="currentPage"
+      [(pageSize)]="pageSize" [totalRows]="totalCount" [pageSizeOptions]="pageSizeOptions" [loading]="false"
+      (changeServer)="onServerChange($event)">
+      <ng-template let-value="data" let-columns="columns">
+        <tr>
+          <td *ngIf="hasCheckbox">
+            <input type="checkbox" (change)="onRowSelect(value, $event)" [checked]="selectedRows.includes(value)" />
+          </td>
+          <td *ngFor="let col of columns">{{ value[col.field] }}</td>
+        </tr>
+      </ng-template>
+      <ng-template *ngIf="isAction" slot="action" let-value="data">
+        <div class="flex items-center gap-2 justify-center">
+          <!-- [ngxTippy]="action.label || 'Are you sure?'" -->
+          <button *ngFor="let action of actions" (click)="executeAction(action, value)"
+            class="ltr:mr-2 rtl:ml-2 flex gap-2">
+            <ng-container [ngSwitch]="action.icon">
+              <icon-pencil *ngSwitchCase="'pencil'" />
+              <icon-trash-lines *ngSwitchCase="'trash-lines'" />
+              <icon-users *ngSwitchCase="'assign-riders'" />
+              <icon-eye *ngSwitchCase="'eye'" />
+
+              <span *ngSwitchDefault></span>
+            </ng-container>
+          </button>
+        </div>
+      </ng-template>
+    </ng-datatable>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <app-common-modal [isOpen]="showConfirmModal" [title]="confirmModalTitle" [animation]="'slide-in-down'"
+    [position]="'center'" [size]="'medium'" [closeOnOutsideClick]="true" (close)="closeConfirmModal()"
+    (confirm)="onConfirmAction()" [hasFooterContent]="false">
+    <ng-container modal-body>
+      <p>{{ confirmModalMessage }}</p>
+    </ng-container>
+  </app-common-modal>
+</div>

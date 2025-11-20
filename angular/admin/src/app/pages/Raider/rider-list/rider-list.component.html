@@ -1,0 +1,91 @@
+<app-page-title title="Riders List"></app-page-title>
+
+
+<div class="button_input">
+
+    <button *ngIf="addButton" type="button" (click)="addButtonNavigate()"
+        class="btn btn-outline-success">{{addButtonName}}</button>
+    <input type="text" placeholder="Search" [(ngModel)]="search" (ngModelChange)="onSearchChange($event)">
+</div>
+<div>
+    <Strong>Total Riders: {{totalCount}}</Strong>
+</div>
+<div class="card-grid">
+
+
+    <div class="order-card" *ngFor="let rider of rows; let i = index">
+
+
+
+        <!-- <strong style="margin-left: 40%;">{{i+1}}</strong> -->
+
+
+        <ng-container *ngIf="totalCount > 0">
+
+
+            <div class="details">
+                <p><strong>Rider Name:</strong> {{rider.riderName}}</p>
+                <p><strong>Phone Number:</strong> {{rider?.phoneNumber?.number}}</p>
+
+                <!-- {{rider.districtName}} -->
+                <!-- <p *ngIf="rider.districtName  && rider.districtName.length > 0"> <strong>City:</strong> <span
+                        class="price">
+                        {{ rider.districtName && rider.districtName.length > 0 ? rider.districtName : ''}}
+                    </span></p> -->
+
+                <p *ngIf="rider.districtName && rider.districtName.length > 0">
+                    <strong>City:</strong>
+                    <!-- <span class="price">
+                        {{ rider.districtName.join(', ') }}
+                    </span> -->
+                    <span class="price">
+                        {{ getDistrictNameDisplay(rider) }}
+                    </span>
+
+                </p>
+                <p><strong>State:</strong> {{rider.stateName}} </p>
+
+
+                <!-- <p><strong>District:</strong> {{rider.district}}</p>
+            <p><strong>Comments:</strong> {{rider.comments}}</p>
+            <p><strong>Submitted Date:</strong> {{rider.createdAt | date : 'dd/MM/YYYY' }}</p> -->
+                <!-- <p><strong>Schedule Time:</strong> 10:00 AM to 1:00 PM</p> -->
+            </div>
+
+            <div class="actions">
+                <!-- {{rider.status}} -->
+                <button *ngIf="shoeEditbtn" (click)="editRider(rider)" class="btn orange">Edit</button>
+                <button *ngIf="showdeletebtn" (click)="deleteRow(rider)" class="btn red">Delete</button>
+
+            </div>
+
+        </ng-container>
+
+        <ng-container *ngIf="totalCount == 0">
+            <strong>No rider found</strong>
+        </ng-container>
+
+        <!-- <div class="footer">
+            <button class="btn primary">Assign Now</button>
+        </div> -->
+
+
+
+
+    </div>
+
+
+</div>
+
+
+<app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+</app-pagination>
+
+<!-- <app-common-table [(search)]="search" [pageSize]="pageSize" [currentPage]="currentPage" [rows]="rows" [columns]="cols"
+    [actions]="actions" [hasCheckbox]="true" [isAction]="true" [sortable]="true" [sortColumn]="sortColumn"
+    [sortDirection]="sortDirection" skin="whitespace-nowrap table-hover" [totalCount]="totalCount"
+    (pageChange)="onPageChange($event)" (searchChange)="onSearchChange($event)" (rowSelect)="onRowSelect($event)"
+    (pageSizeChange)="onPageSizeChange($event)" (sortChange)="onSortChange($event)" [hasCsvExport]="true"
+    [hasTxtExport]="true" [hasPrintExport]="true" [filters]="filters"
+    (filterChange)="onFilterChange($event)"></app-common-table> -->

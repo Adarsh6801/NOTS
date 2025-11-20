@@ -1,0 +1,70 @@
+<div>
+    <Strong>Total Forms: {{totalCount}}</Strong>
+</div>
+<div class="card-grid">
+
+    <ng-container *ngIf="totalCount > 0">
+
+
+
+        <div class="order-card" *ngFor="let rider of riderData">
+
+
+
+
+            <div class="header">
+                <div class="product-info">
+                    <!-- <img src="{{}}" alt="iPhone XS" /> -->
+                    <div>
+                        <h4>Become Rider Form</h4>
+                        <!-- <p>Apple iPhone XS</p>
+                    <small>64 GB</small> -->
+                    </div>
+                </div>
+                <span class="badge"> {{rider.statusName}} </span>
+            </div>
+
+            <div class="details">
+                <p><strong>Company Name:</strong> {{rider.companyName || ' -'}}</p>
+                <p><strong>Name:</strong> <span class="price"> {{rider.name || ' -'}} </span></p>
+                <p><strong>email:</strong> {{rider.email || ' -'}} </p>
+                <p><strong>Phone Number:</strong> {{rider.phone || ' -'}}</p>
+                <p><strong>State:</strong>
+                    {{rider.state || '-'}}
+                </p>
+
+                <p><strong>District:</strong> {{rider.district || ' -'}}</p>
+                <p><strong>Comments:</strong> {{rider.comments || ' -'}}</p>
+                <p><strong>Submitted Date:</strong> {{rider.createdAt | date : 'dd/MM/YYYY' }}</p>
+                <!-- <p><strong>Schedule Time:</strong> 10:00 AM to 1:00 PM</p> -->
+            </div>
+
+            <div *ngIf="addButton" class="actions">
+                <!-- {{rider.status}} -->
+                <button *ngIf="rider.status == 0 || rider.status != 1" (click)="updateStatus(rider,1)"
+                    class="btn green">Accept</button>
+                <button *ngIf="rider.status == 0 || rider.status != 2" (click)="updateStatus(rider,2)"
+                    class="btn orange">Reject</button>
+                <button *ngIf="rider.status == 0 || rider.status != 3" (click)="updateStatus(rider,3)"
+                    class="btn red">Wait
+                    List</button>
+            </div>
+
+            <!-- <div class="footer">
+            <button class="btn primary">Assign Now</button>
+        </div> -->
+
+
+
+
+        </div>
+    </ng-container>
+
+    <ng-container>
+        <strong>No rider form found</strong>
+    </ng-container>
+
+</div>
+<app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+</app-pagination>

@@ -1,0 +1,94 @@
+<nav class="navbar navbar-expand-md navbar-light bg-white">
+  <!-- Toggle Button (for mobile) -->
+  <button class="navbar-toggler" type="button" (click)="isCollapsed = !isCollapsed">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- Collapsible content -->
+  <div [ngbCollapse]="isCollapsed" class="collapse navbar-collapse profile-list">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item" [class.active]="isActive('/profile/myAccount')" (click)="navigate('/profile/myAccount')">
+        <img src="../../assets/images/user.webp" />My Account
+        <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+      </li>
+
+      <li class="nav-item" [class.active]="isActive('/profile/myOrders')" (click)="navigate('/profile/myOrders')">
+        <img src="../../assets/images/order.webp" />My Orders
+        <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+      </li>
+
+      <li class="nav-item" [class.active]="isActive('/profile/manageAdress')" (click)="navigate('/profile/manageAdress')">
+        <img src="../../assets/images/loc-add.webp" />Manage Address
+        <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+      </li>
+
+      <li class="nav-item" (click)="showLogout = true">
+        <img src="../../assets/images/logout.webp" />Logout
+        <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Logout Popup -->
+<app-logout-popup *ngIf="showLogout" (onClose)="showLogout = false" (onLogout)="logout()">
+</app-logout-popup>
+
+<!-- <nav class="navbar navbar-expand-lg navbar-light bg-light ">
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+
+      <li class="nav-item active" [class.active]="isActive('/profile/myAccount')"
+        (click)="navigate('/profile/myAccount')">
+        <img src="../../assets/images/user.webp" />My Account
+        <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+      </li>
+
+      <li class="nav-item" [class.active]="isActive('/profile/myOrders')" (click)="navigate('/profile/myOrders')">
+        <img src="../../assets/images/order.webp" />My Orders
+        <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+      </li>
+
+      <li class="nav-item" [class.active]="isActive('/profile/manageAdress')"
+        (click)="navigate('/profile/manageAdress')">
+        <img src="../../assets/images/loc-add.webp" />Manage Address
+        <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+      </li>
+
+      <li class="nav-item" (click)="showLogout = true">
+        <img src="../../assets/images/logout.webp" />Logout
+        <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+      </li>
+    </ul>
+
+  </div>
+</nav> -->
+<!-- <div class="profile-list d-block d-md-none">
+  <ul>
+    <li [class.active]="isActive('/profile/myAccount')" (click)="navigate('/profile/myAccount')">
+      <img src="../../assets/images/user.webp" />My Account
+      <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+    </li>
+    <li [class.active]="isActive('/profile/myOrders')" (click)="navigate('/profile/myOrders')">
+      <img src="../../assets/images/order.webp" />My Orders
+      <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+    </li>
+    <li [class.active]="isActive('/profile/manageAdress')" (click)="navigate('/profile/manageAdress')">
+      <img src="../../assets/images/loc-add.webp" />Manage Address
+      <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+    </li>
+    <li (click)="showLogout = true">
+      <img src="../../assets/images/logout.webp" />Logout
+      <img src="../../assets/images/black-right--arrow.webp" class="b-right-arrow">
+    </li>
+  </ul>
+</div> -->
+
+
+<app-logout-popup *ngIf="showLogout" (onClose)="showLogout = false" (onLogout)="logout()">
+</app-logout-popup>

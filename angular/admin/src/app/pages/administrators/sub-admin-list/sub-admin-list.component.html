@@ -1,0 +1,45 @@
+<div class="d-flex gap-1 fww">
+
+    <button *ngIf="addButton" type="button" (click)="addButtonNavigate()"
+        class="btn btn-outline-success">{{addButtonName}}</button>
+</div>
+
+<div>
+    <Strong>Total Subadmin: {{totalCount}}</Strong>
+</div>
+<div class="card-grid">
+
+    <ng-container *ngIf="totalCount > 0">
+
+
+
+        <div class="order-card" *ngFor="let subadmin of rows">
+
+            <div class="details">
+                <p><strong>First Name:</strong> {{subadmin.firstName}}</p>
+                <p><strong>Last Name:</strong> <span class="price"> {{subadmin.lastName}} </span></p>
+                <p><strong>email:</strong> {{subadmin.email}} </p>
+                <p><strong>Phone Number:</strong> {{subadmin.phone}}</p>
+
+            </div>
+
+            <div class="actions">
+
+                <button *ngIf="shoeEditbtn" (click)="editsubadmin(subadmin._id)" class="btn orange">Edit </button>
+                <button *ngIf="showdeletebtn" (click)="deletesubadmin(subadmin._id)" class="btn red">Delete</button>
+
+            </div>
+
+        </div>
+    </ng-container>
+
+    <ng-container *ngIf="totalCount == 0">
+
+        <strong>No sub admin found</strong>
+
+    </ng-container>
+
+</div>
+<app-pagination [totalItems]="totalCount" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+</app-pagination>

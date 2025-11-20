@@ -1,0 +1,89 @@
+<section class="search-brand">
+  <div class="container">
+    <h1>Search your Model & Series</h1>
+    <p>Choose your device model and series to get the best price estimate.</p>
+    <div class="search-but">
+      <input type="text"
+        placeholder="Search for your model (e.g., iPhone SE3, iPhone 16)..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()" />
+      <button><img src="../../assets/images/search.webp"></button>
+    </div>
+  </div>
+</section>
+
+<section class="select-brand">
+  <div class="container">
+    <h2>Select Your Model & Series to Sell</h2>
+
+    <div class="select-brands">
+      <!-- Brand dropdown -->
+      <div class="left-select">
+        <p>Select Brand:</p>
+        <div class="brand-card-dropdown">
+          <div class="selected-brand" (click)="toggleBrandDropdown()">
+            <img *ngIf="selectedBrand?.brandImage"
+                 [src]="s3url + selectedBrand?.brandImage"
+                 alt="Selected Model" />
+            <i class="material-icons">expand_more</i>
+          </div>
+
+          <div class="brand-dropdown-list" *ngIf="showBrandDropdown">
+            <div class="brand-card"
+                 *ngFor="let brand of brandList || []"
+                 (click)="selectBrand(brand)">
+              <img style="width: 99%;"
+                   [src]="s3url + brand?.brandImage"
+                   alt="{{ brand?.brandName }}" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Series dropdown -->
+      <div class="right-select">
+        <p>Choose by series:</p>
+        <select [(ngModel)]="selectedSeries"
+                (change)="onSeriesChange()"
+                class="form-select">
+          <option value="">All</option>
+          <option *ngFor="let series of seriesList || []"
+                  [value]="series?.seriesName">
+            {{ series?.seriesName }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Model list -->
+    <div class="select-brand-list">
+      <ng-container *ngIf="modelList.length > 0; else noModel">
+        <a *ngFor="let model of modelList" (click)="clickModel(model)">
+          <span>
+            <img *ngIf="model?.modelImage"
+                 [src]="s3url + model?.modelImage"
+                 alt="{{ model?.modelName }}">
+          </span>
+          <p>{{ model?.modelName }}</p>
+        </a>
+
+        <!-- Infinite Scroll Trigger -->
+        <div *ngIf="hasMore"
+             appInfiniteScroll
+             [threshold]="0.1"
+             (scrolled)="fetchModelScroll()"
+             style="height: 1px;">
+        </div>
+      </ng-container>
+
+      <ng-template #noModel>
+        <p class="no-model-found">No matching model found</p>
+      </ng-template>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-spinner">
+      Loading more models...
+    </div>
+  </div>
+</section>

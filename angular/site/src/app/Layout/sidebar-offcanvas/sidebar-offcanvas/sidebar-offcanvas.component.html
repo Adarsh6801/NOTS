@@ -1,0 +1,142 @@
+<ng-template #offcanvasContent>
+  <div class="offcanvas-body">
+    <!-- <div class="offcanvas-header">
+      <h4 class="offcanvas-title" id="offcanvas-basic-title"></h4>
+    </div> -->
+
+    <!-- <div class="sell-device">
+        <span>SELL DEVICE <img src="../../../assets/images/down-arrow-white.webp" class="w-down-arrow" /></span>
+       
+          <div class="sell-dropdown">
+            <div class="s-drop-left">
+              <h4>Choose your device to sell <img src="../../../assets/images/right-arrow.webp" /></h4>
+              <ul>
+                <li><a href="">Mobile</a></li>
+                <li><a href="">Tablet</a></li>
+                <li><a href="">Laptop</a></li>
+                <li><a href="">Smartwatch</a></li>
+                <li><a href="">Tv/Monitor</a></li>
+              </ul>
+              <ul>
+                <li><a href="">Earbuds</a></li>
+                <li><a href="">Gaming Console</a></li>
+                <li><a href="">Camera</a></li>
+              </ul>
+            </div>
+            <div class="s-drop-right">
+              <img src="../../../assets/images/drop-img.webp" />
+              <h5>Sell your mobile</h5>
+              <p>Get the best price in minutes!</p>
+            </div>
+          </div>
+          
+          <div class="more-device">
+            <span>More <img src="../../../assets/images/down-arrow-white.webp" class="w-down-arrow" /></span>
+          </div>
+          <a><img src="../../../assets/images/cart.webp">Cart</a>
+          
+         
+            <div class="user-wrapper" tabindex="0">
+              <a class="login">
+                <img src="../../../assets/images/login.webp">Test
+              </a>
+              
+                <div class="user-dropdown-menu">
+                  <div><img src="../../../assets/images/order.webp"> My Orders</div>
+                  <div><img src="../../../assets/images/user.webp"> My Account</div>
+                  <div><img src="../../../assets/images/loc-add.webp"> Manage Address</div>
+                  <div><img src="../../../assets/images/logout.webp"> Logout</div>
+                </div>
+            
+            </div>
+        
+        
+            <a href="/login" class="login"><img src="../../../assets/images/login.webp">Login / Signup</a>
+         
+
+      </div> -->
+    <div class="menu_list">
+      <div>
+        @if ( user(); as currentUser) {
+        <div class="user-wrapper" (click)="toggleDropdown()" (blur)="hideDropdown()" tabindex="0">
+          <a class="login">
+            <img src="../../../assets/images/login.webp">{{ username() }}
+          </a>
+          <!-- @if (isDropdownOpen()) { -->
+          <div class="user-dropdown-menu">
+            <div (click)="navigate('/profile/myOrders')"><img src="../../../assets/images/order.webp"> My Orders</div>
+            <div (click)="navigate('/profile/myAccount')"><img src="../../../assets/images/user.webp"> My Account</div>
+            <div (click)="navigate('/profile/manageAdress')"><img src="../../../assets/images/loc-add.webp"> Manage
+              Address
+            </div>
+            <div (click)="logout()"><img src="../../../assets/images/logout.webp"> Logout</div>
+          </div>
+          <!-- } -->
+        </div>
+        }
+        @else {
+        <a (click)="navigate('/login')" class="login"><img src="../../../assets/images/login.webp">Login / Signup</a>
+        }
+      </div>
+      <div class="sell-device">
+        <span (click)="toggleDeviceDropdown()" (blur)="hideDeviceDropdown()">Sell Device <img
+            src="../../../assets/images/down-arrow-white.webp" class="w-down-arrow" /></span>
+        @if (deviceDropdown()) {
+        <div class="sell-dropdown">
+          <div class="s-drop-left">
+            <h4>Choose your device to sell &nbsp;<img src="../../../assets/images/right-arrow.webp" /></h4>
+            <ul>
+              <li><a (click)="navigate('/brands/brandslist/phone')">Mobile</a></li>
+              <li><a (click)="navigate('/brands/brandslist/tablet')">Tablet</a></li>
+              <li><a (click)="navigate('/brands/brandslist/laptop')">Laptop</a></li>
+              <li><a (click)="navigate('/brands/brandslist/smartwatch')">Smartwatch</a></li>
+              <li><a (click)="navigate('/brands/brandslist/tv')">Tv/Monitor</a></li>
+            </ul>
+            <ul>
+              <li><a (click)="navigate('/brands/brandslist/earbuds')">Earbuds</a></li>
+              <li><a (click)="navigate('/brands/brandslist/gaming_console')">Gaming Console</a></li>
+              <li><a (click)="navigate('/brands/brandslist/camera')">Camera</a></li>
+            </ul>
+          </div>
+          <div class="s-drop-right">
+            <img src="../../../assets/images/drop-img.webp" />
+            <h5>Sell your mobile</h5>
+            <p>Get the best price in minutes!</p>
+          </div>
+        </div>
+        }
+      </div>
+     
+      <div class="sell-device more_dd more-device">
+        <span
+          (click)="toggleMoreDropdown()"
+          (blur)="hideMoreDropdown()"
+        >
+          More
+          <img
+            src="../../../assets/images/down-arrow-white.webp"
+            class="w-down-arrow"
+            [class.rotated]="moreDropdown"
+          />
+        </span>
+
+        <div class="sell-dropdown" *ngIf="moreDropdown">
+          <div class="s-drop-left">
+            <ul>
+              <li><a (click)="navigate('/become-a-partner')">Become a Partner</a></li>
+              <li><a (click)="navigate('/become-a-rider')">Become a Rider</a></li>
+              <li><a (click)="navigate('/about-us')">About us</a></li>
+              <li><a (click)="navigate('/faq')">FAQ</a></li>
+              <li><a (click)="navigate('/terms_condition')">Terms & Condition</a></li>
+              <li><a (click)="navigate('/privacy_policy')">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div  class="sell-device">
+        <a (click)="navigate('/cart')"><img src="../../../assets/images/cart.webp" class="cart_img">Cart</a>
+      </div>
+    </div>
+    <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+  </div>
+</ng-template>

@@ -1,0 +1,12 @@
+table {
+  font-size: 14px;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+.spinner-border {
+  width: 2.5rem;
+  height: 2.5rem;
+}

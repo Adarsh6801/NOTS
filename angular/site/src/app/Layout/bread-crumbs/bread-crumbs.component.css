@@ -1,0 +1,49 @@
+.bread-crumbs {
+  ul {
+    padding: 10px 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    margin: 0 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      a {
+        font-weight: 300;
+        text-decoration: none;
+        color: #717885;
+        padding-left: 6px;
+      }
+    }
+  }
+}
+
+.bread-crumbs ul li:first-child svg {
+  fill: #00b344;
+}
+.bread-crumbs .active a {
+  color: #0c0c0c !important;
+}
+@media screen and (max-width: 767px) {
+  .bread-crumbs ul {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .bread-crumbs ul .material-icons {
+    font-size: 18px;
+  }
+}
+@media screen and (max-width: 540px) {
+  .bread-crumbs {
+    ul {
+      overflow-x: auto;
+      white-space: nowrap;
+
+      .material-icons {
+        font-size: 18px;
+      }
+    }
+  }
+}

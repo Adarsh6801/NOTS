@@ -1,0 +1,35 @@
+<section class="my-profile-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="my-profile-left my-profile-left-responsive-1">
+                    <div class="profile-head">
+                        <span><img [src]="profileImage || '../../assets/images/profilepic.webp'" /></span>
+                        <div class="head-right">
+                            <p>Hello</p>
+                            <h6>{{username}}</h6>
+                        </div>
+                    </div>
+                    <app-profilesidebar></app-profilesidebar>
+                </div>
+                <div class="my-profile-left d-none my-profile-left-responsive-2">
+                    <app-profilesidebar></app-profilesidebar>
+                    <div class="profile-head">
+                        <span><img [src]="profileImage || '../../assets/images/profilepic.webp'" /></span>
+                        <div class="head-right">
+                            <p>Hello</p>
+                            <h6>{{username}}</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9 col-md-8 col-sm-12">
+                <div class="my-profile-right">
+                    <router-outlet></router-outlet>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

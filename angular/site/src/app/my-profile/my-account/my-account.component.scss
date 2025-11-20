@@ -1,0 +1,123 @@
+.my-account-details {
+  .account_profile {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 17px;
+    flex-wrap: wrap;
+    align-content: space-between;
+    flex-direction: column;
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    h5 {
+      font-size: 18px;
+      color: #000000;
+      font-weight: 500;
+    }
+
+    .my-profile {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 3%;
+
+      span {
+        img {
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+
+  .profile-form {
+    .profile-form-button {
+      button {
+        background: #00b344;
+        color: #fff;
+        border: none;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 9px 15px;
+        margin: 15px 0px;
+        text-transform: capitalize;
+        border-radius: 7px;
+      }
+
+      img {
+        width: 22px;
+        height: 22px;
+        filter: brightness(1) invert(1);
+      }
+    }
+
+    .p-group {
+
+      input,
+      textarea {
+        width: 100%;
+        // height: 46px;
+        border-radius: 7px;
+        border: 1px solid #ced2d2;
+        box-shadow: 0px 2px 0px 0px #e7ebee33 inset;
+        padding: 7px;
+        outline: none;
+        resize: none;
+      }
+    }
+  }
+}
+
+.my-profile-change p {
+  margin: 0;
+  font-size: 13px;
+  color: #4c5e7a;
+}
+
+.my-profiles-sec {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.my-profiles-sec input {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  width: 119px;
+  height: 34px;
+  cursor: pointer;
+  text-indent: -104px;
+}
+
+.my-profiles-sec label {
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #1a202c;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+}
+
+.p-group {
+  width: 100%;
+  margin: 10px 0px;
+}
+
+.p-group label {
+  width: 100%;
+  color: #717885;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.profile-form-button img {}
+
+::ng-deep {}

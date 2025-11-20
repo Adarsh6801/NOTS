@@ -1,0 +1,85 @@
+<h2>Manage Address</h2>
+<div class="my-account-details">
+  <h5 class="manage-head">Saved Addresses</h5>
+  <div class="manage-address">
+    <div class="address-box" *ngFor="let address of addressList let i = index" (click)="patchAddress(address)">
+      <label>Address {{ i + 1 }}</label>
+      <p>{{ address.addressArea }}, {{ address.locality }}, {{ address.city }}, {{ address.state }}, {{ address.pincode
+        }}</p>
+      <!-- Delete Icon on top-right corner -->
+      <button (click)="deleteAddress(address._id)" class="delete-btn">
+        <img src="../../assets/images/trash-black (2).webp" alt="Delete" />
+      </button>
+    </div>
+    <div class="add-new-address" (click)="resetForm()">
+      <p><img src="../../assets/images/plus.webp" />Add New Address</p>
+    </div>
+  </div>
+
+  <form [formGroup]="addressForm" (ngSubmit)="onSubmit()">
+    <div class="profile-form">
+      <div class="row">
+
+        <div class="p-group col-lg-6 col-md-12 col-sm-12 my-2">
+          <label>First Name</label>
+          <input type="text" formControlName="firstName" />
+          <div *ngIf="addressForm.controls['firstName'].invalid && addressForm.controls['firstName'].touched"
+            class="error">
+            First name is required.
+          </div>
+        </div>
+
+        <div class="p-group col-lg-6 col-md-12 col-sm-12 my-2">
+          <label>Last Name</label>
+          <input type="text" formControlName="lastName" />
+          <!-- <div *ngIf="addressForm.controls['lastName'].invalid && addressForm.controls['lastName'].touched"
+            class="error">
+            Last name is required.
+          </div> -->
+        </div>
+        <div class="p-group col-lg-6 col-md-12 col-sm-12 my-2">
+          <label>Pincode</label>
+          <input type="text" formControlName="pincode" />
+          <div *ngIf="addressForm.controls['pincode'].invalid && addressForm.controls['pincode'].touched" class="error">
+            Pincode is required.
+          </div>
+        </div>
+        <div class="p-group col-lg-6 col-md-12 col-sm-12 my-2">
+          <label>Locality</label>
+          <input type="text" formControlName="locality" />
+        </div>
+        <div class="p-group col-lg-12 col-md-12 col-sm-12 my-2">
+          <label>Address Area & Street</label>
+          <textarea formControlName="addressArea" rows="3"></textarea>
+        </div>
+        <div class="p-group col-lg-6 col-md-12 col-sm-12 my-2">
+          <label>City/District/Town</label>
+          <input type="text" formControlName="city" />
+        </div>
+        <div class="p-group col-lg-6 col-md-12 col-sm-12 my-2">
+          <label>State</label>
+          <input type="text" formControlName="state" />
+        </div>
+        <div class="p-group col-lg-6 col-md-12 col-sm-12 my-2">
+          <label>Mobile Number</label>
+          <ngx-intl-tel-input [cssClass]="'form-control'" [preferredCountries]="preferredCountries"
+            [enableAutoCountrySelect]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+            [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]" [selectFirstCountry]="true"
+            [phoneValidation]="true" [separateDialCode]="true" [numberFormat]="PhoneNumberFormat.International"
+            formControlName="mobNumber">
+          </ngx-intl-tel-input>
+          <div *ngIf="addressForm.controls['mobNumber'].invalid && addressForm.controls['mobNumber'].touched"
+            class="error">
+            Valid mobile number is required.
+          </div>
+        </div>
+        <div class="profile-form-button col-lg-12 my-3">
+          <button type="submit">{{ selectedAddressId ? 'Update' : 'Add' }} Address
+            <img src="../../assets/images/black-right--arrow.webp" />
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

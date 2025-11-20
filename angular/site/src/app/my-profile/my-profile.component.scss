@@ -1,0 +1,126 @@
+.my-profile-page {
+  margin: 20px 0px;
+  .my-profile-left {
+    background: #fff;
+    border-radius: 12px;
+    height: fit-content;
+  }
+
+  .my-profile-right {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+  }
+}
+
+.profile-head span img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.profile-head {
+  padding: 20px 0px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.head-right p {
+  margin: 0;
+  color: #333843;
+  font-size: 14px;
+}
+
+.head-right h6 {
+  margin: 0;
+  font-size: 20px;
+  color: #333843;
+  font-weight: 600;
+}
+
+img.b-right-arrow {
+  margin-left: auto;
+}
+
+.my-profile-right h2 {
+  font-size: 30px;
+  color: #000000;
+  margin-bottom: 30px;
+}
+
+/*---------- Manage Address ----------*/
+
+.p-group textarea {
+  height: 150px;
+}
+
+.manage-address {
+  display: flex;
+  gap: 15px;
+}
+
+.address-box {
+  background: #f8f9fd;
+  padding: 20px;
+  width: 360px;
+  border-radius: 4px;
+}
+
+.address-box label {
+  background: #00b344;
+  color: #fff;
+  font-size: 14px;
+  padding: 4px 30px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.address-box p {
+  font-size: 16px;
+  color: #000000;
+  line-height: 160%;
+  margin: 0;
+}
+
+.add-new-address {
+  padding: 20px;
+  width: 360px;
+  border-radius: 4px;
+  border: 2px dashed #00b344;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.add-new-address p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.add-new-address p img {
+  margin-right: 10px;
+}
+
+/*----------------- My Order -----------------*/
+
+/*----------------- End My Order -----------------*/
+
+@media screen and (max-width: 767px) {
+  .my-profile-page {
+    .my-profile-left-responsive-1 {
+      display: none;
+    }
+    .my-profile-left-responsive-2 {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding:0px 30px;
+    }
+   
+  }
+}

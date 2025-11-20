@@ -1,0 +1,230 @@
+::ng-deep {
+     .dashboard {
+          .dashboard_cards {
+               .panel {
+                    &.users {
+                         background-color: #5499c7;
+                    }
+
+                    &.rider {
+                         background-color: #af7ac5;
+                    }
+
+                    &.all_orders {
+                         background-color: #70809099 !important;
+                    }
+
+                    &.rider_assigned_orders {
+                         background-color: #eb984e;
+                    }
+
+                    &.completed {
+                         background-color: #45b39d;
+                    }
+
+                    &.failed {
+                         background-color: #ec7063 !important;
+                    }
+               }
+          }
+     }
+
+     .df {
+          display: flex;
+     }
+
+     .jce {
+          justify-content: end;
+     }
+
+     .fww {
+          flex-wrap: wrap;
+     }
+
+     .datatable ng-datatable table {
+
+          thead,
+          tbody {
+               tr {
+
+                    th,
+                    td {
+                         padding: 8px !important;
+                         font-size: 13px !important;
+                    }
+
+                    th:last-child,
+                    td:last-child {
+                         position: sticky;
+                         right: 0;
+                         background-color: #fff;
+                         z-index: 1;
+                    }
+               }
+          }
+     }
+
+     app-breadcrumb {
+          margin: 20px 24px 0;
+          // position: absolute;
+          // top: 60px;
+
+          ul {
+               li {
+                    a {
+                         font-weight: 800;
+                    }
+               }
+          }
+     }
+
+     .bg_loop {
+          width: 100%;
+          background-image: url('../assets/cashipe_img/login_bg.png');
+          background-repeat: repeat-x;
+          background-position: 0 bottom;
+          background-size: auto 100%;
+          animation: cityMoving 20s linear infinite;
+     }
+
+     @keyframes cityMoving {
+          0% {
+               background-position: 0 bottom;
+          }
+
+          100% {
+               background-position: -1000px bottom;
+          }
+     }
+
+     .download_invoice {
+          background-color: #f0b27a;
+          padding: 5px 10px;
+          font-size: 14px;
+          border-radius: 5px;
+          color: #fff;
+          position: absolute;
+          top: 70px;
+          right: 24px;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+     }
+
+     .main-content header .bg-white,
+     .sidebar_page .sidebar .bg-white {
+          background-color: #F1FFFC !important;
+     }
+
+     ng-select input,
+     select,
+     input {
+          border: 1px solid #ddd !important;
+          border-radius: 6px !important;
+          min-height: 38px !important;
+          padding: 0 15px !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+     }
+
+     ng-select {
+          .ng-value {
+               position: absolute;
+               top: 10px;
+               left: 10px;
+          }
+
+          .ng-dropdown-panel {
+               background-color: #fff;
+               line-height: 30px;
+
+               .ng-option {
+                    padding: 0 10px;
+               }
+          }
+
+          .ng-dropdown-panel .ng-dropdown-panel-items {
+               max-height: 200px !important;
+          }
+
+          .ng-clear-wrapper {
+               // position: absolute !important;
+               right: 5px;
+               top: 8px;
+          }
+
+          .ng-select-container .ng-value-container .ng-value {
+               display: flex;
+               flex-direction: row-reverse;
+               align-items: center;
+               gap: 10px;
+          }
+     }
+
+     input[type="file"] {
+          border: none !important;
+          width: 130px !important;
+          margin: auto;
+     }
+
+     input[type="checkbox"] {
+          width: 20px !important;
+          height: 20px !important;
+     }
+
+     .ng-input {
+          position: unset !important;
+     }
+
+     .file_upload {
+          border: none !important;
+     }
+
+     .bh-pagination-info {
+          white-space: nowrap !important;
+
+          select {
+               padding: 0 !important;
+          }
+     }
+
+     ngx-intl-tel-input {
+          width: 100%;
+          display: inline-grid;
+
+          .iti {
+               .iti__tel-input {
+                    padding-left: 80px !important;
+               }
+          }
+     }
+}
+
+::ng-deep .iti__flag-container {
+     pointer-events: none;
+     background-color: #f5f5f5;
+     /* Optional     : visual cue it's disabled */
+}
+
+@media screen and (max-width:768px) {
+     ::ng-deep {
+          input[type="file"] {
+               padding: 0 !important;
+               width: 100px !important;
+
+               &::-webkit-file-upload-button {
+                    font-size: 12px;
+                    padding: 5px 10px !important;
+               }
+          }
+     }
+}
+
+.bg_sw {
+     background-color: #fff;
+     box-shadow: 0 0 10px 0 #ccc;
+     padding: 10px;
+     border-radius: 12px
+}

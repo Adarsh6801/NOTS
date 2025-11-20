@@ -1,0 +1,54 @@
+<div class="container mt-4">
+    <h4 class="mb-3">{{ editMode ? 'Edit Gadget' : 'Add Gadget' }}</h4>
+
+    <div *ngIf="loading" class="text-center my-4">
+        <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+    <form *ngIf="!loading" (ngSubmit)="submitGadget()" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Gadget Name</label>
+            <input type="text" class="form-control" [(ngModel)]="gadgetName" name="gadgetName"
+                placeholder="Enter gadget name" required [disabled]="editMode" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Gadget Image</label>
+            <input type="file" class="form-control" (change)="onFileChange($event)" accept="image/*" />
+            <div *ngIf="editMode && existingImage" class="mt-2">
+                <p class="mb-1 small text-muted">Current Image:</p>
+                <img [src]="existingImage" alt="Gadget Image" width="120" height="120" class="rounded border" />
+            </div>
+        </div>
+
+        <div class="mb-3" *ngIf="editMode">
+            <label class="form-label fw-semibold">Select Brands</label>
+
+
+            <input type="text" class="form-control mb-2" placeholder="Search brands..." name="brandSearch"
+                [(ngModel)]="brandSearch" (input)="filterBrands()" />
+
+
+            <div *ngIf="filteredBrands.length > 0" class="border rounded p-3"
+                style="max-height: 300px; overflow-y: auto;">
+                <div class="form-check" *ngFor="let b of filteredBrands">
+                    <input class="form-check-input" type="checkbox" [id]="b._id" name="b.brandName"
+                        [(ngModel)]="b.checked" (change)="toggleBrandSelection(b._id, $event)" />
+                    <label class="form-check-label" [for]="b._id">{{ b.brandName }}</label>
+                </div>
+            </div>
+
+            <div *ngIf="filteredBrands.length === 0" class="text-muted mt-2">
+                No brands found.
+            </div>
+        </div>
+
+
+        <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-secondary me-2" type="button" (click)="redirectList()">Cancel</button>
+            <button class="btn btn-success" type="submit">{{ editMode ? 'Update' : 'Submit' }}</button>
+        </div>
+
+    </form>
+</div>

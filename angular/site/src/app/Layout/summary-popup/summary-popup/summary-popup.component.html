@@ -1,0 +1,25 @@
+<div class="modal-backdrop" *ngIf="show" (click)="closeModal()"></div>
+
+<div class="summary-modal" *ngIf="show">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <h2>Evaluation Summary</h2>
+
+    <div *ngIf="evaluationSummary.length > 0; else noSummary">
+      <div *ngFor="let section of evaluationSummary" class="eve-cnt">
+        <ng-container *ngIf="section.summary?.length > 0">
+          <h3>{{ section.questionCategoryTitle }}</h3>
+          <p *ngFor="let item of section.summary">{{ item }}</p>
+        </ng-container>
+      </div>
+    </div>
+
+
+    <ng-template #noSummary>
+      <p>No evaluation summary available.</p>
+    </ng-template>
+
+    <button class="close-button" (click)="closeModal()">Close</button>
+
+  </div>
+</div>

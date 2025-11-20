@@ -1,0 +1,56 @@
+<div
+  *ngIf="isOpen"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  (click)="handleOutsideClick($event)"
+>
+  <div
+    #modal
+    class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden animate"
+    [ngClass]="{
+      'animate-fade-in': animation === 'fade-in',
+      'animate-slide-in-down': animation === 'slide-in-down',
+      'animate-slide-in-up': animation === 'slide-in-up',
+      'animate-fade-in-left': animation === 'fade-in-left',
+      'animate-fade-in-right': animation === 'fade-in-right',
+      'animate-rotate-in-left': animation === 'rotate-in-left',
+      'animate-rotate-in-right': animation === 'rotate-in-right',
+      'animate-zoom-in-up': animation === 'zoom-in-up',
+      'w-1/4': size === 'small',
+      'w-1/1': size === 'medium',
+      'w-3/4': size === 'large',
+      'w-11/12': size === 'extra-large',
+      'mt-10': position === 'top',
+      'mb-10': position === 'bottom',
+      'my-auto': position === 'center'
+    }"
+  >
+    <!-- Header -->
+    <div class="px-6 py-2 border-gray-200 dark:border-gray-700">
+      <h5 class="text-lg font-semibold dark:text-white">{{ title }}</h5>
+    </div>
+
+    <!-- Body -->
+    <div class="px-6 py-3">
+      <ng-content select="[modal-body]"></ng-content>
+    </div>
+
+    <!-- Footer -->
+    <div class="px-6 py-2 border-gray-200 dark:border-gray-700 flex justify-end gap-2">
+      <ng-content select="[modal-footer]"></ng-content>
+      <button
+        *ngIf="!hasFooterContent"
+        class="btn btn-outline-danger"
+        (click)="closeModal()"
+      >
+        Cancel
+      </button>
+      <button
+        *ngIf="!hasFooterContent"
+        class="btn btn-primary"
+        (click)="confirmAction()"
+      >
+        Confirm
+      </button>
+    </div>
+  </div>
+</div>

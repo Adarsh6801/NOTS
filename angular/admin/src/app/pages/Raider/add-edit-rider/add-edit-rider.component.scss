@@ -1,0 +1,105 @@
+.select_all {
+     display        : flex;
+     justify-content: space-between;
+     gap            : 10px;
+     align-items    : center;
+
+     div {
+          display    : flex;
+          gap        : 10px;
+          align-items: center;
+     }
+}
+
+::ng-deep tag-input {
+     .ng2-tag-input {
+          border-bottom: 1px solid transparent !important;
+     }
+
+     tag-input-form {
+
+          display: block;
+
+
+     }
+}
+
+.input_close {
+     position: relative;
+
+     .close_btn {
+          position: absolute;
+          top     : 7px;
+          right   : 7px;
+     }
+}
+
+.tag__text {
+     overflow     : hidden;
+     text-overflow: ellipsis;
+     white-space  : nowrap;
+     font-size    : 11px;
+}
+
+.pincode_address {
+     width: 100%;
+
+     ul {
+          overflow-y: auto;
+          max-height: 200px;
+          position  : relative;
+
+
+          li {
+               padding: 0;
+               cursor : pointer;
+
+               span {
+                    width  : 100%;
+                    display: block;
+                    padding: 10px;
+               }
+
+               &.active {
+                    background-color: #ccc;
+               }
+          }
+     }
+
+     tag-input {
+          display: block;
+     }
+}
+
+.phone_number {}
+
+::ng-deep .district_input {
+     position: relative;
+
+     tag-input-form {
+          position: absolute;
+          left    : 0;
+          top     : 0;
+          width   : 100%;
+
+     }
+
+     tag {
+          position: relative !important;
+          top     : 36px;
+     }
+}
+
+::ng-deep .ng-select .ng-dropdown-panel {
+     border: 1px solid #ccc;
+}
+
+::ng-deep .general_image_crop {
+     img {
+          display: inline-block !important;
+     }
+}
+
+// ::ng-deep tag-input .ng2-tag-input__text-input {
+//      display: none !important;
+// }

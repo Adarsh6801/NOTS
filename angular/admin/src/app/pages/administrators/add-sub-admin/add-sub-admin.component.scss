@@ -1,0 +1,112 @@
+.administrator-add {
+    padding: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:first-of-type {
+    background-color: #28a745;
+    color: white;
+}
+
+button:last-of-type {
+    background-color: #dc3545;
+    color: white;
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.error-global {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.table {
+    width: 100%;
+    border: 1px solid #ccc;
+}
+
+.table-header,
+.table-row {
+    //  display: flex;
+    border-bottom: 1px solid #ccc;
+    background: #f5f5f5;
+    font-weight: bold;
+}
+
+.table-row {
+    background: #fff;
+}
+
+.col-name,
+.col-access {
+    flex: 1;
+    padding: 10px;
+}
+
+.child-container {
+    background-color: #f9f9f9;
+}
+
+.child-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.showChildren {
+    display: block;
+}
+
+.hideChildren {
+    display: none;
+}
+
+.management-access {
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+    .table-header {
+        padding: 10px;
+    }
+    .table-data {
+        border-bottom: 1px solid #e0e0e0;
+        height: fit-content;
+        .child-container {
+            .child-row {
+                border-bottom: 1px solid #e0e0e0;
+                padding: 8px 0;
+                .permissions {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 15px;
+                    label {
+                        display: flex;
+                        align-items: center;
+                        gap: 5px;
+                        width: 85px;
+                    }
+                }
+            }
+        }
+        .col-lg-6{
+            display: flex;
+            justify-content: left;
+            align-items: center;
+        }
+    }
+    input[type='checkbox'] {
+        height: 18px;
+        width: 18px;
+        accent-color: #28a745;
+    }
+}

@@ -1,0 +1,24 @@
+<nav *ngIf="totalPages > 1">
+    <ul class="pagination">
+        <!-- Prev Button -->
+        <!-- <li [class.disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+            ‹
+        </li> -->
+        <li [class.disabled]="currentPage === 1" (click)="prevPage()">
+            ‹
+        </li>
+
+        <!-- Page Numbers -->
+        <li *ngFor="let page of pages" [class.active]="page === currentPage" (click)="changePage(page)">
+            {{ page }}
+        </li>
+
+        <!-- Next Button -->
+        <!-- <li [class.disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+            ›
+        </li> -->
+        <li [class.disabled]="currentPage === totalPages" (click)="nextPage()">
+            ›
+        </li>
+    </ul>
+</nav>

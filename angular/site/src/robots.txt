@@ -1,0 +1,31 @@
+# Cashipe robots.txt
+User-agent: *
+
+Allow: /
+
+Disallow: /home
+Disallow: /cart
+Disallow: /login
+Disallow: /profile
+Disallow: /profile/
+Disallow: /pickup
+Disallow: /success
+Disallow: /working
+
+Allow: /gadgets
+Allow: /brands
+Allow: /brands/brandslist
+Allow: /brands/brandslist/*
+Allow: /brands/model/*
+Allow: /brands/variant/*
+Allow: /brands/estimation
+Allow: /brands/evaluation
+Allow: /brands/summary
+Allow: /privacy_policy
+Allow: /terms_condition
+Allow: /become-a-partner
+
+Sitemap: https://www.cashipe.com/sitemap.xml
+
+# Optional: Crawl-delay for aggressive bots
+# Crawl-delay: 10

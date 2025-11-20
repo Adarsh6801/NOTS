@@ -1,0 +1,50 @@
+<section class="card">
+    <label for="">Select Gadget</label>
+    <ng-select [items]="gadgetList" bindLabel="gadgetName" bindValue="slug" [(ngModel)]="selectedGadget"
+        (change)="getthresHold('gadget')">
+    </ng-select>
+
+    <ng-container>
+        <label for="">Select Category</label>
+        <ng-select [items]="thresholdCatList" bindLabel="name" bindValue="value" [(ngModel)]="selectedthresholdCat"
+            (change)="getthresHold('category')">
+        </ng-select>
+    </ng-container>
+
+    <ng-container>
+        <label for="">Select sub Category</label>
+        <ng-select [items]="thresholdSubCatList" bindLabel="name" bindValue="value"
+            [(ngModel)]="selectedthresholdSubCat" (change)="getQuestions()">
+        </ng-select>
+    </ng-container>
+
+</section>
+
+<section class="card" *ngFor="let q of questions; let i = index">
+    <div class="header">
+        <span class="icon" aria-hidden="true">🔧</span>
+        <h2 class="title">{{ q.questionCategoryTitle }}</h2>
+        <button class="edit-btn" (click)="enableEdit(i)" *ngIf="!editMode[i]&&addButton">Edit</button>
+    </div>
+    <!-- Questions -->
+    <div class="question-column">
+        <div class="option-box" *ngFor="let d of q.document">
+            <p class="question-title">{{ d.title }}</p>
+            <div class="option-parent">
+                <div class="option-row" *ngFor="let o of d.options">
+                    <span class="option-label">{{ o.name }}</span>
+                    <input type="number" class="option-score" [(ngModel)]="o.score" [disabled]="!editMode[i]" />
+                </div>
+            </div>
+
+        </div>
+        <button class="edit-btn" (click)="updatedQuestion(i,q.questionCategoryTitle,q.document)"
+            *ngIf="editMode[i]&&addButton">Save</button>
+    </div>
+
+    <!-- Total Score Field -->
+    <!-- <div class="footer">
+        <label class="total-label">Total Score</label>
+        <input type="number" class="score" [(ngModel)]="totalScore" [disabled]="!editMode[i]" />
+    </div> -->
+</section>
